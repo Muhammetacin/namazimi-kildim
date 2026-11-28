@@ -1,6 +1,6 @@
 import { normalizeStep } from './stepper-state';
 
-export const onboardingSteps = ['Dil', 'Konum', 'Bildirim'] as const;
+export const onboardingSteps = ['Dil', 'Konum', 'Başla'] as const;
 
 export function moveOnboarding(
   current: number,

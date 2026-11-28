@@ -4,7 +4,7 @@ import {
 } from '../src/components/onboarding-navigation';
 
 test('preserves the approved onboarding sequence', () => {
-  expect(onboardingSteps).toEqual(['Dil', 'Konum', 'Bildirim']);
+  expect(onboardingSteps).toEqual(['Dil', 'Konum', 'Başla']);
 });
 
 test('advances through steps and returns home on completion', () => {
