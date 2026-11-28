@@ -1,0 +1,172 @@
+{
+  "institution": "T.C. Diyanet İşleri Başkanlığı (Presidency of Religious Affairs)",
+  "retrieved": "2026-11-28",
+  "columns": "fajr = İmsak/Fajr, sunrise = Güneş/Sun, dhuhr = Öğle, asr = İkindi (asr-i evvel), maghrib = Akşam, isha = Yatsı; local time",
+  "city": "Ankara",
+  "countryCode": "TR",
+  "diyanetId": 9206,
+  "timeZone": "Europe/Istanbul",
+  "coordinates": {
+    "latitude": 39.92,
+    "longitude": 32.854,
+    "source": "GeoNames"
+  },
+  "url": "https://namazvakitleri.diyanet.gov.tr/en-US/9206/ankara-prayer-times",
+  "season": "verified",
+  "method": "Rows from snapshots of the official Ankara pages (en-US, de-DE, tr-TR) as quoted verbatim by the web search index; direct fetch failed with a server error.",
+  "rows": [
+    {
+      "date": "2026-04-06",
+      "fajr": "04:51",
+      "sunrise": "06:18",
+      "dhuhr": "12:56",
+      "asr": "16:33",
+      "maghrib": "19:24",
+      "isha": "20:45"
+    },
+    {
+      "date": "2026-06-28",
+      "fajr": "03:20",
+      "sunrise": "05:15",
+      "dhuhr": "12:57",
+      "asr": "16:54",
+      "maghrib": "20:28",
+      "isha": "22:15"
+    },
+    {
+      "date": "2026-07-01",
+      "fajr": "03:22",
+      "sunrise": "05:17",
+      "dhuhr": "12:57",
+      "asr": "16:55",
+      "maghrib": "20:28",
+      "isha": "22:15"
+    },
+    {
+      "date": "2026-07-06",
+      "fajr": "03:26",
+      "sunrise": "05:19",
+      "dhuhr": "12:58",
+      "asr": "16:55",
+      "maghrib": "20:27",
+      "isha": "22:13"
+    },
+    {
+      "date": "2026-09-25",
+      "fajr": "05:08",
+      "sunrise": "06:32",
+      "dhuhr": "12:45",
+      "asr": "16:09",
+      "maghrib": "18:49",
+      "isha": "20:07"
+    },
+    {
+      "date": "2026-09-26",
+      "fajr": "05:09",
+      "sunrise": "06:33",
+      "dhuhr": "12:45",
+      "asr": "16:07",
+      "maghrib": "18:48",
+      "isha": "20:06"
+    },
+    {
+      "date": "2026-09-27",
+      "fajr": "05:10",
+      "sunrise": "06:34",
+      "dhuhr": "12:45",
+      "asr": "16:06",
+      "maghrib": "18:46",
+      "isha": "20:04"
+    },
+    {
+      "date": "2026-10-05",
+      "fajr": "05:19",
+      "sunrise": "06:41",
+      "dhuhr": "12:42",
+      "asr": "15:57",
+      "maghrib": "18:33",
+      "isha": "19:50"
+    },
+    {
+      "date": "2026-10-06",
+      "fajr": "05:20",
+      "sunrise": "06:42",
+      "dhuhr": "12:42",
+      "asr": "15:56",
+      "maghrib": "18:31",
+      "isha": "19:49"
+    },
+    {
+      "date": "2026-10-08",
+      "fajr": "05:22",
+      "sunrise": "06:44",
+      "dhuhr": "12:41",
+      "asr": "15:54",
+      "maghrib": "18:28",
+      "isha": "19:46"
+    },
+    {
+      "date": "2026-10-17",
+      "fajr": "05:31",
+      "sunrise": "06:54",
+      "dhuhr": "12:39",
+      "asr": "15:43",
+      "maghrib": "18:14",
+      "isha": "19:32"
+    },
+    {
+      "date": "2026-10-18",
+      "fajr": "05:32",
+      "sunrise": "06:55",
+      "dhuhr": "12:39",
+      "asr": "15:42",
+      "maghrib": "18:13",
+      "isha": "19:31"
+    },
+    {
+      "date": "2026-10-19",
+      "fajr": "05:33",
+      "sunrise": "06:56",
+      "dhuhr": "12:39",
+      "asr": "15:41",
+      "maghrib": "18:12",
+      "isha": "19:29"
+    },
+    {
+      "date": "2026-11-22",
+      "fajr": "06:06",
+      "sunrise": "07:34",
+      "dhuhr": "12:40",
+      "asr": "15:12",
+      "maghrib": "17:35",
+      "isha": "18:58"
+    },
+    {
+      "date": "2026-11-29",
+      "fajr": "06:13",
+      "sunrise": "07:42",
+      "dhuhr": "12:42",
+      "asr": "15:10",
+      "maghrib": "17:32",
+      "isha": "18:55"
+    },
+    {
+      "date": "2026-11-30",
+      "fajr": "06:14",
+      "sunrise": "07:43",
+      "dhuhr": "12:42",
+      "asr": "15:10",
+      "maghrib": "17:32",
+      "isha": "18:55"
+    },
+    {
+      "date": "2026-12-01",
+      "fajr": "06:15",
+      "sunrise": "07:44",
+      "dhuhr": "12:42",
+      "asr": "15:10",
+      "maghrib": "17:31",
+      "isha": "18:55"
+    }
+  ]
+}

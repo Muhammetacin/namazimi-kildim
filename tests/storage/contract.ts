@@ -24,7 +24,7 @@ export const customSettings: Settings = {
   },
   timeZone: 'Europe/Istanbul',
   method: 'muslimWorldLeague',
-  asrSchool: 'standard',
+  asrSchool: 'hanafi',
   highLatitudeRule: 'seventhOfTheNight',
   notifications: {
     ...DEFAULT_SETTINGS.notifications,

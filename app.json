@@ -5,7 +5,19 @@
     "scheme": "namazimikildim",
     "version": "0.1.0",
     "orientation": "portrait",
-    "plugins": ["expo-router", "expo-sqlite"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Namaz vakitlerini bulunduğunuz yere göre hesaplamak için konumunuz kullanılır. Konumunuz kaydedilmez ve paylaşılmaz.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ]
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.namazimikildim.app"

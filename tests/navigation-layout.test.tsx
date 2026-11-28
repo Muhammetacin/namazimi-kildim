@@ -12,6 +12,10 @@ test('exposes the three approved primary tab destinations', () => {
   expect(names).toEqual(['index', 'vakitler', 'takip']);
   expect(tabs[3].props.options.href).toBeNull();
   expect(tabs[4].props.options.href).toBeNull();
+  expect(tabs[5].props).toMatchObject({
+    name: 'tani',
+    options: { href: null },
+  });
 });
 
 test('uses a scrolling screen with a bounded flexible content width', () => {

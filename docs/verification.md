@@ -34,3 +34,25 @@ Not covered by any job:
 - Data surviving an app update and a real restart on a phone, and Hermes `Intl` time-zone support on a device: owner device test NK-076.
 - Real quota or disk-full conditions on a device; only simulated.
 - The storage error screen on iOS (the iOS smoke checks the database file, not the screen).
+
+## Epic 04 coverage and gaps
+
+| Check                                                                                                          | Where                                                        |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Adhan wrapper: UTC and local times for a known place/date; sunrise separate; device time zone has no influence | Jest                                                         |
+| Every method and Asr school changes the result; Diyanet Turkey/abroad adjustments                              | Jest                                                         |
+| Active period at every boundary, sunrise–Dhuhr gap, Isha until next Fajr, countdown                            | Jest                                                         |
+| DST days in Belgium (2026-03-29, 2026-10-25), Turkey without DST, travel to another zone                       | Jest, fixed clocks only                                      |
+| High latitudes: Tromsø twilight, midnight sun, polar night; Belgium in June                                    | Jest                                                         |
+| Diyanet references within ±2 min (Sint-Niklaas, Ankara, NL/FR)                                                 | Jest (`tests/fixtures/diyanet/`)                             |
+| City search: Turkish İ/ı, accents, exonyms, empty/short/unknown, nearest city, valid zones                     | Jest, full embedded dataset                                  |
+| GPS: granted/denied/off/timeout, fallback to manual, no raw coordinates stored, web HTTPS                      | Jest with fake platform APIs                                 |
+| Hermes: `Intl` time zones and DST, `normalize`, Adhan results and the lazily loaded city dataset               | Android and iOS smoke (`namazimikildim://tani`, iOS via OCR) |
+| App title shown and storage error absent on iOS                                                                | iOS smoke (OCR)                                              |
+
+Not covered by any job:
+
+- Real GPS permission dialogs and positions on a device, and browser Geolocation prompts: owner device test NK-076 and browser tests NK-064.
+- Summer Fajr/Isha in Belgium versus Diyanet (see [prayer-times-verification.md](prayer-times-verification.md)).
+- City search speed on a slow phone and the web chunk download over a slow network: NK-067.
+- UI for location, search and times: Epics 05 and 07.
