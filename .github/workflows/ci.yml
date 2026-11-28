@@ -23,15 +23,26 @@ jobs:
         id: smoke
         env:
           EVENT_NAME: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
           DRAFT: ${{ github.event.pull_request.draft }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [[ "$EVENT_NAME" != "pull_request" || "$DRAFT" != "true" ]]; then
             echo "required=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changed-files.txt"
+          # A push to a draft PR only counts its own changes, so native-impact
+          # files changed earlier in the epic do not trigger smoke on every push.
+          # Opening, reopening or converting to draft compares with the base.
+          RANGE="$BASE_SHA...$HEAD_SHA"
+          if [[ "$ACTION" == "synchronize" && -n "$BEFORE_SHA" ]] \
+            && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            RANGE="$BEFORE_SHA...$HEAD_SHA"
+          fi
+          echo "Native-impact range: $RANGE"
+          git diff --name-only "$RANGE" > "$RUNNER_TEMP/changed-files.txt"
           if grep -Eq '(^|/)(android|ios|plugins|native)/|^src/(platform|permissions|notifications|location)/|^app\.(json|config\.[^/]+)$|^(package\.json|pnpm-lock\.yaml|eas\.json|metro\.config\.[^/]+|babel\.config\.[^/]+)$|^\.github/workflows/|^scripts/.*smoke' "$RUNNER_TEMP/changed-files.txt"; then
             echo "required=true" >> "$GITHUB_OUTPUT"
           else
