@@ -35,7 +35,9 @@ fi
 data="$(xcrun simctl get_app_container "$udid" "$app_id" data)"
 python3 scripts/check-sqlite-schema.py "$data/Documents/SQLite"
 # Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
-xcrun simctl openurl "$udid" "namazimikildim://tani"
+# Relaunch with a launch argument: openurl would show a confirmation dialog.
+xcrun simctl terminate "$udid" "$app_id"
+xcrun simctl launch "$udid" "$app_id" -nkDiagnostics YES
 for attempt in $(seq 1 12); do
   sleep 5
   xcrun simctl io "$udid" screenshot /tmp/tani-ios.png

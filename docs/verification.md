@@ -37,18 +37,18 @@ Not covered by any job:
 
 ## Epic 04 coverage and gaps
 
-| Check                                                                                                          | Where                                                        |
-| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Adhan wrapper: UTC and local times for a known place/date; sunrise separate; device time zone has no influence | Jest                                                         |
-| Every method and Asr school changes the result; Diyanet Turkey/abroad adjustments                              | Jest                                                         |
-| Active period at every boundary, sunrise–Dhuhr gap, Isha until next Fajr, countdown                            | Jest                                                         |
-| DST days in Belgium (2026-03-29, 2026-10-25), Turkey without DST, travel to another zone                       | Jest, fixed clocks only                                      |
-| High latitudes: Tromsø twilight, midnight sun, polar night; Belgium in June                                    | Jest                                                         |
-| Diyanet references within ±2 min (Sint-Niklaas, Ankara, NL/FR)                                                 | Jest (`tests/fixtures/diyanet/`)                             |
-| City search: Turkish İ/ı, accents, exonyms, empty/short/unknown, nearest city, valid zones                     | Jest, full embedded dataset                                  |
-| GPS: granted/denied/off/timeout, fallback to manual, no raw coordinates stored, web HTTPS                      | Jest with fake platform APIs                                 |
-| Hermes: `Intl` time zones and DST, `normalize`, Adhan results and the lazily loaded city dataset               | Android and iOS smoke (`namazimikildim://tani`, iOS via OCR) |
-| App title shown and storage error absent on iOS                                                                | iOS smoke (OCR)                                              |
+| Check                                                                                                          | Where                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Adhan wrapper: UTC and local times for a known place/date; sunrise separate; device time zone has no influence | Jest                                                                                                       |
+| Every method and Asr school changes the result; Diyanet Turkey/abroad adjustments                              | Jest                                                                                                       |
+| Active period at every boundary, sunrise–Dhuhr gap, Isha until next Fajr, countdown                            | Jest                                                                                                       |
+| DST days in Belgium (2026-03-29, 2026-10-25), Turkey without DST, travel to another zone                       | Jest, fixed clocks only                                                                                    |
+| High latitudes: Tromsø twilight, midnight sun, polar night; Belgium in June                                    | Jest                                                                                                       |
+| Diyanet references within ±2 min (Sint-Niklaas, Ankara, NL/FR)                                                 | Jest (`tests/fixtures/diyanet/`)                                                                           |
+| City search: Turkish İ/ı, accents, exonyms, empty/short/unknown, nearest city, valid zones                     | Jest, full embedded dataset                                                                                |
+| GPS: granted/denied/off/timeout, fallback to manual, no raw coordinates stored, web HTTPS                      | Jest with fake platform APIs                                                                               |
+| Hermes: `Intl` time zones and DST, `normalize`, Adhan results and the lazily loaded city dataset               | Android and iOS smoke (`/tani`: deep link on Android, launch argument `-nkDiagnostics YES` and OCR on iOS) |
+| App title shown and storage error absent on iOS                                                                | iOS smoke (OCR)                                                                                            |
 
 Not covered by any job:
 
