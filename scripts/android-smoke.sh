@@ -8,3 +8,20 @@ adb shell pidof "$app_id"
 adb shell uiautomator dump /sdcard/foundation.xml
 adb pull /sdcard/foundation.xml /tmp/foundation.xml
 grep -F 'Namazımı Kıldım!' /tmp/foundation.xml
+if grep -F 'Kayıtlar açılamadı' /tmp/foundation.xml; then
+  echo "Local storage failed to open on Android" >&2
+  exit 1
+fi
+# google_apis emulator images allow adb root, which a release build needs to
+# read its private files. Require root so the check cannot be silently skipped.
+adb root
+adb wait-for-device
+[[ "$(adb shell id -u | tr -d '\r')" == "0" ]]
+db_dir=/tmp/android-sqlite
+mkdir -p "$db_dir"
+for file in namazimi-kildim.db namazimi-kildim.db-wal namazimi-kildim.db-shm; do
+  if adb shell test -f "/data/data/$app_id/files/SQLite/$file"; then
+    adb pull "/data/data/$app_id/files/SQLite/$file" "$db_dir/$file"
+  fi
+done
+python3 scripts/check-sqlite-schema.py "$db_dir"

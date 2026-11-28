@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import RootLayout from '../app/_layout';
+import { AppTabs as RootLayout } from '../src/components/AppTabs';
 import { Screen } from '../src/components/Screen';
 import { tokens } from '../src/theme/tokens';
 

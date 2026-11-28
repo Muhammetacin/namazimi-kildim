@@ -10,3 +10,27 @@
 
 - Covered by CI on the PR head: lint, formatting, type check, Jest (tokens, WCAG contrast, component accessibility props, icon geometry, stepper states, tab configuration), web export, native JS bundles and Android/iOS startup smoke.
 - Not covered by any job: visual comparison with Final Design v1.3 at 390 px on a real screen, VoiceOver/TalkBack traversal, web refresh and deep links, flag emoji rendering on Windows browsers and RTL layout. The screens are still placeholders; these checks are tracked in NK-036, NK-049, NK-064 and NK-067, or done on a device by the owner.
+
+## Epic 03 coverage and gaps
+
+What runs where:
+
+| Check                                                                                                             | Where                                    |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| One storage contract suite against the in-memory, SQLite and IndexedDB adapters, incl. reopen                     | Jest (CI quality job)                    |
+| Identical results of the three adapters for one scripted scenario                                                 | Jest                                     |
+| Migrations: empty → latest, re-run, intermediate upgrade, failing migration rollback, newer and malformed version | Jest, SQLite and IndexedDB               |
+| Failures: full disk/quota, unreadable file, malformed rows and settings, unavailable storage, private browsing    | Jest, by error injection                 |
+| Repositories, Kıldım/Geri al use cases, future-date rejection, DST and time-zone local dates                      | Jest                                     |
+| Layer boundaries and `no-console`                                                                                 | ESLint, verified by a Jest test          |
+| Real `expo-sqlite` opens and migrates the database on launch (schema version and tables checked)                  | Android emulator and iOS simulator smoke |
+| Storage error screen absent after launch                                                                          | Android smoke (UI dump)                  |
+
+Engines used in Jest: SQLite through sql.js (real SQLite, not the expo-sqlite native binding) and IndexedDB through fake-indexeddb (spec implementation, not a browser).
+
+Not covered by any job:
+
+- IndexedDB in real browsers: Safari ITP eviction, private browsing, real quota limits and `navigator.storage.persist()` prompts. Tracked in NK-064 (browser tests). Safari may delete storage of a site that is not installed after 7 days without use; an installed PWA is not affected. The adapter requests persistent storage and reports `best-effort` otherwise; offering an export in that case is NK-051.
+- Data surviving an app update and a real restart on a phone, and Hermes `Intl` time-zone support on a device: owner device test NK-076.
+- Real quota or disk-full conditions on a device; only simulated.
+- The storage error screen on iOS (the iOS smoke checks the database file, not the screen).
