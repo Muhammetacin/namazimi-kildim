@@ -5,3 +5,42 @@ test('preserves approved primary design tokens', () => {
   expect(palette.primary).toBe('#086347');
   expect(palette.text).toBe('#40362B');
 });
+
+function luminance(hex: string) {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string) {
+  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+}
+
+test('muted text is the owner-approved darker tone', () => {
+  expect(palette.muted).toBe('#786A56');
+});
+
+test.each([palette.background, '#FBF7F0', '#EEF4E8'])(
+  'muted text meets WCAG AA (4.5:1) on %s',
+  (surface) => {
+    expect(contrast(palette.muted, surface)).toBeGreaterThanOrEqual(4.5);
+  },
+);
+
+test('body text, emerald and button text meet WCAG AA on paper', () => {
+  expect(contrast(palette.text, palette.background)).toBeGreaterThanOrEqual(
+    4.5,
+  );
+  expect(contrast(palette.primary, palette.background)).toBeGreaterThanOrEqual(
+    4.5,
+  );
+  expect(contrast(palette.white, palette.primary)).toBeGreaterThanOrEqual(4.5);
+});
+
+test('completed stepper number keeps AA contrast on its fill', () => {
+  expect(contrast(palette.primary, palette.progress)).toBeGreaterThanOrEqual(
+    4.5,
+  );
+});
