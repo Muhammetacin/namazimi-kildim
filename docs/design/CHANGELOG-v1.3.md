@@ -27,6 +27,9 @@ panel exist only in the prototype and are not part of the app.
 | Day detail: empty ring shows no dot at 0/5, history cannot go before the first record, large arrows | NK-041                 |
 | Settings: even section spacing, equal-width selects, no wrapped labels                             | NK-048                 |
 | Français uses the French flag                                                                      | NK-045                 |
+| Muted text is #786A56 instead of #82735E: 4.56:1 on paper, so it meets WCAG AA (4.5:1)             | NK-008, NK-014         |
 | Text inputs use at least 16 px on touch devices so iOS does not zoom                               | NK-014, NK-046         |
 | Inactive tabs use the muted color #82735E; active tab uses emerald #086347                         | NK-012                 |
 | Navigation icons are clock (Saat), calendar (Vakitler), grid (Takip)                               | NK-011, NK-012         |
+| Stepper: active = emerald fill with white number, done = light green, pending = bordered circle    | NK-013                 |
+| Third onboarding step is labeled "Başla" (not "Bildirim")                                          | NK-013, NK-044         |
