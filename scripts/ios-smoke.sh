@@ -25,3 +25,5 @@ pid="${launch##*: }"
 sleep 10
 xcrun simctl spawn "$udid" launchctl list | awk -v pid="$pid" '$1 == pid { found=1 } END { exit !found }'
 xcrun simctl io "$udid" screenshot /tmp/foundation-ios.png
+data="$(xcrun simctl get_app_container "$udid" "$app_id" data)"
+python3 scripts/check-sqlite-schema.py "$data/Documents/SQLite"
