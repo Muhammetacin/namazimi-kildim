@@ -31,7 +31,7 @@ swift scripts/ocr.swift /tmp/welcome-ios.png | tee /tmp/foundation-ios.txt
 # OCR may drop Turkish dots, so match loosely. The onboarding flow itself
 # is tapped through on Android; this checks the iOS render and storage.
 grep -Ei 'Namaz.m. K.ld.m' /tmp/foundation-ios.txt
-grep -Ei 'Devam et' /tmp/foundation-ios.txt
+grep -Ei 'Dil se.imi' /tmp/foundation-ios.txt
 grep -Ei 'T.rk.e' /tmp/foundation-ios.txt
 if grep -Ei 'Kay.tlar a..lamad' /tmp/foundation-ios.txt; then
   echo "Local storage failed to open on iOS" >&2
