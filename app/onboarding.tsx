@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text } from 'react-native';
 import { Button } from '../src/components/Button';
 import { OnboardingStepper } from '../src/components/OnboardingStepper';
@@ -12,7 +13,9 @@ import {
 
 export default function Onboarding() {
   const router = useRouter();
+  const { t } = useTranslation();
   const [current, setCurrent] = useState(0);
+  const labels = onboardingSteps.map((step) => t(`onboarding.steps.${step}`));
 
   function move(direction: 'back' | 'next') {
     const next = moveOnboarding(current, direction);
@@ -22,13 +25,17 @@ export default function Onboarding() {
 
   return (
     <Screen>
-      <OnboardingStepper steps={onboardingSteps} current={current} />
+      <OnboardingStepper steps={labels} current={current} />
       <Text accessibilityRole="header" style={styles.heading}>
-        {onboardingSteps[current]}
+        {labels[current]}
       </Text>
-      <Button label="Geri" onPress={() => move('back')} />
+      <Button label={t('common.back')} onPress={() => move('back')} />
       <Button
-        label={current === onboardingSteps.length - 1 ? 'Bitir' : 'İleri'}
+        label={
+          current === onboardingSteps.length - 1
+            ? t('common.finish')
+            : t('common.next')
+        }
         onPress={() => move('next')}
       />
     </Screen>

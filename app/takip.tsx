@@ -1,23 +1,15 @@
-import { StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { EmptyState } from '../src/components/EmptyState';
 import { Screen } from '../src/components/Screen';
-import { tokens } from '../src/theme/tokens';
+import { ScreenHeader } from '../src/components/ScreenHeader';
 
-export default function Page() {
+/** Placeholder until the tracking screen (Epic 06). */
+export default function Tracking() {
+  const { t } = useTranslation();
   return (
     <Screen>
-      <Text accessibilityRole="header" style={styles.heading}>
-        Namaz Takibi
-      </Text>
-      <Text style={styles.text}>Henüz takip verisi yok.</Text>
+      <ScreenHeader title={t('tracking.title')} />
+      <EmptyState title={t('tracking.empty')} />
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  heading: {
-    color: tokens.colors.primary,
-    fontSize: tokens.typography.heading,
-    fontWeight: '600',
-  },
-  text: { color: tokens.colors.text, fontSize: tokens.typography.body },
-});

@@ -24,10 +24,11 @@ pid="${launch##*: }"
 [[ "$pid" =~ ^[0-9]+$ ]]
 sleep 10
 xcrun simctl spawn "$udid" launchctl list | awk -v pid="$pid" '$1 == pid { found=1 } END { exit !found }'
-xcrun simctl io "$udid" screenshot /tmp/foundation-ios.png
-swift scripts/ocr.swift /tmp/foundation-ios.png | tee /tmp/foundation-ios.txt
-# OCR may drop Turkish dots, so match the title loosely.
-grep -Ei 'Namaz.m. K.ld.m' /tmp/foundation-ios.txt
+xcrun simctl io "$udid" screenshot /tmp/home-ios.png
+swift scripts/ocr.swift /tmp/home-ios.png | tee /tmp/foundation-ios.txt
+# The Saat screen; OCR may drop Turkish dots, so match loosely.
+grep -Ei 'Bug.n' /tmp/foundation-ios.txt
+grep -Ei 'Namaz.|vaktine kadar' /tmp/foundation-ios.txt
 if grep -Ei 'Kay.tlar a..lamad' /tmp/foundation-ios.txt; then
   echo "Local storage failed to open on iOS" >&2
   exit 1

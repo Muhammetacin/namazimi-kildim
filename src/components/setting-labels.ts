@@ -1,12 +1,16 @@
-import type { AsrSchool } from '../domain/settings';
+import type { TFunction } from 'i18next';
+import type { AsrSchool, CalculationMethod } from '../domain/settings';
 
 /**
- * Turkish labels for setting values (until NK-074 externalizes texts).
- * Asr: `standard` is the shadow-length rule of the Maliki, Shafi'i and
- * Hanbali schools (asr-i evvel), as published by Diyanet (owner decision
- * 2026-11-29); `hanafi` is asr-i sani.
+ * Labels for setting values come from i18n (`settings.asr`, `settings.methods`).
+ * Asr: `standard` is the shadow-length rule of the Maliki, Shafi'i and Hanbali
+ * schools (asr-i evvel), as published by Diyanet: "Maliki/Şafii/Hanbeli"
+ * (owner decision 2026-11-29); `hanafi` is asr-i sani: "Hanefi".
  */
-export const ASR_SCHOOL_LABELS: Record<AsrSchool, string> = {
-  standard: 'Maliki/Şafii/Hanbeli',
-  hanafi: 'Hanefi',
-};
+export function asrSchoolLabel(t: TFunction, school: AsrSchool): string {
+  return t(`settings.asr.${school}`);
+}
+
+export function methodLabel(t: TFunction, method: CalculationMethod): string {
+  return t(`settings.methods.${method}`);
+}

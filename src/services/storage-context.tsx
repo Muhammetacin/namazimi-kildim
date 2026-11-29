@@ -59,7 +59,8 @@ type Props = {
   open?: () => Promise<Storage>;
 };
 
-export function StorageProvider({ children, open = openAppStorage }: Props) {
+export function StorageProvider({ children, open: openProp }: Props) {
+  const open = openProp ?? openAppStorage;
   const [state, setState] = useState<StorageState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 

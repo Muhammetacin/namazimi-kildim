@@ -1,0 +1,74 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { LocalDate } from '../domain/local-date';
+import { PRAYERS, type PrayerId } from '../domain/prayer';
+import { formatLongDate } from '../i18n/format';
+import { tokens } from '../theme/tokens';
+import { TrackingSquare } from './TrackingSquare';
+
+type Props = {
+  date: LocalDate;
+  recorded: ReadonlySet<PrayerId>;
+  onToggle: (prayer: PrayerId) => void;
+  disabled?: boolean;
+};
+
+/** "Bugün n/5" and the five squares (NK-033); tap to mark or undo. */
+export function DailyTracker({
+  date,
+  recorded,
+  onToggle,
+  disabled = false,
+}: Props) {
+  const { t } = useTranslation();
+  const dateText = formatLongDate(t, date);
+  return (
+    <View style={styles.wrap}>
+      <View style={styles.row}>
+        <Text style={styles.muted}>{t('home.today')}</Text>
+        <Text
+          style={styles.count}
+          accessibilityLabel={`${t('home.today')} ${recorded.size}/5`}
+        >
+          {t('home.todayCount', { count: recorded.size })}
+        </Text>
+      </View>
+      <View style={styles.five}>
+        {PRAYERS.map((prayer) => (
+          <View key={prayer} style={styles.column}>
+            <TrackingSquare
+              label={t('tracking.square', {
+                prayer: t(`prayers.${prayer}`),
+                date: dateText,
+              })}
+              recorded={recorded.has(prayer)}
+              onPress={() => onToggle(prayer)}
+              disabled={disabled}
+            />
+            <Text
+              style={styles.label}
+              importantForAccessibility="no"
+              accessibilityElementsHidden
+            >
+              {t(`prayers.${prayer}`)}
+            </Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: tokens.spacing.xs },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
+  count: { color: tokens.colors.primary, fontSize: tokens.typography.small },
+  five: { flexDirection: 'row' },
+  column: { flex: 1, alignItems: 'center' },
+  label: { color: tokens.colors.text, fontSize: 11, textAlign: 'center' },
+});

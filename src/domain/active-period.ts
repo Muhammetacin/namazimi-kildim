@@ -28,6 +28,8 @@ export type ActivePeriod =
   | {
       /** Between sunrise and Dhuhr, or no times known around `now`. */
       readonly kind: 'none';
+      /** The event that started the gap (sunrise), if known. */
+      readonly since: ScheduledEvent | null;
       readonly next: ScheduledEvent | null;
       readonly remainingMs: number | null;
     };
@@ -64,7 +66,7 @@ export function activePeriod(
   const remainingMs = next ? next.at.getTime() - t : null;
 
   if (!current || !isPrayerEvent(current.event)) {
-    return { kind: 'none', next, remainingMs };
+    return { kind: 'none', since: current, next, remainingMs };
   }
   return {
     kind: 'prayer',

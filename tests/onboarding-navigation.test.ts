@@ -1,10 +1,14 @@
+import { testI18n } from './support/i18n';
 import {
   moveOnboarding,
   onboardingSteps,
 } from '../src/components/onboarding-navigation';
 
 test('preserves the approved onboarding sequence', () => {
-  expect(onboardingSteps).toEqual(['Dil', 'Konum', 'Başla']);
+  expect(onboardingSteps).toEqual(['language', 'location', 'start']);
+  expect(
+    onboardingSteps.map((step) => testI18n.t(`onboarding.steps.${step}`)),
+  ).toEqual(['Dil', 'Konum', 'Başla']);
 });
 
 test('advances through steps and returns home on completion', () => {

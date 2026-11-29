@@ -1,6 +1,7 @@
 import { normalizeStep } from './stepper-state';
 
-export const onboardingSteps = ['Dil', 'Konum', 'Başla'] as const;
+/** i18n keys under `onboarding.steps`; labels come from the translations. */
+export const onboardingSteps = ['language', 'location', 'start'] as const;
 
 export function moveOnboarding(
   current: number,

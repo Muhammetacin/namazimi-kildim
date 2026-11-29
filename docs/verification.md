@@ -56,3 +56,22 @@ Not covered by any job:
 - Diyanet times for places far from the reference cities (see [prayer-times-verification.md](prayer-times-verification.md)).
 - City search speed on a slow phone and the web chunk download over a slow network: NK-067.
 - UI for location, search and times: Epics 05 and 07.
+
+## Epic 05 coverage and gaps
+
+| Check                                                                                                                   | Where                                                 |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Saat and Vakitler screens end to end: active prayer, countdown, Kıldım once, boxes, sync between screens                | Jest integration (fixed clock, memory storage)        |
+| Midnight (Yatsı recorded on its own evening), DST night, after sunrise, unrecorded ≠ missed                             | Jest integration                                      |
+| Times screen: six equal rows, Güneş without box, active line, 12/24 h, method line, day navigation, future days blocked | Jest integration                                      |
+| Dial geometry; labels never overlap and stay inside the dial for every day of 2026 (Evergem, Istanbul, Oslo)            | Jest                                                  |
+| Real clock: minute boundary and return to the foreground                                                                | Jest with fake timers                                 |
+| i18n: fallback, missing keys, language change, RTL flag, no hard-coded UI text                                          | Jest                                                  |
+| Saat screen renders on device (counter and indicator text), Vakitler screen on Android                                  | Android smoke (UI dump), iOS smoke (OCR)              |
+| Screenshots of the Saat (Android, iOS) and Vakitler (Android) screens                                                   | CI artifacts `android-screenshots`, `ios-screenshots` |
+
+Not covered by any job:
+
+- Visual comparison with Final Design v1.3 and screen reader behaviour on a device: owner device test NK-076.
+- The dial on a 320 px wide screen on a real device (the SVG scales to the width; label bounds are tested in dial units).
+- Onboarding is not reachable from the UI until NK-050 decides when it is shown (Epic 07).

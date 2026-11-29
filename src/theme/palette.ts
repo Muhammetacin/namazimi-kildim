@@ -10,4 +10,14 @@ export const palette = {
   stepBorder: '#B9AB96',
   stepLine: '#CDBEAA',
   white: '#FFFFFF',
+  /** Final Design v1.3 card tone (NK-034). */
+  card: '#FBF7F0',
+  activeRow: '#EEF4E8',
+  activeRowBorder: '#D5E3CB',
+  rowBorder: '#E5DACA',
+  dialRing: '#CDBEAA',
+  dialInnerRing: '#E5DACA',
+  dialTick: '#A29580',
+  dialDot: '#A29177',
+  dialArcTrack: '#B8CBB4',
 } as const;

@@ -1,10 +1,10 @@
 import { AppTabs } from '../src/components/AppTabs';
-import { StorageProvider } from '../src/services/storage-context';
+import { AppProviders } from '../src/services/app-providers';
 
 export default function RootLayout() {
   return (
-    <StorageProvider>
+    <AppProviders>
       <AppTabs />
-    </StorageProvider>
+    </AppProviders>
   );
 }

@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { StorageError, type Storage } from '../src/application/storage';
-import {
-  STORAGE_ERROR_TITLE,
-  storageErrorMessages,
-} from '../src/components/StorageErrorScreen';
 import { createMemoryStorage } from '../src/infrastructure/storage/memory-storage';
 import { StorageProvider, useStorage } from '../src/services/storage-context';
+import { trText, WithI18n } from './support/i18n';
+
+const STORAGE_ERROR_TITLE = trText.storageError.title;
+const storageErrorMessages = trText.storageError;
 
 jest.mock('../src/infrastructure/storage/open-storage', () => ({
   openAppStorage: jest.fn(),
@@ -20,9 +20,11 @@ function Status() {
 test('provides repositories once storage is open', async () => {
   const open = jest.fn(async () => createMemoryStorage());
   render(
-    <StorageProvider open={open}>
-      <Status />
-    </StorageProvider>,
+    <WithI18n>
+      <StorageProvider open={open}>
+        <Status />
+      </StorageProvider>
+    </WithI18n>,
   );
   expect(screen.getByText('status:loading')).toBeTruthy();
   expect(await screen.findByText('status:ready')).toBeTruthy();
@@ -36,14 +38,16 @@ test.each(['quota', 'corrupt', 'unavailable', 'unsupportedVersion'] as const)(
       .mockRejectedValueOnce(new StorageError(kind))
       .mockResolvedValueOnce(createMemoryStorage());
     render(
-      <StorageProvider open={open}>
-        <Status />
-      </StorageProvider>,
+      <WithI18n>
+        <StorageProvider open={open}>
+          <Status />
+        </StorageProvider>
+      </WithI18n>,
     );
     expect(await screen.findByText(STORAGE_ERROR_TITLE)).toBeTruthy();
     expect(screen.getByText(storageErrorMessages[kind])).toBeTruthy();
     expect(storageErrorMessages[kind]).toMatch(/silinmedi/);
-    fireEvent.press(screen.getByText('Tekrar dene'));
+    fireEvent.press(screen.getByText(trText.common.retry));
     expect(await screen.findByText('status:ready')).toBeTruthy();
     expect(open).toHaveBeenCalledTimes(2);
   },
@@ -52,9 +56,11 @@ test.each(['quota', 'corrupt', 'unavailable', 'unsupportedVersion'] as const)(
 test('unknown failures are shown as unavailable', async () => {
   const open = jest.fn(() => Promise.reject(new Error('native crash')));
   render(
-    <StorageProvider open={open}>
-      <Status />
-    </StorageProvider>,
+    <WithI18n>
+      <StorageProvider open={open}>
+        <Status />
+      </StorageProvider>
+    </WithI18n>,
   );
   expect(
     await screen.findByText(storageErrorMessages.unavailable),
