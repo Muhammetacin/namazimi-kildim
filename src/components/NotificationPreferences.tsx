@@ -107,7 +107,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
               />
             ))}
           </View>
-          <SettingRow label={t('notifications.sound')}>
+          <SettingRow label={t('notifications.sound')} select>
             <Select
               label={t('notifications.sound')}
               value={prefs.sound}

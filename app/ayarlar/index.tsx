@@ -185,7 +185,7 @@ function SettingsBody({ app }: { app: Ready }) {
       </SettingRow>
 
       <SectionHeading>{t('settings.sections.times')}</SectionHeading>
-      <SettingRow label={t('settings.method')}>
+      <SettingRow label={t('settings.method')} select>
         <Select
           label={t('settings.method')}
           value={settings.method}
@@ -196,7 +196,7 @@ function SettingsBody({ app }: { app: Ready }) {
           onChange={(method) => save((current) => ({ ...current, method }))}
         />
       </SettingRow>
-      <SettingRow label={t('settings.asrLabel')}>
+      <SettingRow label={t('settings.asrLabel')} select>
         <Select
           label={t('settings.asrLabel')}
           value={settings.asrSchool}
@@ -229,7 +229,7 @@ function SettingsBody({ app }: { app: Ready }) {
       />
 
       <SectionHeading>{t('settings.sections.general')}</SectionHeading>
-      <SettingRow label={t('settings.language')}>
+      <SettingRow label={t('settings.language')} select>
         <Select
           label={t('settings.language')}
           value={settings.language}
@@ -248,7 +248,7 @@ function SettingsBody({ app }: { app: Ready }) {
           }}
         />
       </SettingRow>
-      <SettingRow label={t('settings.timeFormat')}>
+      <SettingRow label={t('settings.timeFormat')} select>
         <Select
           label={t('settings.timeFormat')}
           value={settings.timeFormat}

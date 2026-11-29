@@ -41,11 +41,12 @@ def size() -> tuple[int, int]:
     return int(w), int(h)
 
 
-def locate(label: str, attempts: int = 10):
+def locate(label: str, attempts: int = 10, tap: bool = True):
     width, height = size()
     for attempt in range(attempts):
         point = find(dump(), label)
-        if point and point[1] < height * 0.9:
+        # A tap needs the node clear of the bottom edge; a check only needs it.
+        if point and (not tap or point[1] < height * 0.9):
             return point
         if attempt >= 3 and attempt < 8:
             # Scroll down a bit: the target may be below the fold.
@@ -67,7 +68,7 @@ if command == "tap":
     time.sleep(1.5)
     print(f"tapped: {label}")
 elif command == "wait":
-    locate(label)
+    locate(label, tap=False)
     print(f"found: {label}")
 elif command == "has":
     text = ET.tostring(dump(), encoding="unicode")

@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { chevrons, useLayoutRtl } from './direction';
@@ -14,31 +20,39 @@ export function SectionHeading({ children }: { children: string }) {
   );
 }
 
-/** Label on the start side, a control on the end side. */
+/** Below this width a select moves under its label instead of shrinking it. */
+export const NARROW_WIDTH = 360;
+
+/**
+ * Label on the start side, a control on the end side. `select` rows stack
+ * on narrow phones (< 360 pt), so labels never wrap or shrink (v1.3).
+ */
 export function SettingRow({
   label,
   detail,
+  select = false,
   children,
 }: {
   label: string;
   detail?: string;
+  select?: boolean;
   children?: ReactNode;
 }) {
+  const { width } = useWindowDimensions();
+  const stacked = select && width < NARROW_WIDTH;
   return (
-    <View style={styles.row}>
-      <View style={styles.text}>
-        {/* v1.3: labels never wrap; long translations shrink slightly. */}
-        <Text
-          style={styles.label}
-          numberOfLines={children ? 1 : undefined}
-          adjustsFontSizeToFit={Boolean(children)}
-          minimumFontScale={0.8}
-        >
+    <View style={[styles.row, stacked && styles.stacked]}>
+      <View style={stacked ? styles.stackedText : styles.text}>
+        <Text style={styles.label} numberOfLines={children ? 1 : undefined}>
           {label}
         </Text>
         {detail ? <Text style={styles.detail}>{detail}</Text> : null}
       </View>
-      {children}
+      {stacked ? (
+        <View style={styles.stackedControl}>{children}</View>
+      ) : (
+        children
+      )}
     </View>
   );
 }
@@ -112,6 +126,14 @@ const styles = StyleSheet.create({
     borderBottomColor: tokens.colors.rowBorder,
   },
   text: { flex: 1, gap: 2 },
+  stacked: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 6,
+    paddingVertical: 10,
+  },
+  stackedText: { gap: 2 },
+  stackedControl: { alignSelf: 'stretch' },
   label: { color: tokens.colors.text, fontSize: 15 },
   detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   arrow: { color: tokens.colors.muted, fontSize: 22, paddingHorizontal: 8 },

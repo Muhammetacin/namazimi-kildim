@@ -1,7 +1,15 @@
 import { useState, type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { NARROW_WIDTH } from './SettingsParts';
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -29,6 +37,8 @@ export function Select<T extends string>({
 }: Props<T>) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  // On narrow phones the row stacks and the select takes the full width.
+  const narrow = useWindowDimensions().width < NARROW_WIDTH;
   const current = options.find((o) => o.value === value) ?? options[0];
   return (
     <>
@@ -37,7 +47,7 @@ export function Select<T extends string>({
         accessibilityLabel={`${label}: ${current.label}`}
         accessibilityHint={t('settings.selectHint')}
         onPress={() => setOpen(true)}
-        style={styles.box}
+        style={[styles.box, narrow && styles.fill]}
       >
         {current.icon}
         <Text numberOfLines={1} style={styles.value}>
@@ -91,7 +101,10 @@ export function Select<T extends string>({
 
 const styles = StyleSheet.create({
   box: {
-    width: 172,
+    // Equal width for every select (v1.3); proportional so the label next to
+    // it keeps room on 320 pt phones.
+    width: '45%',
+    maxWidth: 190,
     minHeight: 40,
     flexDirection: 'row',
     alignItems: 'center',
@@ -101,6 +114,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 10,
   },
+  fill: { width: '100%', maxWidth: '100%' },
   value: { flex: 1, color: tokens.colors.text, fontSize: 12 },
   caret: { color: tokens.colors.muted, fontSize: 12 },
   backdrop: {
