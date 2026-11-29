@@ -55,7 +55,13 @@ def locate(label: str, attempts: int = 10, tap: bool = True):
         point = find(dump(), label)
         # A tap needs the node clear of the bottom edge; a check only needs it.
         if point and (not tap or point[1] < height * 0.9):
-            return point
+            if not tap:
+                return point
+            # Tap only on a settled layout (keyboard or scroll animations).
+            time.sleep(0.8)
+            if find(dump(), label) == point:
+                return point
+            continue
         if attempt >= 3 and attempt < 8:
             # Scroll down a bit: the target may be below the fold.
             adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.75)),

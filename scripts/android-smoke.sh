@@ -32,7 +32,7 @@ shot location-search
 # Close the keyboard: it covers the results, and a scroll gesture over it
 # would be read as swipe typing.
 adb shell input keyevent 4
-sleep 1
+sleep 2
 ui tap 'Gent, Belçika*'
 ui wait 'Gent, Belçika, Seçili konum'
 shot location
