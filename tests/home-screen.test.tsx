@@ -215,10 +215,19 @@ test('rows have equal height; the current line never shifts the layout', async (
       flat(times().getByTestId(`time-row-${event}`).props.style).minHeight,
   );
   expect(new Set(heights)).toEqual(new Set([64]));
-  // The active line is positioned absolutely below the name.
-  const current = times().getByTestId('current-line');
-  expect(flat(current.props.style)).toMatchObject({
-    position: 'absolute',
-    top: '100%',
-  });
+  // Every row has a balance line above and the current line below the name,
+  // of equal height, so the name stays centred on its time.
+  const hidden = { includeHiddenElements: true };
+  const balance = times().getAllByTestId('balance-line', hidden);
+  const current = times().getAllByTestId('current-line', hidden);
+  expect(balance).toHaveLength(6);
+  expect(current).toHaveLength(6);
+  for (let i = 0; i < 6; i++) {
+    expect(flat(balance[i].props.style).height).toBe(
+      flat(current[i].props.style).height,
+    );
+  }
+  expect(
+    current.filter((c) => c.props.children === 'Şu anki vakit'),
+  ).toHaveLength(1);
 });

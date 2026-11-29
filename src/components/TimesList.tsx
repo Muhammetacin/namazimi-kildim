@@ -25,11 +25,14 @@ type Props = {
 };
 
 export const TIME_ROW_HEIGHT = 64;
+const META_LINE = 14;
 
 /**
  * Six rows of equal height (NK-034). Güneş has no square. The prayer name is
- * vertically aligned with its time (v1.3); "Şu anki vakit" hangs below the
- * name, positioned absolutely, so the highlight never shifts the layout.
+ * vertically aligned with its time (v1.3): an empty line above the name
+ * balances the "Şu anki vakit" line below it, which every row reserves, so
+ * the highlight never shifts the layout. (Absolute positioning would be
+ * clipped on Android.)
  */
 export function TimesList({
   day,
@@ -59,12 +62,17 @@ export function TimesList({
       >
         <SvgIcon name={event === 'isha' ? 'moon' : 'sun'} />
         <View style={styles.labels}>
+          <View testID="balance-line" style={styles.balance} />
           <Text style={styles.name}>{name}</Text>
-          {isActive && (
-            <Text testID="current-line" style={styles.meta}>
-              {t('times.current')}
-            </Text>
-          )}
+          <Text
+            testID="current-line"
+            style={styles.meta}
+            numberOfLines={1}
+            importantForAccessibility={isActive ? 'auto' : 'no'}
+            accessibilityElementsHidden={!isActive}
+          >
+            {isActive ? t('times.current') : ''}
+          </Text>
         </View>
         <Text style={styles.time}>
           {at ? formatTime(at) : t('times.unavailable')}
@@ -104,11 +112,11 @@ const styles = StyleSheet.create({
     borderColor: tokens.colors.activeRowBorder,
   },
   labels: { flex: 1, justifyContent: 'center' },
+  balance: { height: META_LINE },
   name: { color: tokens.colors.text, fontSize: 14, fontWeight: '600' },
   meta: {
-    position: 'absolute',
-    top: '100%',
-    left: 0,
+    height: META_LINE,
+    lineHeight: META_LINE,
     color: tokens.colors.primary,
     fontSize: 11,
   },
