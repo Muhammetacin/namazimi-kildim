@@ -34,11 +34,18 @@ export function HeatGrid({
   const { t } = useTranslation();
   const [width, setWidth] = useState(0);
   const square = (width - 6 * GAP) / 7;
-  // Square cells, capped in height for the month view.
+  // Square cells (aspect ratio until the width is known), capped in height
+  // for the month view. An explicit height replaces the aspect ratio: on
+  // native `aspectRatio: undefined` does not reset an earlier value.
   const cellSize =
-    maxCellHeight !== undefined && width > 0 && square > maxCellHeight
-      ? { aspectRatio: undefined, height: maxCellHeight }
-      : null;
+    width > 0
+      ? {
+          height:
+            maxCellHeight === undefined
+              ? square
+              : Math.min(square, maxCellHeight),
+        }
+      : styles.square;
   const weekdays = t('tracking.weekdaysShort', {
     returnObjects: true,
   }) as string[];
@@ -54,6 +61,7 @@ export function HeatGrid({
   return (
     <View
       style={styles.grid}
+      testID="heat-grid"
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       <View
@@ -119,7 +127,8 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: tokens.colors.muted,
   },
-  cell: { flex: 1, aspectRatio: 1 },
+  cell: { flex: 1 },
+  square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: tokens.colors.text },
   future: { opacity: 0.4 },
