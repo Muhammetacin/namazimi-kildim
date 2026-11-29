@@ -34,6 +34,9 @@ test.each([
 test('sunrise ends Fajr: no active prayer until Dhuhr', () => {
   const active = schedule.active(at('sunrise'));
   expect(active.kind).toBe('none');
+  expect(active.kind === 'none' && active.since).toMatchObject({
+    event: 'sunrise',
+  });
   expect(active.next).toMatchObject({ event: 'dhuhr', date: '2026-11-28' });
   expect(active.remainingMs).toBe(
     at('dhuhr').getTime() - at('sunrise').getTime(),
@@ -128,6 +131,7 @@ test('missing times (polar day) never crash and yield no false period', () => {
     activePeriod(new Date('2026-06-21T12:00:00Z'), [empty, empty, empty]),
   ).toEqual({
     kind: 'none',
+    since: null,
     next: null,
     remainingMs: null,
   });

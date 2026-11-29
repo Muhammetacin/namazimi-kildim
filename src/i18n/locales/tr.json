@@ -1,0 +1,104 @@
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Vaktini bil, ibadetini takip et."
+  },
+  "tabs": { "home": "Saat", "times": "Vakitler", "track": "Takip" },
+  "common": {
+    "back": "Geri",
+    "next": "İleri",
+    "finish": "Bitir",
+    "start": "Başla",
+    "retry": "Tekrar dene",
+    "loading": "Yükleniyor…",
+    "openSettings": "Ayarlar"
+  },
+  "prayers": {
+    "fajr": "Sabah",
+    "sunrise": "Güneş",
+    "dhuhr": "Öğle",
+    "asr": "İkindi",
+    "maghrib": "Akşam",
+    "isha": "Yatsı"
+  },
+  "duration": { "hoursMinutes": "{{hours}} sa {{minutes}} dk" },
+  "date": {
+    "months": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "weekdays": [
+      "Pazartesi",
+      "Salı",
+      "Çarşamba",
+      "Perşembe",
+      "Cuma",
+      "Cumartesi",
+      "Pazar"
+    ],
+    "long": "{{day}} {{month}} {{year}}",
+    "dial": "{{day}} {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "{{prayer}} Namazı",
+    "untilNextPrayer": "{{prayer}} vaktine kadar",
+    "remaining": "Vaktin bitmesine {{duration}}",
+    "untilNext": "Sıradaki vakte {{duration}}",
+    "today": "Bugün",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Kıldım",
+    "marked": "✓ Elhamdülillah, kıldım",
+    "notYet": "Henüz namaz vakti değil",
+    "dialLabel": "{{title}}, {{detail}}",
+    "location": "Konum: {{city}}"
+  },
+  "times": {
+    "title": "Namaz Vakitleri",
+    "today": "Bugün",
+    "current": "Şu anki vakit",
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Namaz Takibi",
+    "empty": "Henüz takip verisi yok.",
+    "square": "{{prayer}}, {{date}}"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "asr": { "standard": "Maliki/Şafii/Hanbeli", "hanafi": "Hanefi" },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Muslim World League",
+      "isna": "ISNA",
+      "egypt": "Mısır",
+      "karachi": "Karaçi"
+    }
+  },
+  "onboarding": {
+    "steps": { "language": "Dil", "location": "Konum", "start": "Başla" }
+  },
+  "empty": {
+    "noTimesTitle": "Vakitler hesaplanamadı",
+    "noTimesBody": "Bu konum ve tarih için güneş doğmuyor veya batmıyor. Ayarlardan başka bir konum seçebilirsin."
+  },
+  "storageError": {
+    "title": "Kayıtlar açılamadı",
+    "quota": "Cihazda yer kalmadı. Kayıtlarınız silinmedi; biraz yer açıp tekrar deneyin.",
+    "corrupt": "Kayıtlar okunamadı. Verileriniz silinmedi; uygulamayı yeniden başlatıp tekrar deneyin.",
+    "unavailable": "Kayıt alanı açılamadı. Verileriniz silinmedi. Tarayıcıda gizli gezinme açıksa normal bir pencere kullanın.",
+    "unsupportedVersion": "Kayıtlar uygulamanın daha yeni bir sürümüyle oluşturulmuş. Verileriniz silinmedi; uygulamayı güncelleyin."
+  }
+}

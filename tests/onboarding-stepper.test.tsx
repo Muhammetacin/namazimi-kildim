@@ -6,7 +6,10 @@ import {
 } from 'react-native';
 import { OnboardingStepper } from '../src/components/OnboardingStepper';
 import { onboardingSteps } from '../src/components/onboarding-navigation';
+import { testI18n } from './support/i18n';
 import { tokens } from '../src/theme/tokens';
+
+const labels = onboardingSteps.map((s) => testI18n.t(`onboarding.steps.${s}`));
 
 type El = { props: { children?: unknown; style?: unknown } };
 
@@ -18,7 +21,7 @@ function flat(el: El) {
 
 function render(current: number) {
   const row = OnboardingStepper({
-    steps: onboardingSteps,
+    steps: labels,
     current,
   }) as unknown as El;
   return (row.props.children as El[]).map((step) => {

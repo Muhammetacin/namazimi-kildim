@@ -1,3 +1,11 @@
 # Presentation components
 
 Shared accessible UI components; follow Final Design v1.3.
+
+## Shared screen parts (Epic 05)
+
+- `ScreenHeader`: top bar of Saat, Vakitler and Takip with the v1.3 settings icon (two sliders). Props: `location` (+ `pin`) or `title`.
+- `EmptyState`: title, optional body and action; `tone="alert"` for errors. Used for loading, dates without times (polar day/night) and storage errors. All texts come from i18n.
+- `PrayerDial`: the 24-hour dial; geometry in `dial-geometry.ts` (pure, tested over a year of dates). Has a text equivalent via `accessibilityLabel`.
+- `DailyTracker`, `TimesList`, `DateNavigator`: today's five squares, the six time rows and the ‹ date › navigation.
+- No hard-coded user-facing text in `app/` and `src/components/`: a test enforces it (except the diagnose screen's test markers).

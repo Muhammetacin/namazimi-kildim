@@ -1,8 +1,16 @@
+import type { TFunction } from 'i18next';
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { Icon } from './Icon';
 
 export function AppTabs() {
+  const { t } = useTranslation();
+  return appTabs(t);
+}
+
+/** Pure element builder, so the tab structure can be tested without a navigator. */
+export function appTabs(t: TFunction) {
   return (
     <Tabs
       screenOptions={{
@@ -15,21 +23,21 @@ export function AppTabs() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Saat',
+          title: t('tabs.home'),
           tabBarIcon: ({ color }) => <Icon name="clock" color={color} />,
         }}
       />
       <Tabs.Screen
         name="vakitler"
         options={{
-          title: 'Vakitler',
+          title: t('tabs.times'),
           tabBarIcon: ({ color }) => <Icon name="calendar" color={color} />,
         }}
       />
       <Tabs.Screen
         name="takip"
         options={{
-          title: 'Takip',
+          title: t('tabs.track'),
           tabBarIcon: ({ color }) => <Icon name="grid" color={color} />,
         }}
       />

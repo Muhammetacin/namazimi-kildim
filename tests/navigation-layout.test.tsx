@@ -1,7 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { AppTabs as RootLayout } from '../src/components/AppTabs';
+import { appTabs } from '../src/components/AppTabs';
+import { testI18n } from './support/i18n';
 import { Screen } from '../src/components/Screen';
 import { tokens } from '../src/theme/tokens';
+
+const RootLayout = () => appTabs(testI18n.t);
 
 test('exposes the three approved primary tab destinations', () => {
   const layout = RootLayout();
@@ -10,6 +13,14 @@ test('exposes the three approved primary tab destinations', () => {
     return tab.props.name;
   });
   expect(names).toEqual(['index', 'vakitler', 'takip']);
+  expect(
+    tabs
+      .slice(0, 3)
+      .map(
+        (tab: { props: { options: { title: string } } }) =>
+          tab.props.options.title,
+      ),
+  ).toEqual(['Saat', 'Vakitler', 'Takip']);
   expect(tabs[3].props.options.href).toBeNull();
   expect(tabs[4].props.options.href).toBeNull();
   expect(tabs[5].props).toMatchObject({

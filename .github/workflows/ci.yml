@@ -96,6 +96,13 @@ jobs:
           target: google_apis
           disable-animations: true
           script: bash scripts/android-smoke.sh
+      - name: Upload Android screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots
+          path: /tmp/*-android.png
+          if-no-files-found: ignore
   ios-smoke:
     needs: quality
     if: needs.quality.outputs.smoke_required == 'true'
@@ -115,3 +122,10 @@ jobs:
         run: pod install
       - name: iOS simulator build and startup
         run: bash scripts/ios-smoke.sh
+      - name: Upload iOS screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-screenshots
+          path: /tmp/*-ios.png
+          if-no-files-found: ignore

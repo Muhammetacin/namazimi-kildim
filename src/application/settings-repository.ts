@@ -23,24 +23,32 @@ export type SettingsRepository = {
    * is left untouched until the user saves again.
    */
   get(): Promise<Settings>;
+  /** Like `get`, and tells whether settings were ever saved. */
+  load(): Promise<{ settings: Settings; stored: boolean }>;
   /** Validates and stores; rejects with InvalidSettingsError. */
   save(settings: Settings): Promise<Settings>;
   update(change: (current: Settings) => Settings): Promise<Settings>;
 };
 
 export function createSettingsRepository(storage: Storage): SettingsRepository {
-  async function get(): Promise<Settings> {
+  async function load(): Promise<{ settings: Settings; stored: boolean }> {
     let raw: unknown;
     try {
       raw = await storage.readSettings();
     } catch (error) {
       if (isStorageError(error) && error.kind === 'corrupt') {
-        return DEFAULT_SETTINGS;
+        return { settings: DEFAULT_SETTINGS, stored: false };
       }
       throw error;
     }
-    if (raw === null || raw === undefined) return DEFAULT_SETTINGS;
-    return decodeSettings(raw).value;
+    if (raw === null || raw === undefined) {
+      return { settings: DEFAULT_SETTINGS, stored: false };
+    }
+    return { settings: decodeSettings(raw).value, stored: true };
+  }
+
+  async function get(): Promise<Settings> {
+    return (await load()).settings;
   }
 
   async function save(settings: Settings): Promise<Settings> {
@@ -56,6 +64,7 @@ export function createSettingsRepository(storage: Storage): SettingsRepository {
 
   return {
     get,
+    load,
     save,
     async update(change) {
       return save(change(await get()));

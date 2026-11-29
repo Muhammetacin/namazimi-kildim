@@ -44,3 +44,12 @@ test('completed stepper number keeps AA contrast on its fill', () => {
     4.5,
   );
 });
+
+test('v1.3 surfaces for the home and times screens', () => {
+  expect(palette.card).toBe('#FBF7F0');
+  expect(palette.activeRow).toBe('#EEF4E8');
+  expect(contrast(palette.text, palette.card)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(palette.primary, palette.activeRow)).toBeGreaterThanOrEqual(
+    4.5,
+  );
+});

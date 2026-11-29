@@ -1,35 +1,125 @@
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../src/components/Button';
+import { DailyTracker } from '../src/components/DailyTracker';
+import { EmptyState } from '../src/components/EmptyState';
+import {
+  activePrayerText,
+  clockTime,
+  kildimButtonState,
+} from '../src/components/home-text';
+import { PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
+import { ScreenHeader } from '../src/components/ScreenHeader';
+import { TIME_EVENTS, type TimeEvent } from '../src/domain/prayer-times';
+import { formatDialDate } from '../src/i18n/format';
+import {
+  useApp,
+  useDayRecords,
+  type AppState,
+} from '../src/services/app-context';
+import { useNow } from '../src/services/clock';
 import { diagnoseRequested } from '../src/services/diagnose-launch';
 import { tokens } from '../src/theme/tokens';
 
 export default function Home() {
-  const router = useRouter();
-
+  const app = useApp();
+  const { t } = useTranslation();
   if (diagnoseRequested()) return <Redirect href="/diagnose" />;
+  if (app.status !== 'ready') {
+    return (
+      <Screen>
+        <EmptyState title={t('common.loading')} />
+      </Screen>
+    );
+  }
+  return <Clock app={app} />;
+}
+
+function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
+  const { t, i18n } = useTranslation();
+  const now = useNow();
+  const { schedule, settings, records } = app;
+  const language = i18n.language;
+  const today = schedule.today(now);
+  const day = schedule.day(today);
+  const period = schedule.active(now);
+  const todayRecords = useDayRecords(records, today);
+  const activeDate = period.kind === 'prayer' ? period.date : today;
+  const activeRecords = useDayRecords(records, activeDate);
+  const text = activePrayerText(t, period, language);
+  const button = kildimButtonState(
+    t,
+    period,
+    period.kind === 'prayer' && activeRecords.prayers.has(period.prayer),
+  );
+  const labels = Object.fromEntries(
+    TIME_EVENTS.map((e) => [e, t(`prayers.${e}`)]),
+  ) as Record<TimeEvent, string>;
+  const city = settings.location.name.split(',')[0] || settings.location.name;
+  const ignore = () => undefined; // failures revert the optimistic update
 
   return (
     <Screen>
-      <View style={styles.container}>
-        <Text accessibilityRole="header" style={styles.title}>
-          Namazımı Kıldım!
-        </Text>
-        <Text style={styles.subtitle}>Vaktini bil, ibadetini takip et.</Text>
-        <Button label="Başla" onPress={() => router.push('/onboarding')} />
-        <Button label="Ayarlar" onPress={() => router.push('/ayarlar')} />
-      </View>
+      <ScreenHeader location={city} pin />
+      <PrayerDial
+        day={day}
+        period={period}
+        now={now}
+        timeZone={settings.timeZone}
+        labels={labels}
+        dateText={formatDialDate(t, today, language)}
+        timeText={clockTime(
+          now,
+          settings.timeZone,
+          settings.timeFormat,
+          language,
+        )}
+        compactTime={settings.timeFormat === '12h'}
+        accessibilityLabel={text?.accessibility ?? t('empty.noTimesTitle')}
+      />
+      {text ? (
+        <View style={styles.centre}>
+          <Text accessibilityRole="header" style={styles.title}>
+            {text.title}
+          </Text>
+          <Text style={styles.muted}>{text.detail}</Text>
+        </View>
+      ) : (
+        <EmptyState
+          title={t('empty.noTimesTitle')}
+          body={t('empty.noTimesBody')}
+        />
+      )}
+      <DailyTracker
+        date={today}
+        recorded={todayRecords.prayers}
+        onToggle={(prayer) => records.toggle(today, prayer).catch(ignore)}
+      />
+      <Button
+        label={button.label}
+        disabled={button.disabled}
+        onPress={() => {
+          if (period.kind === 'prayer')
+            records.mark(period.date, period.prayer).catch(ignore);
+        }}
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { gap: tokens.spacing.md },
+  centre: { alignItems: 'center', gap: 5 },
   title: {
     color: tokens.colors.primary,
-    fontSize: tokens.typography.title,
+    fontSize: 25,
     fontWeight: '600',
+    textAlign: 'center',
   },
-  subtitle: { color: tokens.colors.text, fontSize: tokens.typography.body },
+  muted: {
+    color: tokens.colors.muted,
+    fontSize: tokens.typography.small,
+    textAlign: 'center',
+  },
 });
