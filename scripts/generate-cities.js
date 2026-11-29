@@ -12,7 +12,7 @@ const admin1 = require('cities.json/admin1.json');
 const tzLookup = require('@photostructure/tz-lookup');
 const aliases = require('./city-aliases.json');
 
-const LANGUAGES = ['tr', 'en', 'nl', 'fr', 'de', 'ar'];
+const LANGUAGES = ['tr', 'en', 'nl', 'fr', 'de', 'ar', 'it', 'es'];
 const out = path.join(
   path.dirname(require.resolve('./city-aliases.json')),
   '..',

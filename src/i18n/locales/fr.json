@@ -219,7 +219,6 @@
     "useDevice": "Utiliser ma position",
     "useDeviceDetail": "Déterminer automatiquement par GPS",
     "locating": "Recherche de la position…",
-    "defaultLocation": "Lieu par défaut",
     "currentLocation": "Lieu choisi",
     "deviceLocation": "Ville proche",
     "loadingCities": "Chargement des villes…",

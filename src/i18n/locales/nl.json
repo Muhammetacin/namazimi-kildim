@@ -219,7 +219,6 @@
     "useDevice": "Mijn locatie gebruiken",
     "useDeviceDetail": "Automatisch bepalen met gps",
     "locating": "Locatie zoeken…",
-    "defaultLocation": "Standaardlocatie",
     "currentLocation": "Gekozen locatie",
     "deviceLocation": "Stad in de buurt",
     "loadingCities": "Steden laden…",

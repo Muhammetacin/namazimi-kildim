@@ -111,7 +111,9 @@ describe('embedded city dataset (offline)', () => {
   });
 });
 
-test('country names exist in all six languages', () => {
+test('country names exist in all eight languages', () => {
+  expect(countryName('TR', 'it')).toBe('Turchia');
+  expect(countryName('BE', 'es')).toBe('Bélgica');
   expect(countryName('BE', 'tr')).toBe('Belçika');
   expect(countryName('BE', 'nl')).toBe('België');
   expect(countryName('TR', 'de')).toBe('Türkei');

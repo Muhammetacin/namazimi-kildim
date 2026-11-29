@@ -27,10 +27,19 @@ function leaves(node: unknown, prefix = ''): Map<string, string> {
 const placeholders = (text: string) =>
   [...text.matchAll(/{{(\w+)}}/g)].map((m) => m[1]).sort();
 
-const OTHERS = ['en', 'nl', 'fr', 'de', 'ar'] as const;
+const OTHERS = ['en', 'nl', 'fr', 'de', 'ar', 'it', 'es'] as const;
 
-test('six languages; Turkish is the source and the fallback', () => {
-  expect(Object.keys(resources)).toEqual(['tr', 'en', 'nl', 'fr', 'de', 'ar']);
+test('eight languages; Turkish is the source and the fallback', () => {
+  expect(Object.keys(resources)).toEqual([
+    'tr',
+    'en',
+    'nl',
+    'fr',
+    'de',
+    'ar',
+    'it',
+    'es',
+  ]);
   const i18n = createI18n('nl', () => undefined);
   expect(i18n.t('tabs.home')).toBe('Klok');
   expect(i18n.t('app.name')).toBe('Namazımı Kıldım!');

@@ -24,6 +24,12 @@ ui wait 'Devam et →'
 shot welcome
 ui tap 'Devam et →'
 ui wait 'Neredesin?'
+# No preset cities: search and pick one (owner decision 2026-11-29).
+ui tap 'Şehir veya ülke ara'
+adb shell input text 'Gent'
+sleep 2
+ui tap 'Gent, Belçika*'
+ui wait 'Gent, Belçika, Seçili konum'
 shot location
 ui tap 'Devam et →'
 ui wait 'Vaktini hatırlatalım.'
@@ -104,6 +110,7 @@ ui wait 'Namaz Takibi'
 grep_track() { adb shell uiautomator dump /sdcard/track.xml > /dev/null; adb pull /sdcard/track.xml /tmp/track.xml > /dev/null; }
 grep_track
 grep -F 'beş vakit tamamlanan' /tmp/track.xml
+grep -F 'Bu ay kılınan' /tmp/track.xml
 shot track-month
 ui tap 'Hafta'
 shot track-week

@@ -219,7 +219,6 @@
     "useDevice": "استخدام موقعي",
     "useDeviceDetail": "تحديد تلقائي عبر GPS",
     "locating": "جارٍ تحديد الموقع…",
-    "defaultLocation": "الموقع الافتراضي",
     "currentLocation": "الموقع المختار",
     "deviceLocation": "مدينة قريبة",
     "loadingCities": "جارٍ تحميل المدن…",

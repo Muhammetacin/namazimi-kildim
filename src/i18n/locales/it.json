@@ -1,0 +1,260 @@
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Conosci l'orario, tieni traccia delle tue preghiere."
+  },
+  "tabs": {
+    "home": "Orologio",
+    "times": "Orari",
+    "track": "Diario"
+  },
+  "common": {
+    "back": "Indietro",
+    "retry": "Riprova",
+    "loading": "Caricamento…",
+    "openSettings": "Impostazioni",
+    "close": "Chiudi",
+    "cancel": "Annulla"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Alba",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "date": {
+    "months": [
+      "gennaio",
+      "febbraio",
+      "marzo",
+      "aprile",
+      "maggio",
+      "giugno",
+      "luglio",
+      "agosto",
+      "settembre",
+      "ottobre",
+      "novembre",
+      "dicembre"
+    ],
+    "weekdays": [
+      "lunedì",
+      "martedì",
+      "mercoledì",
+      "giovedì",
+      "venerdì",
+      "sabato",
+      "domenica"
+    ],
+    "long": "{{day}} {{month}} {{year}}",
+    "dial": "{{day}} {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "Preghiera di {{prayer}}",
+    "untilNextPrayer": "Fino a {{prayer}}",
+    "remaining": "Tempo rimasto: {{duration}}",
+    "untilNext": "Prossima preghiera tra {{duration}}",
+    "today": "Oggi",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Pregato",
+    "marked": "✓ Alhamdulillah, pregato",
+    "notYet": "Non è ancora ora di pregare",
+    "dialLabel": "{{title}}, {{detail}}"
+  },
+  "times": {
+    "title": "Orari di preghiera",
+    "today": "Oggi",
+    "current": "Preghiera attuale",
+    "previousDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Diario delle preghiere",
+    "empty": "Ancora nessun dato.",
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Settimana",
+      "month": "Mese",
+      "year": "Anno"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "weekSameMonth": "{{from}}–{{to}} {{month}}",
+    "weekTwoMonths": "{{from}} {{fromMonth}} – {{to}} {{toMonth}}",
+    "yearDays": "{{count}} giorni",
+    "weekdaysShort": ["lun", "mar", "mer", "gio", "ven", "sab", "dom"],
+    "monthsShort": [
+      "gen",
+      "feb",
+      "mar",
+      "apr",
+      "mag",
+      "giu",
+      "lug",
+      "ago",
+      "set",
+      "ott",
+      "nov",
+      "dic"
+    ],
+    "prayed": {
+      "week": "Preghiere questa settimana",
+      "month": "Preghiere questo mese",
+      "year": "Preghiere quest'anno"
+    },
+    "complete": {
+      "week": "Giorni con tutte e cinque questa settimana",
+      "month": "Giorni con tutte e cinque questo mese",
+      "year": "Giorni con tutte e cinque quest'anno"
+    },
+    "prayedUnit": "Preghiere",
+    "completeUnit": "Giorni",
+    "hint": "Tocca un giorno per vedere i dettagli.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Scala di colori: da 0 a 5 preghiere",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} preghiere registrate, {{complete}} giorni con tutte e cinque le preghiere. Tocca il nome di un mese per vederne i giorni.",
+    "openMonth": "Apri {{month}}"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "asr": {
+      "standard": "Maliki/Shafi'i/Hanbali",
+      "hanafi": "Hanafi"
+    },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Muslim World League",
+      "isna": "ISNA",
+      "egypt": "Egitto",
+      "karachi": "Karachi"
+    },
+    "sections": {
+      "location": "Posizione",
+      "times": "Orari di preghiera",
+      "notifications": "Notifiche",
+      "general": "Generali",
+      "data": "Dati e privacy"
+    },
+    "location": "Posizione",
+    "autoLocation": "Posizione automatica",
+    "method": "Metodo di calcolo",
+    "asrLabel": "Calcolo dell'Asr",
+    "reminders": "Promemoria di preghiera",
+    "notificationPrefs": "Preferenze di notifica",
+    "language": "Lingua dell'app",
+    "timeFormat": "Formato orario",
+    "formats": {
+      "24h": "24 ore",
+      "12h": "12 ore"
+    },
+    "selectHint": "Apre le opzioni",
+    "restartForDirection": "La direzione del testo cambia alla prossima apertura dell'app.",
+    "privacy": "Le tue preghiere registrate sono personali. Nessun account richiesto; i tuoi dati restano solo su questo dispositivo.",
+    "export": "Esporta dati",
+    "exportDetail": "Salva o condividi un file di backup (JSON)",
+    "exportFailed": "Esportazione non riuscita. I tuoi dati non sono cambiati.",
+    "import": "Importa dati",
+    "importDetail": "Ripristina da un file di backup",
+    "importConfirm": "Il file contiene {{count}} registrazioni. Verranno unite alle tue registrazioni attuali; le impostazioni saranno sostituite da quelle del file.",
+    "importAction": "Importa",
+    "imported": "{{added}} registrazioni aggiunte, {{existing}} già presenti, {{skipped}} saltate.",
+    "importErrors": {
+      "notJson": "Impossibile leggere questo file.",
+      "wrongFormat": "Questo file non è un backup di Namazımı Kıldım!.",
+      "newerVersion": "Questo backup proviene da una versione più recente dell'app. Aggiorna prima l'app.",
+      "failed": "Impossibile completare l'importazione. Le registrazioni già aggiunte restano salvate; puoi riprovare."
+    },
+    "version": "Versione {{version}}"
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Lingua",
+      "location": "Posizione",
+      "start": "Inizia"
+    },
+    "welcome": {
+      "subtitle": "Un semplice orologio di preghiera, con te tutto il giorno.",
+      "language": "Scegli la lingua",
+      "dialLabel": "Orologio di preghiera con un segno di spunta",
+      "privacy": "Nessun account. I tuoi dati sono tuoi."
+    },
+    "continue": "Continua →",
+    "ready": "Sono pronto →",
+    "skip": "Salta per ora"
+  },
+  "empty": {
+    "noTimesTitle": "Impossibile calcolare gli orari",
+    "noTimesBody": "In questo luogo e in questa data il sole non sorge o non tramonta. Puoi scegliere un'altra posizione nelle impostazioni."
+  },
+  "storageError": {
+    "title": "Impossibile aprire le registrazioni",
+    "quota": "Il dispositivo non ha più spazio. Le tue registrazioni non sono state eliminate; libera un po' di spazio e riprova.",
+    "corrupt": "Impossibile leggere le registrazioni. I tuoi dati non sono stati eliminati; riavvia l'app e riprova.",
+    "unavailable": "Impossibile aprire l'archivio. I tuoi dati non sono stati eliminati. Se la navigazione privata è attiva, usa una finestra normale.",
+    "unsupportedVersion": "Le registrazioni sono state create da una versione più recente dell'app. I tuoi dati non sono stati eliminati; aggiorna l'app."
+  },
+  "detail": {
+    "title": "Dettaglio del giorno",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "pregate",
+    "ringAccessible": "{{count}}/5 preghiere registrate",
+    "hint": "Tocca le caselle per modificare le registrazioni.",
+    "previousDay": "Giorno precedente",
+    "nextDay": "Giorno successivo",
+    "invalidDate": "Questa data non può essere mostrata."
+  },
+  "location": {
+    "title": "Posizione",
+    "heading": "Dove ti trovi?",
+    "subtitle": "Impostiamo gli orari di preghiera per la tua posizione.",
+    "search": "Cerca una città o un paese",
+    "useDevice": "Usa la mia posizione",
+    "useDeviceDetail": "Rileva automaticamente con il GPS",
+    "locating": "Ricerca della posizione…",
+    "currentLocation": "Posizione scelta",
+    "deviceLocation": "Città vicina",
+    "loadingCities": "Caricamento delle città…",
+    "tooShort": "Scrivi almeno 2 lettere per cercare.",
+    "noResults": "Nessun risultato per «{{query}}».",
+    "denied": "Permesso di posizione non concesso. Puoi scegliere la tua città qui sotto.",
+    "deniedPermanent": "Il permesso di posizione è disattivato. Attivalo nelle impostazioni del dispositivo o scegli la tua città qui sotto.",
+    "unavailable": "I servizi di localizzazione sono disattivati o non disponibili su questo dispositivo. Puoi scegliere la tua città qui sotto.",
+    "timeout": "Impossibile trovare la tua posizione. Riprova o scegli la tua città qui sotto.",
+    "failed": "Impossibile salvare la posizione. Riprova.",
+    "openDeviceSettings": "Apri le impostazioni del dispositivo",
+    "privacy": "La tua posizione serve solo per gli orari di preghiera.",
+    "done": "Fatto"
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "heading": "Te lo ricordiamo noi.",
+    "subtitle": "Un piccolo promemoria quando inizia l'orario di preghiera.",
+    "enabled": "Notifiche di preghiera",
+    "which": "Quali preghiere?",
+    "prayer": "Notifica di {{prayer}}",
+    "timing": "Momento della notifica",
+    "lead": {
+      "0": "All'inizio dell'orario",
+      "5": "5 minuti prima",
+      "15": "15 minuti prima",
+      "30": "30 minuti prima"
+    },
+    "sound": "Suono di notifica",
+    "sounds": {
+      "soft": "Suono leggero",
+      "default": "Predefinito",
+      "silent": "Silenzioso"
+    },
+    "endReminder": "Ricorda prima della fine",
+    "endReminderDetail": "15 minuti prima, se non segnata.",
+    "done": "Fatto"
+  }
+}

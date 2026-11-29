@@ -160,6 +160,8 @@ describe('onboarding (NK-044, NK-050)', () => {
       'Français',
       'Deutsch',
       'العربية',
+      'Italiano',
+      'Español',
     ]);
     expect(screen.getByLabelText('Türkçe').props.accessibilityState).toEqual({
       checked: true,
@@ -259,14 +261,32 @@ describe('onboarding (NK-044, NK-050)', () => {
 });
 
 describe('location (NK-046)', () => {
-  test('onboarding mode: stepper 2/3 and Devam et; default subtitle from the real state', async () => {
-    renderWith(<OnboardingLocation />);
+  test('onboarding mode: no preset city; Devam et only after a choice', async () => {
+    const { backend } = renderWith(<OnboardingLocation />);
     expect(await screen.findByLabelText('2. Konum')).toBeTruthy();
     expect(
-      screen.getByLabelText('Evergem, Belçika, Varsayılan konum'),
+      screen.getByLabelText('Konumumu kullan, GPS ile otomatik belirle'),
     ).toBeTruthy();
+    // Only the GPS card: no Evergem or other ready-made options.
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    expect(screen.queryByText(/Evergem/)).toBeNull();
     expect(screen.queryByText('Tamam')).toBeNull();
-    fireEvent.press(screen.getByText('Devam et →'));
+    const next = screen.getByRole('button', { name: 'Devam et →' });
+    expect(next.props.accessibilityState).toMatchObject({ disabled: true });
+    fireEvent.press(next);
+    expect(mockRouter.push).not.toHaveBeenCalled();
+
+    fireEvent.changeText(screen.getByLabelText('Şehir veya ülke ara'), 'gent');
+    fireEvent.press(await screen.findByLabelText('Gent, Belçika, Belçika'));
+    expect(
+      await screen.findByLabelText('Gent, Belçika, Seçili konum'),
+    ).toBeTruthy();
+    await waitFor(() =>
+      expect(backend.preferences.get('settings')).toMatchObject({
+        location: { name: 'Gent, Belçika' },
+      }),
+    );
+    fireEvent.press(screen.getByRole('button', { name: 'Devam et →' }));
     expect(mockRouter.push).toHaveBeenCalledWith('/onboarding/bildirimler');
   });
 
