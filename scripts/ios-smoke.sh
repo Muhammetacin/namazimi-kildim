@@ -25,5 +25,25 @@ pid="${launch##*: }"
 sleep 10
 xcrun simctl spawn "$udid" launchctl list | awk -v pid="$pid" '$1 == pid { found=1 } END { exit !found }'
 xcrun simctl io "$udid" screenshot /tmp/foundation-ios.png
+swift scripts/ocr.swift /tmp/foundation-ios.png | tee /tmp/foundation-ios.txt
+# OCR may drop Turkish dots, so match the title loosely.
+grep -Ei 'Namaz.m. K.ld.m' /tmp/foundation-ios.txt
+if grep -Ei 'Kay.tlar a..lamad' /tmp/foundation-ios.txt; then
+  echo "Local storage failed to open on iOS" >&2
+  exit 1
+fi
 data="$(xcrun simctl get_app_container "$udid" "$app_id" data)"
 python3 scripts/check-sqlite-schema.py "$data/Documents/SQLite"
+# Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
+# Relaunch with a launch argument: openurl would show a confirmation dialog.
+xcrun simctl terminate "$udid" "$app_id"
+xcrun simctl launch "$udid" "$app_id" -nkDiagnostics YES
+for attempt in $(seq 1 12); do
+  sleep 5
+  xcrun simctl io "$udid" screenshot /tmp/tani-ios.png
+  swift scripts/ocr.swift /tmp/tani-ios.png > /tmp/tani-ios.txt
+  if grep -Eq 'H.R: TAMAM|HATA' /tmp/tani-ios.txt; then break; fi
+done
+cat /tmp/tani-ios.txt
+grep -E 'TAN.: TAMAM' /tmp/tani-ios.txt
+grep -E 'H.R: TAMAM' /tmp/tani-ios.txt

@@ -1,0 +1,28 @@
+{
+  "institution": "T.C. Diyanet İşleri Başkanlığı (Presidency of Religious Affairs)",
+  "retrieved": "2026-11-28",
+  "columns": "fajr = İmsak/Fajr, sunrise = Güneş/Sun, dhuhr = Öğle, asr = İkindi (asr-i evvel), maghrib = Akşam, isha = Yatsı; local time",
+  "city": "Beek (Maastricht)",
+  "countryCode": "NL",
+  "diyanetId": 13798,
+  "timeZone": "Europe/Amsterdam",
+  "coordinates": {
+    "latitude": 50.941,
+    "longitude": 5.797,
+    "source": "GeoNames"
+  },
+  "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13798/beek-maastricht-prayer-times",
+  "season": "verified",
+  "method": "Rows as quoted verbatim by the web search index for the official page; used as an independent check of the abroad calibration.",
+  "rows": [
+    {
+      "date": "2026-09-15",
+      "fajr": "05:17",
+      "sunrise": "07:05",
+      "dhuhr": "13:37",
+      "asr": "17:04",
+      "maghrib": "20:00",
+      "isha": "21:33"
+    }
+  ]
+}

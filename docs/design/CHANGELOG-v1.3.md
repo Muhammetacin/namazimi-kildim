@@ -33,3 +33,10 @@ panel exist only in the prototype and are not part of the app.
 | Navigation icons are clock (Saat), calendar (Vakitler), grid (Takip)                               | NK-011, NK-012         |
 | Stepper: active = emerald fill with white number, done = light green, pending = bordered circle    | NK-013                 |
 | Third onboarding step is labeled "Başla" (not "Bildirim")                                          | NK-013, NK-044         |
+
+## Owner decisions after approval
+
+| Decision                                                                                          | Date       | Tickets        |
+| ------------------------------------------------------------------------------------------------- | ---------- | -------------- |
+| Default "İkindi hesaplaması" is "Standart" (asr-i evvel, as published by Diyanet) instead of "Hanefi" | 2026-11-28 | NK-019, NK-025 |
+| Yatsı stays active until the next Sabah (as in the prototype)                                      | 2026-11-28 | NK-026         |

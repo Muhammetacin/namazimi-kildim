@@ -1,0 +1,37 @@
+{
+  "institution": "T.C. Diyanet İşleri Başkanlığı (Presidency of Religious Affairs)",
+  "retrieved": "2026-11-28",
+  "columns": "fajr = İmsak/Fajr, sunrise = Güneş/Sun, dhuhr = Öğle, asr = İkindi (asr-i evvel), maghrib = Akşam, isha = Yatsı; local time",
+  "city": "Eindhoven",
+  "countryCode": "NL",
+  "diyanetId": 13978,
+  "timeZone": "Europe/Amsterdam",
+  "coordinates": {
+    "latitude": 51.441,
+    "longitude": 5.478,
+    "source": "GeoNames"
+  },
+  "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13978/eindhoven-prayer-times",
+  "season": "verified",
+  "method": "Rows as quoted verbatim by the web search index for the official page; used as an independent check of the abroad calibration.",
+  "rows": [
+    {
+      "date": "2026-09-10",
+      "fajr": "05:06",
+      "sunrise": "06:58",
+      "dhuhr": "13:40",
+      "asr": "17:13",
+      "maghrib": "20:13",
+      "isha": "21:50"
+    },
+    {
+      "date": "2026-09-11",
+      "fajr": "05:08",
+      "sunrise": "06:59",
+      "dhuhr": "13:40",
+      "asr": "17:12",
+      "maghrib": "20:11",
+      "isha": "21:47"
+    }
+  ]
+}

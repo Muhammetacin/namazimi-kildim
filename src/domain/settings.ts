@@ -35,6 +35,8 @@ export type LocationSetting = {
   readonly name: string;
   readonly latitude: number;
   readonly longitude: number;
+  /** ISO 3166-1 alpha-2; selects regional Diyanet adjustments. */
+  readonly countryCode?: string;
 };
 
 export type NotificationSettings = {
@@ -59,13 +61,21 @@ export type Settings = {
   readonly timeFormat: TimeFormat;
 };
 
-/** Defaults from Final Design v1.3. */
+/**
+ * Defaults from Final Design v1.3, except Asr: `standard` (asr-i evvel)
+ * matches the published Diyanet calendars (owner decision 2026-11-28).
+ */
 export const DEFAULT_SETTINGS: Settings = {
-  location: { name: 'Evergem, Belçika', latitude: 51.1167, longitude: 3.7 },
+  location: {
+    name: 'Evergem, Belçika',
+    latitude: 51.113,
+    longitude: 3.71,
+    countryCode: 'BE',
+  },
   autoLocation: false,
   timeZone: 'Europe/Brussels',
   method: 'diyanet',
-  asrSchool: 'hanafi',
+  asrSchool: 'standard',
   highLatitudeRule: 'recommended',
   notifications: {
     enabled: true,
@@ -130,7 +140,12 @@ function decodeLocation(
     return fallback;
   }
   const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+  const countryCode = raw.countryCode;
+  const validCountry =
+    countryCode === undefined ||
+    (typeof countryCode === 'string' && /^[A-Z]{2}$/.test(countryCode));
   const valid =
+    validCountry &&
     name.length > 0 &&
     name.length <= 120 &&
     finiteIn(raw.latitude, 90) &&
@@ -143,6 +158,9 @@ function decodeLocation(
     name,
     latitude: raw.latitude as number,
     longitude: raw.longitude as number,
+    ...(countryCode === undefined
+      ? {}
+      : { countryCode: countryCode as string }),
   };
 }
 

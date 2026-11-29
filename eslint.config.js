@@ -13,7 +13,16 @@ function restrict(group, message) {
 
 module.exports = defineConfig([
   ...expoConfig,
-  { ignores: ['dist/**', 'coverage/**', '.expo/**', 'android/**', 'ios/**'] },
+  {
+    ignores: [
+      'dist/**',
+      'coverage/**',
+      '.expo/**',
+      'android/**',
+      'ios/**',
+      'src/infrastructure/cities/cities-data.ts',
+    ],
+  },
   // Personal prayer data must never be logged.
   { files: ['app/**', 'src/**'], rules: { 'no-console': 'error' } },
   {

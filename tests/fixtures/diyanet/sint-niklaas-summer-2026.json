@@ -1,0 +1,82 @@
+{
+  "institution": "T.C. Diyanet İşleri Başkanlığı (Presidency of Religious Affairs)",
+  "retrieved": "2026-11-28",
+  "columns": "fajr = İmsak/Fajr, sunrise = Güneş/Sun, dhuhr = Öğle, asr = İkindi (asr-i evvel), maghrib = Akşam, isha = Yatsı; local time",
+  "city": "Sint-Niklaas (Diyanet: St. Niklaas)",
+  "countryCode": "BE",
+  "diyanetId": 11912,
+  "timeZone": "Europe/Brussels",
+  "coordinates": {
+    "latitude": 51.165,
+    "longitude": 4.144,
+    "source": "GeoNames"
+  },
+  "url": "https://namazvakitleri.diyanet.gov.tr/en-US/11912/st-niklaas-prayer-times",
+  "season": "summer-unverified",
+  "method": "Weekly table as quoted verbatim by the web search index for the official page (snapshot of 2026-07-28).",
+  "rows": [
+    {
+      "date": "2026-07-28",
+      "fajr": "04:15",
+      "sunrise": "05:55",
+      "dhuhr": "13:55",
+      "asr": "18:06",
+      "maghrib": "21:45",
+      "isha": "23:13"
+    },
+    {
+      "date": "2026-07-29",
+      "fajr": "04:15",
+      "sunrise": "05:57",
+      "dhuhr": "13:55",
+      "asr": "18:05",
+      "maghrib": "21:43",
+      "isha": "23:13"
+    },
+    {
+      "date": "2026-07-30",
+      "fajr": "04:16",
+      "sunrise": "05:58",
+      "dhuhr": "13:55",
+      "asr": "18:05",
+      "maghrib": "21:42",
+      "isha": "23:12"
+    },
+    {
+      "date": "2026-07-31",
+      "fajr": "04:16",
+      "sunrise": "06:00",
+      "dhuhr": "13:55",
+      "asr": "18:04",
+      "maghrib": "21:40",
+      "isha": "23:11"
+    },
+    {
+      "date": "2026-08-01",
+      "fajr": "04:17",
+      "sunrise": "06:01",
+      "dhuhr": "13:55",
+      "asr": "18:03",
+      "maghrib": "21:39",
+      "isha": "23:11"
+    },
+    {
+      "date": "2026-08-02",
+      "fajr": "04:18",
+      "sunrise": "06:03",
+      "dhuhr": "13:55",
+      "asr": "18:03",
+      "maghrib": "21:37",
+      "isha": "23:10"
+    },
+    {
+      "date": "2026-08-03",
+      "fajr": "04:18",
+      "sunrise": "06:04",
+      "dhuhr": "13:55",
+      "asr": "18:02",
+      "maghrib": "21:35",
+      "isha": "23:09"
+    }
+  ]
+}

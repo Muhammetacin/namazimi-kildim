@@ -17,9 +17,11 @@
     "build:web": "expo export --platform web"
   },
   "dependencies": {
+    "adhan": "4.4.6",
     "expo": "~54.0.0",
     "expo-constants": "~18.0.0",
     "expo-linking": "~8.0.0",
+    "expo-location": "~19.0.8",
     "expo-router": "~6.0.0",
     "expo-sqlite": "~16.0.10",
     "expo-status-bar": "~3.0.0",
@@ -31,10 +33,13 @@
     "react-native-web": "~0.21.0"
   },
   "devDependencies": {
+    "@photostructure/tz-lookup": "^11.8.0",
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^29.5.14",
     "@types/react": "~19.1.0",
     "@types/sql.js": "^1.16.1",
+    "all-the-cities": "3.1.0",
+    "cities.json": "1.1.66",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~10.0.0",
     "fake-indexeddb": "^6.2.8",

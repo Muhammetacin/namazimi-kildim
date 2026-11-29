@@ -1,0 +1,28 @@
+{
+  "institution": "T.C. Diyanet İşleri Başkanlığı (Presidency of Religious Affairs)",
+  "retrieved": "2026-11-28",
+  "columns": "fajr = İmsak/Fajr, sunrise = Güneş/Sun, dhuhr = Öğle, asr = İkindi (asr-i evvel), maghrib = Akşam, isha = Yatsı; local time",
+  "city": "Tôtes",
+  "countryCode": "FR",
+  "diyanetId": 13154,
+  "timeZone": "Europe/Paris",
+  "coordinates": {
+    "latitude": 49.681,
+    "longitude": 1.048,
+    "source": "GeoNames"
+  },
+  "url": "https://namazvakitleri.diyanet.gov.tr/en-US/13154/totes-s-m-prayer-times",
+  "season": "verified",
+  "method": "Rows as quoted verbatim by the web search index for the official page; used as an independent check of the abroad calibration.",
+  "rows": [
+    {
+      "date": "2026-11-02",
+      "fajr": "05:57",
+      "sunrise": "07:39",
+      "dhuhr": "12:44",
+      "asr": "15:10",
+      "maghrib": "17:40",
+      "isha": "19:10"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ describe('SettingsRepository', () => {
       location: { name: 'Evergem, Belçika' },
       timeZone: 'Europe/Brussels',
       method: 'diyanet',
-      asrSchool: 'hanafi',
+      asrSchool: 'standard',
       timeFormat: '24h',
       language: 'tr',
     });
