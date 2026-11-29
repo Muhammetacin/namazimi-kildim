@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Exact prayer reminders (owner decision 2026-11-29, NK-053). Android 14+
+       does not grant it by default: the user enables it in Ayarlar. -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+</manifest>
