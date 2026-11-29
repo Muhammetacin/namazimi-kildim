@@ -3,7 +3,11 @@
     "name": "Namazımı Kıldım!",
     "tagline": "Vaktini bil, ibadetini takip et."
   },
-  "tabs": { "home": "Saat", "times": "Vakitler", "track": "Takip" },
+  "tabs": {
+    "home": "Saat",
+    "times": "Vakitler",
+    "track": "Takip"
+  },
   "common": {
     "back": "Geri",
     "next": "İleri",
@@ -21,7 +25,9 @@
     "maghrib": "Akşam",
     "isha": "Yatsı"
   },
-  "duration": { "hoursMinutes": "{{hours}} sa {{minutes}} dk" },
+  "duration": {
+    "hoursMinutes": "{{hours}} sa {{minutes}} dk"
+  },
   "date": {
     "months": [
       "Ocak",
@@ -74,11 +80,57 @@
   "tracking": {
     "title": "Namaz Takibi",
     "empty": "Henüz takip verisi yok.",
-    "square": "{{prayer}}, {{date}}"
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Hafta",
+      "month": "Ay",
+      "year": "Yıl"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "weekSameMonth": "{{from}}–{{to}} {{month}}",
+    "weekTwoMonths": "{{from}} {{fromMonth}} – {{to}} {{toMonth}}",
+    "yearDays": "{{count}} gün",
+    "weekdaysShort": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+    "monthsShort": [
+      "Oca",
+      "Şub",
+      "Mar",
+      "Nis",
+      "May",
+      "Haz",
+      "Tem",
+      "Ağu",
+      "Eyl",
+      "Eki",
+      "Kas",
+      "Ara"
+    ],
+    "prayed": {
+      "week": "Bu hafta kılınan",
+      "month": "Bu ay kılınan",
+      "year": "Bu yıl kılınan"
+    },
+    "complete": {
+      "week": "Bu hafta beş vakit tamamlanan",
+      "month": "Bu ay beş vakit tamamlanan",
+      "year": "Bu yıl beş vakit tamamlanan"
+    },
+    "prayedUnit": "Namaz",
+    "completeUnit": "Gün",
+    "hint": "Detayları görmek için bir güne dokun.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Renk ölçeği: 0 ile 5 namaz arası",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} namaz kılındı, {{complete}} gün beş vakit tamamlandı. Bir ayın günlerini görmek için ay adına dokun.",
+    "openMonth": "{{month}} ayını aç"
   },
   "settings": {
     "title": "Ayarlar",
-    "asr": { "standard": "Maliki/Şafii/Hanbeli", "hanafi": "Hanefi" },
+    "asr": {
+      "standard": "Maliki/Şafii/Hanbeli",
+      "hanafi": "Hanefi"
+    },
     "methods": {
       "diyanet": "Diyanet",
       "muslimWorldLeague": "Muslim World League",
@@ -88,7 +140,11 @@
     }
   },
   "onboarding": {
-    "steps": { "language": "Dil", "location": "Konum", "start": "Başla" }
+    "steps": {
+      "language": "Dil",
+      "location": "Konum",
+      "start": "Başla"
+    }
   },
   "empty": {
     "noTimesTitle": "Vakitler hesaplanamadı",
@@ -100,5 +156,15 @@
     "corrupt": "Kayıtlar okunamadı. Verileriniz silinmedi; uygulamayı yeniden başlatıp tekrar deneyin.",
     "unavailable": "Kayıt alanı açılamadı. Verileriniz silinmedi. Tarayıcıda gizli gezinme açıksa normal bir pencere kullanın.",
     "unsupportedVersion": "Kayıtlar uygulamanın daha yeni bir sürümüyle oluşturulmuş. Verileriniz silinmedi; uygulamayı güncelleyin."
+  },
+  "detail": {
+    "title": "Gün Detayı",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "Namaz kılındı",
+    "ringAccessible": "{{count}}/5 namaz kılındı",
+    "hint": "Kutulara dokunarak kayıtlarını düzenleyebilirsin.",
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "invalidDate": "Bu tarih gösterilemiyor."
   }
 }

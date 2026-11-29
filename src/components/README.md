@@ -9,3 +9,11 @@ Shared accessible UI components; follow Final Design v1.3.
 - `PrayerDial`: the 24-hour dial; geometry in `dial-geometry.ts` (pure, tested over a year of dates). Has a text equivalent via `accessibilityLabel`.
 - `DailyTracker`, `TimesList`, `DateNavigator`: today's five squares, the six time rows and the ‹ date › navigation.
 - No hard-coded user-facing text in `app/` and `src/components/`: a test enforces it (except the diagnose screen's test markers).
+
+## Tracking (Epic 06)
+
+- `SegmentedControl`: the Hafta / Ay / Yıl switch (tabs with selected state).
+- `HeatGrid`: week and month heatmap, Monday first, day numbers, today outlined, future days inactive.
+- `YearHeatmap`: 9 pt year grid in a horizontal scroll that opens at today's month. Cells are below the 48 pt target, so month labels (open the month view) and a text summary are the accessible route.
+- `HeatLegend`, `DayRing` (0/5 hides the arc), `BackHeader` (‹ title for sub-screens).
+- `heatmap.ts`: pure period, colour and year-layout helpers (tested without rendering).

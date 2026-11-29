@@ -4,6 +4,7 @@ import {
   type StorageErrorKind,
   type StoragePersistence,
 } from '../../application/storage';
+import { parseLocalDate, type LocalDate } from '../../domain/local-date';
 import {
   compareRecords,
   decodePrayerRecord,
@@ -280,6 +281,23 @@ export async function openIndexedDbStorage(
         existing.onsuccess = step.on(() => {
           step.set(existing.result > 0);
           if (existing.result > 0) store.delete([date, prayer]);
+        });
+      }),
+    earliestRecordDate: () =>
+      transact<LocalDate | null>([RECORDS_TABLE], 'readonly', (tx, step) => {
+        step.set(null);
+        const cursor = tx
+          .objectStore(RECORDS_TABLE)
+          .index(BY_DATE)
+          .openCursor();
+        cursor.onsuccess = step.on(() => {
+          const current = cursor.result;
+          if (!current) return;
+          const date = parseLocalDate(
+            (current.value as { date?: unknown }).date,
+          );
+          if (date) step.set(date);
+          else current.continue(); // skip malformed entries
         });
       }),
     readSettings: () => readPreference(SETTINGS_KEY),

@@ -14,8 +14,10 @@ import {
   createPrayerSchedule,
   type PrayerSchedule,
 } from '../application/prayer-schedule';
+import type { PrayerRecordRepository } from '../application/prayer-record-repository';
 import { createPrayerTracking } from '../application/prayer-tracking';
 import type { LocalDate } from '../domain/local-date';
+import { countByDate } from '../domain/statistics';
 import type { Settings } from '../domain/settings';
 import { useClock } from './clock';
 import {
@@ -32,6 +34,7 @@ export type AppState =
       settings: Settings;
       schedule: PrayerSchedule;
       records: RecordsStore;
+      repository: PrayerRecordRepository;
       updateSettings(change: (current: Settings) => Settings): Promise<void>;
     };
 
@@ -102,8 +105,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const value: AppState =
-    settings && schedule && records
-      ? { status: 'ready', settings, schedule, records, updateSettings }
+    settings && schedule && records && services
+      ? {
+          status: 'ready',
+          settings,
+          schedule,
+          records,
+          repository: services.records,
+          updateSettings,
+        }
       : { status: 'loading' };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
@@ -127,4 +137,53 @@ export function useDayRecords(
     store?.subscribe ?? (() => () => undefined),
     () => (store ? store.get(date) : EMPTY),
   );
+}
+
+export type RangeCounts = {
+  status: 'loading' | 'ready' | 'error';
+  counts: ReadonlyMap<LocalDate, number>;
+};
+
+/**
+ * Recorded prayers per day in an inclusive range. The range is read once from
+ * storage; days the shared records store knows (every day edited anywhere in
+ * the app) override it, so edits show up immediately — also the optimistic
+ * state and its revert (NK-042).
+ */
+export function useRangeCounts(
+  repository: PrayerRecordRepository,
+  store: RecordsStore,
+  from: LocalDate,
+  to: LocalDate,
+): RangeCounts {
+  const [base, setBase] = useState<RangeCounts>({
+    status: 'loading',
+    counts: new Map(),
+  });
+  const version = useSyncExternalStore(store.subscribe, () => store.version());
+
+  useEffect(() => {
+    let active = true;
+    setBase({ status: 'loading', counts: new Map() });
+    repository.range(from, to).then(
+      (records) =>
+        active && setBase({ status: 'ready', counts: countByDate(records) }),
+      () => active && setBase({ status: 'error', counts: new Map() }),
+    );
+    return () => {
+      active = false;
+    };
+  }, [repository, from, to]);
+
+  return useMemo(() => {
+    const counts = new Map(base.counts);
+    for (const [date, day] of store.known()) {
+      if (date < from || date > to || day.status !== 'ready') continue;
+      if (day.prayers.size) counts.set(date, day.prayers.size);
+      else counts.delete(date);
+    }
+    return { status: base.status, counts };
+    // `version` changes whenever the store does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base, store, from, to, version]);
 }

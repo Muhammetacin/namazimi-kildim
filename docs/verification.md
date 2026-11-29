@@ -75,3 +75,23 @@ Not covered by any job:
 - Visual comparison with Final Design v1.3 and screen reader behaviour on a device: owner device test NK-076.
 - The dial on a 320 px wide screen on a real device (the SVG scales to the width; label bounds are tested in dial units).
 - Onboarding is not reachable from the UI until NK-050 decides when it is shown (Epic 07).
+
+## Epic 06 coverage and gaps
+
+| Check                                                                                                                  | Where                                                   |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Statistics: empty, full and partial periods; only 5/5 days complete; future days excluded; 365/366 days; no "missed"   | Jest (`tests/statistics.test.ts`)                       |
+| Week: Monday–Sunday alignment, labels within and across months; colour scale 0–5, white number on dark cells           | Jest (`tests/heatmap.test.ts`)                          |
+| Month: first day in its weekday column for all seven weekdays, 28/29/30/31-day months, leap February                   | Jest                                                    |
+| Year: 365/366 cells, month labels above the column of the 1st, opens scrolled to today's month                         | Jest                                                    |
+| Takip screen end to end: colours, today outlined, future days inactive, totals, day tap → detail, year summary, labels | Jest integration (fixed clock, memory storage)          |
+| Day detail: 0/5 without arc, 5/5 full ring, times without Güneş, ‹ › bounds (first record / opened day, today)         | Jest integration                                        |
+| History editing: edit → reopen → same result; future and malformed dates rejected; heatmap and totals update at once   | Jest integration                                        |
+| Earliest record date in every storage adapter (memory, SQLite, IndexedDB), malformed rows skipped                      | Jest storage contract                                   |
+| Takip screen and a day detail open on device via deep link (nested route under the tab)                                | Android smoke (UI dump, screenshots printed in the log) |
+
+Not covered by any job:
+
+- Takip screens on iOS: the iOS smoke opens only the launch screen and the diagnose screen (no deep link without a system dialog). Owner device test NK-076.
+- Horizontal scroll position of the year heatmap on a real device and tapping 9 pt cells; screen reader reading of the year summary and month labels: NK-076.
+- Performance of the year query with many years of records on a slow phone: NK-067.

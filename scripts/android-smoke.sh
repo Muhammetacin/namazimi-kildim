@@ -35,6 +35,22 @@ adb shell uiautomator dump /sdcard/times.xml
 adb pull /sdcard/times.xml /tmp/times.xml
 grep -F 'Namaz Vakitleri' /tmp/times.xml
 adb exec-out screencap -p > /tmp/times-android.png
+# Takip screen and a day detail (NK-038–NK-041): nested route under the tab.
+adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://takip" "$app_id"
+sleep 3
+adb shell uiautomator dump /sdcard/track.xml
+adb pull /sdcard/track.xml /tmp/track.xml
+grep -F 'Namaz Takibi' /tmp/track.xml
+grep -F 'beş vakit tamamlanan' /tmp/track.xml
+adb exec-out screencap -p > /tmp/track-android.png
+yesterday=$(TZ=Europe/Brussels date -d yesterday +%F)
+adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://takip/$yesterday" "$app_id"
+sleep 3
+adb shell uiautomator dump /sdcard/detail.xml
+adb pull /sdcard/detail.xml /tmp/detail.xml
+grep -F 'Gün Detayı' /tmp/detail.xml
+grep -F 'Namaz kılındı' /tmp/detail.xml || grep -F '0/5 namaz kılındı' /tmp/detail.xml
+adb exec-out screencap -p > /tmp/detail-android.png
 # Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
 adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://diagnose" "$app_id"
 for attempt in $(seq 1 12); do
@@ -45,4 +61,4 @@ for attempt in $(seq 1 12); do
 done
 grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
 grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml
-bash scripts/print-png.sh /tmp/home-android.png /tmp/times-android.png
+bash scripts/print-png.sh /tmp/home-android.png /tmp/times-android.png /tmp/track-android.png /tmp/detail-android.png

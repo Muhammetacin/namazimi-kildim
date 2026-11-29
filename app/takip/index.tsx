@@ -1,0 +1,167 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { EmptyState } from '../../src/components/EmptyState';
+import { HeatGrid } from '../../src/components/HeatGrid';
+import { HeatLegend } from '../../src/components/HeatLegend';
+import {
+  datesOf,
+  leadingBlanks,
+  periodLabel,
+  periodOf,
+  type PeriodKind,
+} from '../../src/components/heatmap';
+import { Screen } from '../../src/components/Screen';
+import { ScreenHeader } from '../../src/components/ScreenHeader';
+import { SegmentedControl } from '../../src/components/SegmentedControl';
+import { YearHeatmap } from '../../src/components/YearHeatmap';
+import { formatLocalDate, type LocalDate } from '../../src/domain/local-date';
+import { periodStats } from '../../src/domain/statistics';
+import {
+  useApp,
+  useRangeCounts,
+  type AppState,
+} from '../../src/services/app-context';
+import { useNow } from '../../src/services/clock';
+import { tokens } from '../../src/theme/tokens';
+
+export default function Tracking() {
+  const app = useApp();
+  const { t } = useTranslation();
+  if (app.status !== 'ready') {
+    return (
+      <Screen>
+        <ScreenHeader title={t('tracking.title')} />
+        <EmptyState title={t('common.loading')} />
+      </Screen>
+    );
+  }
+  return <TrackingScreen app={app} />;
+}
+
+type TrackView = { kind: PeriodKind; anchor: LocalDate | null };
+
+function TrackingScreen({
+  app,
+}: {
+  app: Extract<AppState, { status: 'ready' }>;
+}) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const now = useNow();
+  const today = app.schedule.today(now);
+  // Default "Ay" (v1.3); a null anchor follows today across midnight.
+  const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
+  const period = periodOf(view.kind, view.anchor ?? today);
+  const { counts, status } = useRangeCounts(
+    app.repository,
+    app.records,
+    period.from,
+    period.to,
+  );
+  const stats = periodStats(counts, period.from, period.to, today);
+  const year = Number(period.from.slice(0, 4));
+  const open = (date: LocalDate) =>
+    router.push({ pathname: '/takip/[date]', params: { date } });
+
+  return (
+    <Screen>
+      <ScreenHeader title={t('tracking.title')} />
+      <SegmentedControl
+        options={(['week', 'month', 'year'] as const).map((kind) => ({
+          value: kind,
+          label: t(`tracking.periods.${kind}`),
+        }))}
+        value={view.kind}
+        onChange={(kind) => setView({ kind, anchor: null })}
+      />
+      <View style={styles.row}>
+        <Text style={styles.bold}>{periodLabel(t, period)}</Text>
+        {view.kind === 'year' && (
+          <Text style={styles.muted}>
+            {t('tracking.yearDays', { count: datesOf(period).length })}
+          </Text>
+        )}
+      </View>
+      {status === 'error' ? (
+        <EmptyState title={t('tracking.empty')} />
+      ) : view.kind === 'year' ? (
+        <YearHeatmap
+          year={year}
+          counts={counts}
+          today={today}
+          summary={t('tracking.yearSummary', {
+            year,
+            prayed: stats.prayed,
+            complete: stats.completeDays,
+          })}
+          onSelect={open}
+          onOpenMonth={(month) =>
+            setView({ kind: 'month', anchor: formatLocalDate(year, month, 1) })
+          }
+        />
+      ) : (
+        <HeatGrid
+          dates={datesOf(period)}
+          leading={leadingBlanks(period)}
+          counts={counts}
+          today={today}
+          onSelect={open}
+        />
+      )}
+      <HeatLegend />
+      <View style={styles.line} />
+      <View style={styles.row}>
+        <Stat
+          label={t(`tracking.prayed.${view.kind}`)}
+          value={stats.prayed}
+          unit={t('tracking.prayedUnit')}
+        />
+        <Stat
+          label={t(`tracking.complete.${view.kind}`)}
+          value={stats.completeDays}
+          unit={t('tracking.completeUnit')}
+        />
+      </View>
+      <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
+    </Screen>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  unit,
+}: {
+  label: string;
+  value: number;
+  unit: string;
+}) {
+  return (
+    <View
+      style={styles.stat}
+      accessible
+      accessibilityLabel={`${label}: ${value} ${unit}`}
+    >
+      <Text style={styles.muted}>{label}</Text>
+      <Text style={styles.number}>{value}</Text>
+      <Text style={styles.muted}>{unit}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: tokens.spacing.sm,
+  },
+  bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
+  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
+  centre: { textAlign: 'center' },
+  line: { height: 1, backgroundColor: tokens.colors.rowBorder },
+  stat: { flex: 1, gap: 2 },
+  number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
+});

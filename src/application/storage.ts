@@ -60,6 +60,8 @@ export interface Storage {
   putRecord(record: PrayerRecord): Promise<PutRecordResult>;
   /** Returns whether a record was removed. */
   deleteRecord(date: LocalDate, prayer: PrayerId): Promise<boolean>;
+  /** Local date of the oldest record, or null when there are none. */
+  earliestRecordDate(): Promise<LocalDate | null>;
   /** Raw stored settings or null; repositories validate the value. */
   readSettings(): Promise<unknown>;
   writeSettings(settings: Settings): Promise<void>;

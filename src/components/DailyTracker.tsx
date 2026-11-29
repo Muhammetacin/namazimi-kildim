@@ -11,6 +11,13 @@ type Props = {
   recorded: ReadonlySet<PrayerId>;
   onToggle: (prayer: PrayerId) => void;
   disabled?: boolean;
+  /** "Bugün n/5" row above the squares (Saat screen). */
+  showCount?: boolean;
+  /**
+   * Day detail repeats the squares in labelled rows below; screen readers
+   * get those rows only, so each control is announced once.
+   */
+  accessibilityHidden?: boolean;
 };
 
 /** "Bugün n/5" and the five squares (NK-033); tap to mark or undo. */
@@ -19,20 +26,30 @@ export function DailyTracker({
   recorded,
   onToggle,
   disabled = false,
+  showCount = true,
+  accessibilityHidden = false,
 }: Props) {
   const { t } = useTranslation();
   const dateText = formatLongDate(t, date);
   return (
-    <View style={styles.wrap}>
-      <View style={styles.row}>
-        <Text style={styles.muted}>{t('home.today')}</Text>
-        <Text
-          style={styles.count}
-          accessibilityLabel={`${t('home.today')} ${recorded.size}/5`}
-        >
-          {t('home.todayCount', { count: recorded.size })}
-        </Text>
-      </View>
+    <View
+      style={styles.wrap}
+      importantForAccessibility={
+        accessibilityHidden ? 'no-hide-descendants' : 'auto'
+      }
+      accessibilityElementsHidden={accessibilityHidden}
+    >
+      {showCount && (
+        <View style={styles.row}>
+          <Text style={styles.muted}>{t('home.today')}</Text>
+          <Text
+            style={styles.count}
+            accessibilityLabel={`${t('home.today')} ${recorded.size}/5`}
+          >
+            {t('home.todayCount', { count: recorded.size })}
+          </Text>
+        </View>
+      )}
       <View style={styles.five}>
         {PRAYERS.map((prayer) => (
           <View key={prayer} style={styles.column}>

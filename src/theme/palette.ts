@@ -20,4 +20,13 @@ export const palette = {
   dialTick: '#A29580',
   dialDot: '#A29177',
   dialArcTrack: '#B8CBB4',
+  /** Segmented control track (Hafta/Ay/Yıl). */
+  segment: '#E8DFD2',
+  /** Heatmap scale for 0–5 recorded prayers (Final Design v1.3). */
+  heat0: '#E5DACA',
+  heat1: '#D0DEC8',
+  heat2: '#A7C6A3',
+  heat3: '#78AC83',
+  heat4: '#39875D',
+  heat5: '#086347',
 } as const;

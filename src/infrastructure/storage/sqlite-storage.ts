@@ -8,6 +8,7 @@ import {
   decodePrayerRecord,
   type PrayerRecord,
 } from '../../domain/prayer-record';
+import { parseLocalDate } from '../../domain/local-date';
 import { PRAYERS } from '../../domain/prayer';
 import {
   ONBOARDING_KEY,
@@ -196,6 +197,19 @@ export async function openSqliteStorage(
           [date, prayer],
         );
         return changes > 0;
+      }),
+    earliestRecordDate: () =>
+      guard(async () => {
+        // Malformed dates are skipped, like everywhere else.
+        const rows = await db.getAllAsync<{ date: unknown }>(
+          `SELECT DISTINCT date FROM ${RECORDS_TABLE} ORDER BY date LIMIT 16`,
+          [],
+        );
+        for (const row of rows) {
+          const date = parseLocalDate(row.date);
+          if (date) return date;
+        }
+        return null;
       }),
     readSettings: () => readPreference(SETTINGS_KEY),
     writeSettings: (settings) => writePreference(SETTINGS_KEY, settings),
