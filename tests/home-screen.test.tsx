@@ -38,6 +38,7 @@ function app(
   options: { backend?: MemoryBackend; settings?: Settings } = {},
 ) {
   const backend = options.backend ?? createMemoryBackend();
+  backend.preferences.set('onboarding', { completed: true });
   if (options.settings) backend.preferences.set('settings', options.settings);
   render(
     <AppProviders

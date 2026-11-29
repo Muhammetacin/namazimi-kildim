@@ -38,7 +38,9 @@ export default function DayDetail() {
       </Screen>
     );
   }
-  return <DetailScreen app={app} param={params.date} />;
+  // A new date (deep link, heatmap) starts a fresh screen state: the day
+  // shown and the lower bound both come from the opened date.
+  return <DetailScreen key={params.date} app={app} param={params.date} />;
 }
 
 function DetailScreen({

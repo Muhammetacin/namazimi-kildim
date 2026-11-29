@@ -18,17 +18,21 @@ if [[ -z "$app" ]]; then
 fi
 echo "Installing $app"
 xcrun simctl install "$udid" "$app"
-launch="$(xcrun simctl launch "$udid" "$app_id")"
+# Turkish device language, so the first screen is the Turkish welcome.
+launch="$(xcrun simctl launch "$udid" "$app_id" -AppleLanguages '(tr)' -AppleLocale tr_TR)"
 echo "$launch"
 pid="${launch##*: }"
 [[ "$pid" =~ ^[0-9]+$ ]]
 sleep 10
 xcrun simctl spawn "$udid" launchctl list | awk -v pid="$pid" '$1 == pid { found=1 } END { exit !found }'
-xcrun simctl io "$udid" screenshot /tmp/home-ios.png
-swift scripts/ocr.swift /tmp/home-ios.png | tee /tmp/foundation-ios.txt
-# The Saat screen; OCR may drop Turkish dots, so match loosely.
-grep -Ei 'Bug.n' /tmp/foundation-ios.txt
-grep -Ei 'Namaz.|vaktine kadar' /tmp/foundation-ios.txt
+xcrun simctl io "$udid" screenshot /tmp/welcome-ios.png
+swift scripts/ocr.swift /tmp/welcome-ios.png | tee /tmp/foundation-ios.txt
+# A fresh install opens the welcome step of onboarding (NK-044, NK-050).
+# OCR may drop Turkish dots, so match loosely. The onboarding flow itself
+# is tapped through on Android; this checks the iOS render and storage.
+grep -Ei 'Namaz.m. K.ld.m' /tmp/foundation-ios.txt
+grep -Ei 'Dil se.imi' /tmp/foundation-ios.txt
+grep -Ei 'T.rk.e' /tmp/foundation-ios.txt
 if grep -Ei 'Kay.tlar a..lamad' /tmp/foundation-ios.txt; then
   echo "Local storage failed to open on iOS" >&2
   exit 1
@@ -38,7 +42,7 @@ python3 scripts/check-sqlite-schema.py "$data/Documents/SQLite"
 # Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
 # Relaunch with a launch argument: openurl would show a confirmation dialog.
 xcrun simctl terminate "$udid" "$app_id"
-xcrun simctl launch "$udid" "$app_id" -nkDiagnose YES
+xcrun simctl launch "$udid" "$app_id" -nkDiagnose YES -AppleLanguages '(tr)'
 for attempt in $(seq 1 12); do
   sleep 5
   xcrun simctl io "$udid" screenshot /tmp/diagnose-ios.png
@@ -48,4 +52,4 @@ done
 cat /tmp/diagnose-ios.txt
 grep -E 'DIAGNOSE: TAMAM' /tmp/diagnose-ios.txt
 grep -E 'H.R: TAMAM' /tmp/diagnose-ios.txt
-bash scripts/print-png.sh /tmp/home-ios.png
+bash scripts/print-png.sh /tmp/welcome-ios.png /tmp/diagnose-ios.png

@@ -84,9 +84,8 @@ function TrackingScreen({
           </Text>
         )}
       </View>
-      {status === 'error' ? (
-        <EmptyState title={t('tracking.empty')} />
-      ) : view.kind === 'year' ? (
+      {status === 'error' && <EmptyState title={t('tracking.empty')} />}
+      {status !== 'error' && view.kind === 'year' && (
         <YearHeatmap
           year={year}
           counts={counts}
@@ -101,7 +100,8 @@ function TrackingScreen({
             setView({ kind: 'month', anchor: formatLocalDate(year, month, 1) })
           }
         />
-      ) : (
+      )}
+      {status !== 'error' && view.kind !== 'year' && (
         <HeatGrid
           dates={datesOf(period)}
           leading={leadingBlanks(period)}
@@ -162,6 +162,7 @@ const styles = StyleSheet.create({
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
   line: { height: 1, backgroundColor: tokens.colors.rowBorder },
-  stat: { flex: 1, gap: 2 },
+  // Start-aligned children, so numbers follow the reading direction (RTL).
+  stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
   number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
 });

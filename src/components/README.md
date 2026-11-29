@@ -17,3 +17,10 @@ Shared accessible UI components; follow Final Design v1.3.
 - `YearHeatmap`: 9 pt year grid in a horizontal scroll that opens at today's month. Cells are below the 48 pt target, so month labels (open the month view) and a text summary are the accessible route.
 - `HeatLegend`, `DayRing` (0/5 hides the arc), `BackHeader` (‹ title for sub-screens).
 - `heatmap.ts`: pure period, colour and year-layout helpers (tested without rendering).
+
+## Onboarding and settings (Epic 07)
+
+- `OnboardingSteps` (Dil · Konum · Başla), `WelcomeDial`, `LanguageList` with `LanguageFlag` (built-in SVG flags) and `languages.ts`.
+- `LocationPicker` and `NotificationPreferences`: one component, two modes (`onboarding` with stepper; `settings` with back header and "Tamam").
+- `OptionCard` (city and "Konumumu kullan" cards), `Select` (list dialog, same on iOS, Android and web; 45 % wide, under its label on phones narrower than 360 pt), `Toggle`, `SectionHeading`, `SettingRow`, `LinkRow`, `RadioRow`, `TextButton`.
+- `direction.ts`: `useLayoutRtl()` and `chevrons()` for arrows that follow the reading direction.

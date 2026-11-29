@@ -1,5 +1,5 @@
-import { View } from 'react-native';
-import Svg, { Circle, Text as SvgText } from 'react-native-svg';
+import { StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 import { tokens } from '../theme/tokens';
 
 type Props = {
@@ -31,7 +31,7 @@ export function DayRing({
       accessible
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
-      style={{ alignItems: 'center' }}
+      style={styles.wrap}
     >
       <Svg viewBox="0 0 180 180" width={155} height={155}>
         <Circle
@@ -56,25 +56,25 @@ export function DayRing({
             transform="rotate(-90 90 90)"
           />
         )}
-        <SvgText
-          x={90}
-          y={90}
-          textAnchor="middle"
-          fontSize={38}
-          fill={tokens.colors.text}
-        >
-          {countText}
-        </SvgText>
-        <SvgText
-          x={90}
-          y={112}
-          textAnchor="middle"
-          fontSize={12}
-          fill={tokens.colors.muted}
-        >
-          {label}
-        </SvgText>
       </Svg>
+      {/* RN text, not SVG text: SVG text does not shape Arabic on Android. */}
+      <View pointerEvents="none" style={styles.centre}>
+        <Text style={styles.count}>{countText}</Text>
+        <Text style={styles.label}>{label}</Text>
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  wrap: { alignSelf: 'center', width: 155, height: 155 },
+  // Same placement as the v1.3 SVG text: count around the centre, label below.
+  centre: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 10,
+  },
+  count: { color: tokens.colors.text, fontSize: 33, lineHeight: 38 },
+  label: { color: tokens.colors.muted, fontSize: 11 },
+});

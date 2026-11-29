@@ -25,6 +25,10 @@ export type RecordsStore = {
   version(): number;
   /** Every day currently cached. */
   known(): Iterable<[LocalDate, DayRecords]>;
+  /** Increases when all data may have changed (import); ranges refetch. */
+  epoch(): number;
+  /** Re-reads every cached day, e.g. after an import. */
+  reloadAll(): Promise<void>;
 };
 
 export function createRecordsStore(
@@ -34,6 +38,7 @@ export function createRecordsStore(
   const days = new Map<LocalDate, DayRecords>();
   const listeners = new Set<() => void>();
   let version = 0;
+  let epoch = 0;
   const notify = () => {
     version += 1;
     listeners.forEach((listener) => listener());
@@ -81,6 +86,12 @@ export function createRecordsStore(
     },
     load,
     version: () => version,
+    epoch: () => epoch,
+    async reloadAll() {
+      epoch += 1;
+      await Promise.all([...days.keys()].map(load));
+      notify();
+    },
     known: () => days.entries(),
     mark: (date, prayer) => write(date, prayer, true),
     toggle: (date, prayer) =>

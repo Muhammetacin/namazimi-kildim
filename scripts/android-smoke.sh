@@ -1,20 +1,57 @@
 #!/usr/bin/env bash
 set -euo pipefail
 app_id=com.namazimikildim.app
+ui() { python3 scripts/adb-ui.py "$@"; }
+shot() { adb exec-out screencap -p > "/tmp/$1-android.png"; }
+# Screenshots are printed also when a check fails, to see what was on screen.
+trap 'bash scripts/print-png.sh /tmp/*-android.png' EXIT
+open_link() {
+  adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://$1" "$app_id" > /dev/null
+  sleep 3
+}
 adb install -r android/app/build/outputs/apk/release/app-release.apk
 adb shell am start -W -n "$app_id/.MainActivity"
 sleep 10
 adb shell pidof "$app_id"
+
+# --- Onboarding (NK-044–NK-047, NK-050): a fresh install starts here. ---
+# The emulator language is English, so the welcome screen is English first;
+# choosing Türkçe switches the app at once (NK-045).
+ui wait 'Namazımı Kıldım!'
+shot welcome-en
+ui tap 'Türkçe'
+ui wait 'Devam et →'
+shot welcome
+ui tap 'Devam et →'
+ui wait 'Neredesin?'
+shot location
+ui tap 'Devam et →'
+ui wait 'Vaktini hatırlatalım.'
+shot notifications
+ui tap 'Hazırım →'
+
+# --- Saat screen: today's counter and the active-prayer indicator. ---
+sleep 3
 adb shell uiautomator dump /sdcard/foundation.xml
 adb pull /sdcard/foundation.xml /tmp/foundation.xml
-# The Saat screen: today's counter and the active-prayer indicator.
-adb exec-out screencap -p > /tmp/home-android.png
+shot home
 grep -F 'Bugün' /tmp/foundation.xml
 grep -E 'Namazı|vaktine kadar' /tmp/foundation.xml
 if grep -F 'Kayıtlar açılamadı' /tmp/foundation.xml; then
   echo "Local storage failed to open on Android" >&2
   exit 1
 fi
+
+# --- Onboarding is not shown again after a restart (NK-050). ---
+adb shell am force-stop "$app_id"
+adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
+sleep 6
+ui wait 'Bugün'
+if ui has 'Neredesin?' || ui has 'Dil seçimi'; then
+  echo "Onboarding shown again after completion" >&2
+  exit 1
+fi
+
 # google_apis emulator images allow adb root, which a release build needs to
 # read its private files. Require root so the check cannot be silently skipped.
 adb root
@@ -28,31 +65,60 @@ for file in namazimi-kildim.db namazimi-kildim.db-wal namazimi-kildim.db-shm; do
   fi
 done
 python3 scripts/check-sqlite-schema.py "$db_dir"
-# Vakitler screen via deep link (screenshot evidence for NK-034).
-adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://vakitler" "$app_id"
-sleep 3
-adb shell uiautomator dump /sdcard/times.xml
-adb pull /sdcard/times.xml /tmp/times.xml
-grep -F 'Namaz Vakitleri' /tmp/times.xml
-adb exec-out screencap -p > /tmp/times-android.png
-# Takip screen and a day detail (NK-038–NK-041): nested route under the tab.
-adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://takip" "$app_id"
-sleep 3
-adb shell uiautomator dump /sdcard/track.xml
-adb pull /sdcard/track.xml /tmp/track.xml
-grep -F 'Namaz Takibi' /tmp/track.xml
+
+# --- Vakitler screen (NK-034). ---
+open_link vakitler
+ui wait 'Namaz Vakitleri'
+shot times
+
+# --- Records through the real UI, for heatmap and detail screenshots. ---
+# Each day in the past gets a different number of prayers (0–5).
+label() { # label DAYS_AGO PRAYER → "Sabah, 28 Kasım 2026"
+  python3 - "$1" "$2" <<'PY'
+import datetime, sys, zoneinfo
+months = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+d = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Brussels")).date() - datetime.timedelta(days=int(sys.argv[1]))
+print(f"{sys.argv[2]}, {d.day} {months[d.month-1]} {d.year}")
+PY
+}
+day() { TZ=Europe/Brussels date -d "$1 days ago" +%F; }
+seed() { # seed DAYS_AGO PRAYER...
+  local ago=$1
+  shift
+  open_link "takip/$(day "$ago")"
+  ui wait 'Gün Detayı'
+  for prayer in "$@"; do ui tap "$(label "$ago" "$prayer")"; done
+}
+seed 1 Sabah Öğle İkindi Akşam Yatsı
+seed 2 Sabah Öğle İkindi
+seed 3 Akşam
+seed 5 Sabah Öğle İkindi Akşam Yatsı
+seed 6 Sabah Öğle İkindi Akşam
+open_link "takip/$(day 1)"
+ui wait '5/5 namaz kılındı'
+shot detail
+
+# --- Takip: month, week and year with data (NK-038–NK-040). ---
+open_link takip
+ui wait 'Namaz Takibi'
+grep_track() { adb shell uiautomator dump /sdcard/track.xml > /dev/null; adb pull /sdcard/track.xml /tmp/track.xml > /dev/null; }
+grep_track
 grep -F 'beş vakit tamamlanan' /tmp/track.xml
-adb exec-out screencap -p > /tmp/track-android.png
-yesterday=$(TZ=Europe/Brussels date -d yesterday +%F)
-adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://takip/$yesterday" "$app_id"
-sleep 3
-adb shell uiautomator dump /sdcard/detail.xml
-adb pull /sdcard/detail.xml /tmp/detail.xml
-grep -F 'Gün Detayı' /tmp/detail.xml
-grep -F 'Namaz kılındı' /tmp/detail.xml || grep -F '0/5 namaz kılındı' /tmp/detail.xml
-adb exec-out screencap -p > /tmp/detail-android.png
-# Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
-adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://diagnose" "$app_id"
+shot track-month
+ui tap 'Hafta'
+shot track-week
+ui tap 'Yıl'
+sleep 2
+shot track-year
+
+# --- Ayarlar (NK-048): real version, then the settings screenshot. ---
+open_link ayarlar
+ui wait 'Ayarlar'
+shot settings
+ui wait "Sürüm $(python3 -c 'import json; print(json.load(open("app.json"))["expo"]["version"])')"
+
+# --- Hidden diagnostics screen: Intl time zones, Adhan and cities on Hermes. ---
+open_link diagnose
 for attempt in $(seq 1 12); do
   sleep 5
   adb shell uiautomator dump /sdcard/diagnose.xml
@@ -61,4 +127,20 @@ for attempt in $(seq 1 12); do
 done
 grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
 grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml
-bash scripts/print-png.sh /tmp/home-android.png /tmp/times-android.png /tmp/track-android.png /tmp/detail-android.png
+
+# --- Arabic (NK-049): language from Ayarlar, RTL after the restart. ---
+open_link ayarlar
+ui tap 'Uygulama dili: Türkçe'
+ui tap 'العربية'
+adb shell am force-stop "$app_id"
+adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
+sleep 6
+ui wait 'اليوم'
+shot home-ar
+open_link takip
+ui wait 'متابعة الصلاة'
+shot track-ar
+ui tap 'سنة'
+sleep 2
+shot track-year-ar
+

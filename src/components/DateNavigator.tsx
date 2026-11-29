@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { chevrons, useLayoutRtl } from './direction';
 import type { LocalDate } from '../domain/local-date';
 import { formatLongDate, formatWeekday } from '../i18n/format';
 import { tokens } from '../theme/tokens';
@@ -25,6 +26,7 @@ export function DateNavigator({
   large = false,
 }: Props) {
   const { t } = useTranslation();
+  const arrows = chevrons(useLayoutRtl());
   const arrow = (days: -1 | 1) => {
     const enabled = days < 0 ? canPrevious : canNext;
     return (
@@ -36,7 +38,9 @@ export function DateNavigator({
         onPress={() => onStep(days)}
         style={[styles.arrow, !enabled && styles.disabled]}
       >
-        <Text style={styles.arrowText}>{days < 0 ? '‹' : '›'}</Text>
+        <Text style={styles.arrowText}>
+          {days < 0 ? arrows.back : arrows.forward}
+        </Text>
       </Pressable>
     );
   };

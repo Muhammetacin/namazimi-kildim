@@ -22,6 +22,11 @@ export const palette = {
   dialArcTrack: '#B8CBB4',
   /** Segmented control track (Hafta/Ay/Yıl). */
   segment: '#E8DFD2',
+  /** Selected city card border (v1.3). */
+  cityActiveBorder: '#86A76F',
+  /** Toggle track when off; inputs and selects (v1.3). */
+  toggleOff: '#D6C9B6',
+  inputBorder: '#D8CBB8',
   /** Heatmap scale for 0–5 recorded prayers (Final Design v1.3). */
   heat0: '#E5DACA',
   heat1: '#D0DEC8',

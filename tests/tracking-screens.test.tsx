@@ -223,6 +223,24 @@ describe('Gün Detayı', () => {
     ).toMatchObject({ disabled: false });
   });
 
+  test('a new date parameter replaces the day shown (deep link into an open detail)', async () => {
+    const backend = createMemoryBackend();
+    const open = async () => createMemoryStorage(backend);
+    const clock = () => new Date(NOW);
+    const tree = () => (
+      <AppProviders i18n={testI18n} clock={clock} openStorage={open}>
+        <Detail />
+      </AppProviders>
+    );
+    mockParams = { date: '2026-11-28' };
+    render(tree());
+    expect(await screen.findByText('28 Kasım 2026')).toBeTruthy();
+    mockParams = { date: '2026-11-27' };
+    screen.rerender(tree());
+    expect(await screen.findByText('27 Kasım 2026')).toBeTruthy();
+    expect(screen.queryByText('28 Kasım 2026')).toBeNull();
+  });
+
   test('without records the opened day is the lower bound', async () => {
     mockParams = { date: '2026-11-25' };
     renderApp(<Detail />);

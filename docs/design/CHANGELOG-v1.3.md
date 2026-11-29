@@ -42,3 +42,7 @@ panel exist only in the prototype and are not part of the app.
 | The asr-i evvel option is labelled "Maliki/Şafii/Hanbeli" instead of "Standart"                     | 2026-11-29 | NK-025, NK-048 |
 | Yatsı stays active until the next Sabah (as in the prototype)                                      | 2026-11-28 | NK-026         |
 | The hidden test screen is called "diagnose" (`namazimikildim://diagnose`)                           | 2026-11-29 | NK-023         |
+| Language flags are small built-in SVG flags on every platform (Windows browsers draw flag emoji as letters) | 2026-11-29 | NK-045         |
+| Arabic (RTL): calendar grids are mirrored (Monday on the right); digits stay Latin (0–9)            | 2026-11-29 | NK-049         |
+| Import of the export JSON is part of the MVP (records merged without duplicates)                    | 2026-11-29 | NK-051         |
+| Claude translates EN/NL/FR/DE/AR; native-speaker review is an open item before release              | 2026-11-29 | NK-049         |
