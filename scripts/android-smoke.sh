@@ -140,4 +140,7 @@ shot home-ar
 open_link takip
 ui wait 'متابعة الصلاة'
 shot track-ar
+ui tap 'سنة'
+sleep 2
+shot track-year-ar
 
