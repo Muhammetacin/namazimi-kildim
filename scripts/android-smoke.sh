@@ -144,6 +144,8 @@ relaunch() {
   sleep 1
   adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
   sleep 3
+  # Revoking the access stops the app; it restarts on Saat.
+  open_link ayarlar
 }
 adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM deny
 relaunch
