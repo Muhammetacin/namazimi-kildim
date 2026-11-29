@@ -200,23 +200,25 @@ test('12-hour setting changes the times and the method line follows the settings
   expect(times().getByText('Diyanet · Hanefi')).toBeTruthy();
 });
 
-test('all rows reserve the "current" line so the highlight never shifts layout', async () => {
+test('rows have equal height; the current line never shifts the layout', async () => {
   const { times } = app('2026-11-28T12:00:00Z');
   await ready();
+  const flat = (style: unknown) =>
+    [style]
+      .flat(Infinity)
+      .reduce<Record<string, unknown>>(
+        (a, b) => ({ ...a, ...(b as object) }),
+        {},
+      );
   const heights = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map(
-    (event) => {
-      const row = times().getByTestId(`time-row-${event}`);
-      const style = [row.props.style]
-        .flat(Infinity)
-        .reduce((a, b) => ({ ...a, ...b }), {});
-      return {
-        minHeight: style.minHeight,
-        texts: within(row).getAllByText(/.*/, { includeHiddenElements: true })
-          .length,
-      };
-    },
+    (event) =>
+      flat(times().getByTestId(`time-row-${event}`).props.style).minHeight,
   );
-  expect(new Set(heights.map((h) => h.minHeight))).toEqual(new Set([64]));
-  // name, meta line and time in every row
-  expect(heights.every((h) => h.texts >= 3)).toBe(true);
+  expect(new Set(heights)).toEqual(new Set([64]));
+  // The active line is positioned absolutely below the name.
+  const current = times().getByTestId('current-line');
+  expect(flat(current.props.style)).toMatchObject({
+    position: 'absolute',
+    top: '100%',
+  });
 });
