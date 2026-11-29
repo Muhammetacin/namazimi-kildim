@@ -95,3 +95,26 @@ Not covered by any job:
 - Takip screens on iOS: the iOS smoke opens only the launch screen and the diagnose screen (no deep link without a system dialog). Owner device test NK-076.
 - Horizontal scroll position of the year heatmap on a real device and tapping 9 pt cells; screen reader reading of the year summary and month labels: NK-076.
 - Performance of the year query with many years of records on a slow phone: NK-067.
+
+## Epic 07 coverage and gaps
+
+| Check                                                                                                                            | Where                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Fresh install opens onboarding; finishing or skipping completes it; it is not shown again; Ayarlar changes do not restart it     | Jest integration; Android smoke (taps through onboarding, then restarts) |
+| Welcome: stepper 1/3, texts, six language cards, language applied at once and saved                                              | Jest integration; Android smoke                                          |
+| Location: both modes, search (short, no results, select), GPS granted / denied / permanently denied, real subtitles, 16 px input | Jest integration with fake GPS and city list                             |
+| Notification preferences: both modes, every option saved, skip turns reminders off                                               | Jest integration                                                         |
+| Ayarlar: sections, autosave (method, Asr, language, 12/24 h), links and back, labels on one line, real version from `app.json`   | Jest integration; Android smoke reads the version on device              |
+| Quick successive setting changes are not lost (changes are queued)                                                               | Jest integration                                                         |
+| Six complete translations: same keys, arrays and placeholders, no empty strings, overflow budgets                                | Jest (`tests/i18n.test.ts`, `tests/i18n-overflow.test.ts`)               |
+| Arabic RTL screenshot (Saat and Takip after the restart)                                                                         | Android smoke                                                            |
+| Export schema, empty export, round trip, import merge without duplicates, wrong file, cancel                                     | Jest                                                                     |
+| Screenshots of onboarding, Saat, Vakitler, filled day detail, Takip week/month/year, Ayarlar, Arabic                             | Android smoke (printed in the job log); iOS: welcome and diagnose        |
+
+Not covered by any job:
+
+- iOS: the onboarding flow, Ayarlar and RTL are not tapped through (the iOS smoke reads the welcome screen and the diagnose screen by OCR). Owner device test NK-076.
+- The system share sheet, the document picker and a real backup file on a device and in browsers: NK-076 and NK-064.
+- Layout direction of the year heatmap scroll position in Arabic on a device.
+- Native-speaker review of EN, NL, FR, DE and AR (open item, see [i18n.md](i18n.md)).
+- Asking for the notification permission and scheduling: Epic 08 (NK-052).

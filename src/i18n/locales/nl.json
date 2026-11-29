@@ -1,1 +1,261 @@
-{}
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Ken de tijd, houd je gebeden bij."
+  },
+  "tabs": {
+    "home": "Klok",
+    "times": "Tijden",
+    "track": "Overzicht"
+  },
+  "common": {
+    "back": "Terug",
+    "retry": "Opnieuw proberen",
+    "loading": "Laden…",
+    "openSettings": "Instellingen",
+    "close": "Sluiten",
+    "cancel": "Annuleren"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Zonsopgang",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} u {{minutes}} min"
+  },
+  "date": {
+    "months": [
+      "januari",
+      "februari",
+      "maart",
+      "april",
+      "mei",
+      "juni",
+      "juli",
+      "augustus",
+      "september",
+      "oktober",
+      "november",
+      "december"
+    ],
+    "weekdays": [
+      "maandag",
+      "dinsdag",
+      "woensdag",
+      "donderdag",
+      "vrijdag",
+      "zaterdag",
+      "zondag"
+    ],
+    "long": "{{day}} {{month}} {{year}}",
+    "dial": "{{day}} {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "{{prayer}}-gebed",
+    "untilNextPrayer": "Tot {{prayer}}",
+    "remaining": "Nog {{duration}}",
+    "untilNext": "Volgend gebed over {{duration}}",
+    "today": "Vandaag",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Gebeden",
+    "marked": "✓ Alhamdulillah, gebeden",
+    "notYet": "Nog geen gebedstijd",
+    "dialLabel": "{{title}}, {{detail}}"
+  },
+  "times": {
+    "title": "Gebedstijden",
+    "today": "Vandaag",
+    "current": "Huidig gebed",
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Gebedsoverzicht",
+    "empty": "Nog geen gegevens.",
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Week",
+      "month": "Maand",
+      "year": "Jaar"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "weekSameMonth": "{{from}}–{{to}} {{month}}",
+    "weekTwoMonths": "{{from}} {{fromMonth}} – {{to}} {{toMonth}}",
+    "yearDays": "{{count}} dagen",
+    "weekdaysShort": ["ma", "di", "wo", "do", "vr", "za", "zo"],
+    "monthsShort": [
+      "jan",
+      "feb",
+      "mrt",
+      "apr",
+      "mei",
+      "jun",
+      "jul",
+      "aug",
+      "sep",
+      "okt",
+      "nov",
+      "dec"
+    ],
+    "prayed": {
+      "week": "Gebeden deze week",
+      "month": "Gebeden deze maand",
+      "year": "Gebeden dit jaar"
+    },
+    "complete": {
+      "week": "Alle vijf gebeden deze week",
+      "month": "Alle vijf gebeden deze maand",
+      "year": "Alle vijf gebeden dit jaar"
+    },
+    "prayedUnit": "Gebeden",
+    "completeUnit": "Dagen",
+    "hint": "Tik op een dag voor de details.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Kleurschaal: 0 tot 5 gebeden",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} gebeden geregistreerd, {{complete}} dagen met alle vijf gebeden. Tik op een maandnaam om de dagen te zien.",
+    "openMonth": "{{month}} openen"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "asr": {
+      "standard": "Maliki/Shafi'i/Hanbali",
+      "hanafi": "Hanafi"
+    },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Muslim World League",
+      "isna": "ISNA",
+      "egypt": "Egypte",
+      "karachi": "Karachi"
+    },
+    "sections": {
+      "location": "Locatie",
+      "times": "Gebedstijden",
+      "notifications": "Meldingen",
+      "general": "Algemeen",
+      "data": "Gegevens en privacy"
+    },
+    "location": "Locatie",
+    "autoLocation": "Automatische locatie",
+    "method": "Berekeningsmethode",
+    "asrLabel": "Asr-berekening",
+    "reminders": "Gebedsherinneringen",
+    "notificationPrefs": "Meldingsvoorkeuren",
+    "language": "Taal van de app",
+    "timeFormat": "Tijdnotatie",
+    "formats": {
+      "24h": "24 uur",
+      "12h": "12 uur"
+    },
+    "selectHint": "Opent de keuzes",
+    "restartForDirection": "De schrijfrichting verandert wanneer de app opnieuw wordt geopend.",
+    "privacy": "Je gebedsregistraties zijn persoonlijk. Geen account nodig; je gegevens staan alleen op dit toestel.",
+    "export": "Gegevens exporteren",
+    "exportDetail": "Back-upbestand (JSON) bewaren of delen",
+    "exportFailed": "Exporteren is mislukt. Je gegevens zijn niet gewijzigd.",
+    "import": "Gegevens importeren",
+    "importDetail": "Terugzetten vanuit een back-upbestand",
+    "importConfirm": "Het bestand bevat {{count}} registraties. Ze worden samengevoegd met je huidige registraties; je instellingen worden vervangen door die uit het bestand.",
+    "importAction": "Importeren",
+    "imported": "{{added}} registraties toegevoegd, {{existing}} waren er al, {{skipped}} overgeslagen.",
+    "importErrors": {
+      "notJson": "Dit bestand kon niet gelezen worden.",
+      "wrongFormat": "Dit bestand is geen back-up van Namazımı Kıldım!.",
+      "newerVersion": "Deze back-up komt van een nieuwere versie van de app. Werk de app eerst bij.",
+      "failed": "Het importeren kon niet worden voltooid. Al toegevoegde registraties blijven bewaard; je kunt het opnieuw proberen."
+    },
+    "version": "Versie {{version}}"
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Taal",
+      "location": "Locatie",
+      "start": "Start"
+    },
+    "welcome": {
+      "subtitle": "Een eenvoudige gebedsklok die je de hele dag bijstaat.",
+      "language": "Kies een taal",
+      "dialLabel": "Gebedsklok met een vinkje",
+      "privacy": "Geen account. Je gegevens zijn van jou."
+    },
+    "continue": "Doorgaan →",
+    "ready": "Ik ben klaar →",
+    "skip": "Nu overslaan"
+  },
+  "empty": {
+    "noTimesTitle": "Tijden konden niet worden berekend",
+    "noTimesBody": "Op deze locatie komt de zon op deze datum niet op of gaat ze niet onder. Je kunt in Instellingen een andere locatie kiezen."
+  },
+  "storageError": {
+    "title": "Registraties konden niet worden geopend",
+    "quota": "Het toestel heeft geen ruimte meer. Je registraties zijn niet verwijderd; maak wat ruimte vrij en probeer opnieuw.",
+    "corrupt": "De registraties konden niet worden gelezen. Je gegevens zijn niet verwijderd; start de app opnieuw en probeer opnieuw.",
+    "unavailable": "De opslag kon niet worden geopend. Je gegevens zijn niet verwijderd. Gebruik een normaal venster als privénavigatie aan staat.",
+    "unsupportedVersion": "De registraties zijn gemaakt met een nieuwere versie van de app. Je gegevens zijn niet verwijderd; werk de app bij."
+  },
+  "detail": {
+    "title": "Dagdetail",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "gebeden",
+    "ringAccessible": "{{count}}/5 gebeden geregistreerd",
+    "hint": "Tik op de vakjes om je registraties aan te passen.",
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "invalidDate": "Deze datum kan niet worden getoond."
+  },
+  "location": {
+    "title": "Locatie",
+    "heading": "Waar ben je?",
+    "subtitle": "We stellen de gebedstijden in voor jouw locatie.",
+    "search": "Zoek een stad of land",
+    "useDevice": "Mijn locatie gebruiken",
+    "useDeviceDetail": "Automatisch bepalen met gps",
+    "locating": "Locatie zoeken…",
+    "defaultLocation": "Standaardlocatie",
+    "currentLocation": "Gekozen locatie",
+    "deviceLocation": "Stad in de buurt",
+    "loadingCities": "Steden laden…",
+    "tooShort": "Typ minstens 2 letters om te zoeken.",
+    "noResults": "Geen resultaten voor “{{query}}”.",
+    "denied": "Geen toestemming voor locatie. Je kunt je stad hieronder kiezen.",
+    "deniedPermanent": "Locatietoestemming staat uit. Zet ze aan in de instellingen van je toestel of kies je stad hieronder.",
+    "unavailable": "Locatievoorzieningen staan uit of zijn niet beschikbaar op dit toestel. Je kunt je stad hieronder kiezen.",
+    "timeout": "Je locatie kon niet worden gevonden. Probeer opnieuw of kies je stad hieronder.",
+    "failed": "De locatie kon niet worden opgeslagen. Probeer opnieuw.",
+    "openDeviceSettings": "Toestelinstellingen openen",
+    "privacy": "Je locatie wordt alleen gebruikt voor de gebedstijden.",
+    "done": "Klaar"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "heading": "We herinneren je eraan.",
+    "subtitle": "Een kleine herinnering wanneer de gebedstijd begint.",
+    "enabled": "Gebedsmeldingen",
+    "which": "Welke gebeden?",
+    "prayer": "Melding voor {{prayer}}",
+    "timing": "Tijdstip van de melding",
+    "lead": {
+      "0": "Bij het begin van de tijd",
+      "5": "5 minuten vooraf",
+      "15": "15 minuten vooraf",
+      "30": "30 minuten vooraf"
+    },
+    "sound": "Meldingsgeluid",
+    "sounds": {
+      "soft": "Zacht geluid",
+      "default": "Standaard",
+      "silent": "Stil"
+    },
+    "endReminder": "Herinneren voor de tijd voorbij is",
+    "endReminderDetail": "15 minuten vooraf, als het niet is aangevinkt.",
+    "done": "Klaar"
+  }
+}

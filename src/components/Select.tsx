@@ -1,0 +1,137 @@
+import { useState, type ReactNode } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { tokens } from '../theme/tokens';
+
+export type SelectOption<T extends string> = {
+  value: T;
+  label: string;
+  icon?: ReactNode;
+};
+
+type Props<T extends string> = {
+  /** Row label; also the dialog title and the accessible name. */
+  label: string;
+  value: T;
+  options: readonly SelectOption<T>[];
+  onChange: (value: T) => void;
+};
+
+/**
+ * Settings select of v1.3 (fixed width, no wrapping). Opens a list dialog,
+ * so it behaves the same on iOS, Android and the web.
+ */
+export function Select<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: Props<T>) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const current = options.find((o) => o.value === value) ?? options[0];
+  return (
+    <>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label}: ${current.label}`}
+        accessibilityHint={t('settings.selectHint')}
+        onPress={() => setOpen(true)}
+        style={styles.box}
+      >
+        {current.icon}
+        <Text numberOfLines={1} style={styles.value}>
+          {current.label}
+        </Text>
+        <Text style={styles.caret}>▾</Text>
+      </Pressable>
+      <Modal
+        visible={open}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setOpen(false)}
+      >
+        <Pressable
+          style={styles.backdrop}
+          onPress={() => setOpen(false)}
+          accessibilityLabel={t('common.close')}
+        >
+          <Pressable style={styles.sheet} onPress={() => undefined}>
+            <Text accessibilityRole="header" style={styles.title}>
+              {label}
+            </Text>
+            <ScrollView>
+              {options.map((option) => {
+                const selected = option.value === value;
+                return (
+                  <Pressable
+                    key={option.value}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: selected }}
+                    accessibilityLabel={option.label}
+                    onPress={() => {
+                      setOpen(false);
+                      if (!selected) onChange(option.value);
+                    }}
+                    style={styles.option}
+                  >
+                    {option.icon}
+                    <Text style={styles.optionLabel}>{option.label}</Text>
+                    <Text style={styles.radio}>{selected ? '●' : '○'}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          </Pressable>
+        </Pressable>
+      </Modal>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: {
+    width: 172,
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: tokens.colors.inputBorder,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+  },
+  value: { flex: 1, color: tokens.colors.text, fontSize: 12 },
+  caret: { color: tokens.colors.muted, fontSize: 12 },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(64,54,43,0.35)',
+    justifyContent: 'center',
+    padding: tokens.spacing.lg,
+  },
+  sheet: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '80%',
+    backgroundColor: tokens.colors.background,
+    borderRadius: tokens.radius.card,
+    padding: tokens.spacing.md,
+    gap: tokens.spacing.sm,
+  },
+  title: { color: tokens.colors.text, fontSize: 17, fontWeight: '700' },
+  option: {
+    minHeight: tokens.touchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: tokens.colors.rowBorder,
+  },
+  optionLabel: {
+    flex: 1,
+    color: tokens.colors.text,
+    fontSize: tokens.typography.body,
+  },
+  radio: { color: tokens.colors.primary, fontSize: 16 },
+});

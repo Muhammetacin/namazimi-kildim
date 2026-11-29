@@ -10,12 +10,11 @@
   },
   "common": {
     "back": "Geri",
-    "next": "İleri",
-    "finish": "Bitir",
-    "start": "Başla",
     "retry": "Tekrar dene",
     "loading": "Yükleniyor…",
-    "openSettings": "Ayarlar"
+    "openSettings": "Ayarlar",
+    "close": "Kapat",
+    "cancel": "Vazgeç"
   },
   "prayers": {
     "fajr": "Sabah",
@@ -65,8 +64,7 @@
     "markPrayed": "✓ Kıldım",
     "marked": "✓ Elhamdülillah, kıldım",
     "notYet": "Henüz namaz vakti değil",
-    "dialLabel": "{{title}}, {{detail}}",
-    "location": "Konum: {{city}}"
+    "dialLabel": "{{title}}, {{detail}}"
   },
   "times": {
     "title": "Namaz Vakitleri",
@@ -137,14 +135,60 @@
       "isna": "ISNA",
       "egypt": "Mısır",
       "karachi": "Karaçi"
-    }
+    },
+    "sections": {
+      "location": "Konum",
+      "times": "Namaz vakitleri",
+      "notifications": "Bildirimler",
+      "general": "Genel",
+      "data": "Veri ve gizlilik"
+    },
+    "location": "Konum",
+    "autoLocation": "Otomatik konum",
+    "method": "Hesaplama yöntemi",
+    "asrLabel": "İkindi hesaplaması",
+    "reminders": "Namaz hatırlatmaları",
+    "notificationPrefs": "Bildirim tercihleri",
+    "language": "Uygulama dili",
+    "timeFormat": "Saat biçimi",
+    "formats": {
+      "24h": "24 saat",
+      "12h": "12 saat"
+    },
+    "selectHint": "Seçenekleri açar",
+    "restartForDirection": "Yazı yönü uygulama yeniden açıldığında değişir.",
+    "privacy": "İbadet kayıtları kişiseldir. Üyelik gerekmez; verilerin yalnızca bu cihazda saklanır.",
+    "export": "Verileri dışa aktar",
+    "exportDetail": "Yedek dosyası (JSON) kaydet veya paylaş",
+    "exportFailed": "Dışa aktarma başarısız oldu. Verilerin değişmedi.",
+    "import": "Verileri içe aktar",
+    "importDetail": "Bir yedek dosyasından geri yükle",
+    "importConfirm": "Dosyada {{count}} kayıt bulundu. Kayıtlar mevcut kayıtlarınla birleştirilir; ayarlar dosyadakilerle değiştirilir.",
+    "importAction": "İçe aktar",
+    "imported": "{{added}} kayıt eklendi, {{existing}} zaten vardı, {{skipped}} atlandı.",
+    "importErrors": {
+      "notJson": "Bu dosya okunamadı.",
+      "wrongFormat": "Bu dosya bir Namazımı Kıldım! yedeği değil.",
+      "newerVersion": "Bu yedek uygulamanın daha yeni bir sürümünden. Önce uygulamayı güncelle.",
+      "failed": "İçe aktarma tamamlanamadı. Eklenen kayıtlar korunur; tekrar deneyebilirsin."
+    },
+    "version": "Sürüm {{version}}"
   },
   "onboarding": {
     "steps": {
       "language": "Dil",
       "location": "Konum",
       "start": "Başla"
-    }
+    },
+    "welcome": {
+      "subtitle": "Günün her vaktinde yanında olan sade bir namaz saati.",
+      "language": "Dil seçimi",
+      "dialLabel": "Onay işaretli namaz saati",
+      "privacy": "Üyelik yok. Verilerin sana ait."
+    },
+    "continue": "Devam et →",
+    "ready": "Hazırım →",
+    "skip": "Şimdilik atla"
   },
   "empty": {
     "noTimesTitle": "Vakitler hesaplanamadı",
@@ -166,5 +210,52 @@
     "previousDay": "Önceki gün",
     "nextDay": "Sonraki gün",
     "invalidDate": "Bu tarih gösterilemiyor."
+  },
+  "location": {
+    "title": "Konum",
+    "heading": "Neredesin?",
+    "subtitle": "Namaz vakitlerini bulunduğun konuma göre belirleyelim.",
+    "search": "Şehir veya ülke ara",
+    "useDevice": "Konumumu kullan",
+    "useDeviceDetail": "GPS ile otomatik belirle",
+    "locating": "Konum bulunuyor…",
+    "defaultLocation": "Varsayılan konum",
+    "currentLocation": "Seçili konum",
+    "deviceLocation": "Yakındaki şehir",
+    "loadingCities": "Şehirler yükleniyor…",
+    "tooShort": "Aramak için en az 2 harf yaz.",
+    "noResults": "“{{query}}” için sonuç bulunamadı.",
+    "denied": "Konum izni verilmedi. Şehrini aşağıdan seçebilirsin.",
+    "deniedPermanent": "Konum izni kapalı. Cihaz ayarlarından açabilir veya şehrini aşağıdan seçebilirsin.",
+    "unavailable": "Konum servisleri kapalı veya bu cihazda kullanılamıyor. Şehrini aşağıdan seçebilirsin.",
+    "timeout": "Konum bulunamadı. Tekrar deneyebilir veya şehrini aşağıdan seçebilirsin.",
+    "failed": "Konum kaydedilemedi. Tekrar dene.",
+    "openDeviceSettings": "Cihaz ayarlarını aç",
+    "privacy": "Konumun yalnızca namaz vakitleri için kullanılır.",
+    "done": "Tamam"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "heading": "Vaktini hatırlatalım.",
+    "subtitle": "Namaz vakti girdiğinde küçük bir hatırlatma.",
+    "enabled": "Namaz bildirimleri",
+    "which": "Hangi vakitler?",
+    "prayer": "{{prayer}} bildirimi",
+    "timing": "Bildirim zamanı",
+    "lead": {
+      "0": "Vakit girdiğinde",
+      "5": "5 dakika önce",
+      "15": "15 dakika önce",
+      "30": "30 dakika önce"
+    },
+    "sound": "Bildirim sesi",
+    "sounds": {
+      "soft": "Hafif ses",
+      "default": "Varsayılan",
+      "silent": "Sessiz"
+    },
+    "endReminder": "Vakit bitmeden hatırlat",
+    "endReminderDetail": "İşaretlenmediyse 15 dakika önce.",
+    "done": "Tamam"
   }
 }

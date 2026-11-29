@@ -1,1 +1,261 @@
-{}
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Know the time, keep track of your prayers."
+  },
+  "tabs": {
+    "home": "Clock",
+    "times": "Times",
+    "track": "Tracking"
+  },
+  "common": {
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "openSettings": "Settings",
+    "close": "Close",
+    "cancel": "Cancel"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Sunrise",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "date": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdays": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "long": "{{day}} {{month}} {{year}}",
+    "dial": "{{day}} {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "{{prayer}} prayer",
+    "untilNextPrayer": "Until {{prayer}}",
+    "remaining": "Time left: {{duration}}",
+    "untilNext": "Next prayer in {{duration}}",
+    "today": "Today",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Prayed",
+    "marked": "✓ Alhamdulillah, prayed",
+    "notYet": "Not prayer time yet",
+    "dialLabel": "{{title}}, {{detail}}"
+  },
+  "times": {
+    "title": "Prayer Times",
+    "today": "Today",
+    "current": "Current prayer",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Prayer Tracking",
+    "empty": "No tracking data yet.",
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "weekSameMonth": "{{from}}–{{to}} {{month}}",
+    "weekTwoMonths": "{{from}} {{fromMonth}} – {{to}} {{toMonth}}",
+    "yearDays": "{{count}} days",
+    "weekdaysShort": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "prayed": {
+      "week": "Prayed this week",
+      "month": "Prayed this month",
+      "year": "Prayed this year"
+    },
+    "complete": {
+      "week": "All five prayed this week",
+      "month": "All five prayed this month",
+      "year": "All five prayed this year"
+    },
+    "prayedUnit": "Prayers",
+    "completeUnit": "Days",
+    "hint": "Tap a day to see the details.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Colour scale: 0 to 5 prayers",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} prayers recorded, {{complete}} days with all five prayers. Tap a month name to see its days.",
+    "openMonth": "Open {{month}}"
+  },
+  "settings": {
+    "title": "Settings",
+    "asr": {
+      "standard": "Maliki/Shafi'i/Hanbali",
+      "hanafi": "Hanafi"
+    },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Muslim World League",
+      "isna": "ISNA",
+      "egypt": "Egypt",
+      "karachi": "Karachi"
+    },
+    "sections": {
+      "location": "Location",
+      "times": "Prayer times",
+      "notifications": "Notifications",
+      "general": "General",
+      "data": "Data and privacy"
+    },
+    "location": "Location",
+    "autoLocation": "Automatic location",
+    "method": "Calculation method",
+    "asrLabel": "Asr calculation",
+    "reminders": "Prayer reminders",
+    "notificationPrefs": "Notification preferences",
+    "language": "App language",
+    "timeFormat": "Time format",
+    "formats": {
+      "24h": "24-hour",
+      "12h": "12-hour"
+    },
+    "selectHint": "Opens the options",
+    "restartForDirection": "The text direction changes when the app is reopened.",
+    "privacy": "Your prayer records are personal. No account needed; your data is stored only on this device.",
+    "export": "Export data",
+    "exportDetail": "Save or share a backup file (JSON)",
+    "exportFailed": "Export failed. Your data has not changed.",
+    "import": "Import data",
+    "importDetail": "Restore from a backup file",
+    "importConfirm": "The file contains {{count}} records. They are merged with your current records; your settings are replaced by those in the file.",
+    "importAction": "Import",
+    "imported": "{{added}} records added, {{existing}} already present, {{skipped}} skipped.",
+    "importErrors": {
+      "notJson": "This file could not be read.",
+      "wrongFormat": "This file is not a Namazımı Kıldım! backup.",
+      "newerVersion": "This backup is from a newer version of the app. Please update the app first.",
+      "failed": "The import could not be completed. Records already added are kept; you can try again."
+    },
+    "version": "Version {{version}}"
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Language",
+      "location": "Location",
+      "start": "Start"
+    },
+    "welcome": {
+      "subtitle": "A simple prayer clock that is with you all day.",
+      "language": "Choose a language",
+      "dialLabel": "Prayer clock with a check mark",
+      "privacy": "No account. Your data belongs to you."
+    },
+    "continue": "Continue →",
+    "ready": "I'm ready →",
+    "skip": "Skip for now"
+  },
+  "empty": {
+    "noTimesTitle": "Times could not be calculated",
+    "noTimesBody": "The sun does not rise or set at this location on this date. You can choose another location in Settings."
+  },
+  "storageError": {
+    "title": "Records could not be opened",
+    "quota": "The device is out of space. Your records have not been deleted; free up some space and try again.",
+    "corrupt": "The records could not be read. Your data has not been deleted; restart the app and try again.",
+    "unavailable": "The storage could not be opened. Your data has not been deleted. If private browsing is on, use a normal window.",
+    "unsupportedVersion": "The records were created by a newer version of the app. Your data has not been deleted; please update the app."
+  },
+  "detail": {
+    "title": "Day details",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "prayed",
+    "ringAccessible": "{{count}}/5 prayers recorded",
+    "hint": "Tap the boxes to edit your records.",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "invalidDate": "This date cannot be shown."
+  },
+  "location": {
+    "title": "Location",
+    "heading": "Where are you?",
+    "subtitle": "Let's set the prayer times for your location.",
+    "search": "Search city or country",
+    "useDevice": "Use my location",
+    "useDeviceDetail": "Set automatically with GPS",
+    "locating": "Finding your location…",
+    "defaultLocation": "Default location",
+    "currentLocation": "Selected location",
+    "deviceLocation": "Nearby city",
+    "loadingCities": "Loading cities…",
+    "tooShort": "Type at least 2 letters to search.",
+    "noResults": "No results for “{{query}}”.",
+    "denied": "Location permission was not granted. You can choose your city below.",
+    "deniedPermanent": "Location permission is off. You can turn it on in the device settings or choose your city below.",
+    "unavailable": "Location services are off or not available on this device. You can choose your city below.",
+    "timeout": "Your location could not be found. Try again or choose your city below.",
+    "failed": "The location could not be saved. Try again.",
+    "openDeviceSettings": "Open device settings",
+    "privacy": "Your location is only used for prayer times.",
+    "done": "Done"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "heading": "We'll remind you.",
+    "subtitle": "A small reminder when prayer time begins.",
+    "enabled": "Prayer notifications",
+    "which": "Which prayers?",
+    "prayer": "{{prayer}} notification",
+    "timing": "Notification time",
+    "lead": {
+      "0": "When the time begins",
+      "5": "5 minutes before",
+      "15": "15 minutes before",
+      "30": "30 minutes before"
+    },
+    "sound": "Notification sound",
+    "sounds": {
+      "soft": "Soft sound",
+      "default": "Default",
+      "silent": "Silent"
+    },
+    "endReminder": "Remind me before the time ends",
+    "endReminderDetail": "15 minutes before, if not marked.",
+    "done": "Done"
+  }
+}

@@ -1,1 +1,261 @@
-{}
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Kenne die Zeit, behalte deine Gebete im Blick."
+  },
+  "tabs": {
+    "home": "Uhr",
+    "times": "Zeiten",
+    "track": "Verlauf"
+  },
+  "common": {
+    "back": "Zurück",
+    "retry": "Erneut versuchen",
+    "loading": "Wird geladen…",
+    "openSettings": "Einstellungen",
+    "close": "Schließen",
+    "cancel": "Abbrechen"
+  },
+  "prayers": {
+    "fajr": "Fadschr",
+    "sunrise": "Sonnenaufgang",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Ischa"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} Std. {{minutes}} Min."
+  },
+  "date": {
+    "months": [
+      "Januar",
+      "Februar",
+      "März",
+      "April",
+      "Mai",
+      "Juni",
+      "Juli",
+      "August",
+      "September",
+      "Oktober",
+      "November",
+      "Dezember"
+    ],
+    "weekdays": [
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Sonntag"
+    ],
+    "long": "{{day}}. {{month}} {{year}}",
+    "dial": "{{day}}. {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "{{prayer}}-Gebet",
+    "untilNextPrayer": "Bis {{prayer}}",
+    "remaining": "Noch {{duration}}",
+    "untilNext": "Nächstes Gebet in {{duration}}",
+    "today": "Heute",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Gebetet",
+    "marked": "✓ Alhamdulillah, gebetet",
+    "notYet": "Noch keine Gebetszeit",
+    "dialLabel": "{{title}}, {{detail}}"
+  },
+  "times": {
+    "title": "Gebetszeiten",
+    "today": "Heute",
+    "current": "Aktuelles Gebet",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Gebetsverlauf",
+    "empty": "Noch keine Daten.",
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Woche",
+      "month": "Monat",
+      "year": "Jahr"
+    },
+    "monthLabel": "{{month}} {{year}}",
+    "weekSameMonth": "{{from}}.–{{to}}. {{month}}",
+    "weekTwoMonths": "{{from}}. {{fromMonth}} – {{to}}. {{toMonth}}",
+    "yearDays": "{{count}} Tage",
+    "weekdaysShort": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mär",
+      "Apr",
+      "Mai",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Dez"
+    ],
+    "prayed": {
+      "week": "Gebete diese Woche",
+      "month": "Gebete diesen Monat",
+      "year": "Gebete dieses Jahr"
+    },
+    "complete": {
+      "week": "Tage mit allen fünf Gebeten diese Woche",
+      "month": "Tage mit allen fünf Gebeten diesen Monat",
+      "year": "Tage mit allen fünf Gebeten dieses Jahr"
+    },
+    "prayedUnit": "Gebete",
+    "completeUnit": "Tage",
+    "hint": "Tippe auf einen Tag, um die Details zu sehen.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Farbskala: 0 bis 5 Gebete",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} Gebete eingetragen, {{complete}} Tage mit allen fünf Gebeten. Tippe auf einen Monatsnamen, um seine Tage zu sehen.",
+    "openMonth": "{{month}} öffnen"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "asr": {
+      "standard": "Maliki/Schafii/Hanbali",
+      "hanafi": "Hanafi"
+    },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Islamische Weltliga",
+      "isna": "ISNA",
+      "egypt": "Ägypten",
+      "karachi": "Karatschi"
+    },
+    "sections": {
+      "location": "Standort",
+      "times": "Gebetszeiten",
+      "notifications": "Benachrichtigungen",
+      "general": "Allgemein",
+      "data": "Daten und Datenschutz"
+    },
+    "location": "Standort",
+    "autoLocation": "Automatischer Standort",
+    "method": "Berechnungsmethode",
+    "asrLabel": "Asr-Berechnung",
+    "reminders": "Gebetserinnerungen",
+    "notificationPrefs": "Benachrichtigungen anpassen",
+    "language": "App-Sprache",
+    "timeFormat": "Zeitformat",
+    "formats": {
+      "24h": "24 Stunden",
+      "12h": "12 Stunden"
+    },
+    "selectHint": "Öffnet die Auswahl",
+    "restartForDirection": "Die Schreibrichtung ändert sich beim nächsten Öffnen der App.",
+    "privacy": "Deine Gebetseinträge sind persönlich. Kein Konto nötig; deine Daten bleiben nur auf diesem Gerät.",
+    "export": "Daten exportieren",
+    "exportDetail": "Sicherungsdatei (JSON) speichern oder teilen",
+    "exportFailed": "Der Export ist fehlgeschlagen. Deine Daten wurden nicht verändert.",
+    "import": "Daten importieren",
+    "importDetail": "Aus einer Sicherungsdatei wiederherstellen",
+    "importConfirm": "Die Datei enthält {{count}} Einträge. Sie werden mit deinen Einträgen zusammengeführt; deine Einstellungen werden durch die aus der Datei ersetzt.",
+    "importAction": "Importieren",
+    "imported": "{{added}} Einträge hinzugefügt, {{existing}} schon vorhanden, {{skipped}} übersprungen.",
+    "importErrors": {
+      "notJson": "Diese Datei konnte nicht gelesen werden.",
+      "wrongFormat": "Diese Datei ist keine Sicherung von Namazımı Kıldım!.",
+      "newerVersion": "Diese Sicherung stammt aus einer neueren Version der App. Aktualisiere zuerst die App.",
+      "failed": "Der Import konnte nicht abgeschlossen werden. Bereits hinzugefügte Einträge bleiben erhalten; du kannst es erneut versuchen."
+    },
+    "version": "Version {{version}}"
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Sprache",
+      "location": "Standort",
+      "start": "Start"
+    },
+    "welcome": {
+      "subtitle": "Eine schlichte Gebetsuhr, die dich durch den Tag begleitet.",
+      "language": "Sprache wählen",
+      "dialLabel": "Gebetsuhr mit Häkchen",
+      "privacy": "Kein Konto. Deine Daten gehören dir."
+    },
+    "continue": "Weiter →",
+    "ready": "Los geht's →",
+    "skip": "Jetzt überspringen"
+  },
+  "empty": {
+    "noTimesTitle": "Zeiten konnten nicht berechnet werden",
+    "noTimesBody": "An diesem Ort geht die Sonne an diesem Tag nicht auf oder nicht unter. In den Einstellungen kannst du einen anderen Standort wählen."
+  },
+  "storageError": {
+    "title": "Einträge konnten nicht geöffnet werden",
+    "quota": "Auf dem Gerät ist kein Speicher mehr frei. Deine Einträge wurden nicht gelöscht; gib etwas Speicher frei und versuche es erneut.",
+    "corrupt": "Die Einträge konnten nicht gelesen werden. Deine Daten wurden nicht gelöscht; starte die App neu und versuche es erneut.",
+    "unavailable": "Der Speicher konnte nicht geöffnet werden. Deine Daten wurden nicht gelöscht. Nutze ein normales Fenster, wenn privates Surfen aktiv ist.",
+    "unsupportedVersion": "Die Einträge stammen aus einer neueren Version der App. Deine Daten wurden nicht gelöscht; aktualisiere die App."
+  },
+  "detail": {
+    "title": "Tagesdetails",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "gebetet",
+    "ringAccessible": "{{count}}/5 Gebete eingetragen",
+    "hint": "Tippe auf die Kästchen, um deine Einträge zu ändern.",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "invalidDate": "Dieses Datum kann nicht angezeigt werden."
+  },
+  "location": {
+    "title": "Standort",
+    "heading": "Wo bist du?",
+    "subtitle": "Wir stellen die Gebetszeiten für deinen Standort ein.",
+    "search": "Stadt oder Land suchen",
+    "useDevice": "Meinen Standort verwenden",
+    "useDeviceDetail": "Automatisch per GPS bestimmen",
+    "locating": "Standort wird gesucht…",
+    "defaultLocation": "Standardstandort",
+    "currentLocation": "Gewählter Standort",
+    "deviceLocation": "Stadt in der Nähe",
+    "loadingCities": "Städte werden geladen…",
+    "tooShort": "Gib mindestens 2 Buchstaben ein.",
+    "noResults": "Keine Ergebnisse für „{{query}}“.",
+    "denied": "Die Standortberechtigung wurde nicht erteilt. Du kannst deine Stadt unten auswählen.",
+    "deniedPermanent": "Die Standortberechtigung ist ausgeschaltet. Schalte sie in den Geräteeinstellungen ein oder wähle deine Stadt unten aus.",
+    "unavailable": "Die Standortdienste sind aus oder auf diesem Gerät nicht verfügbar. Du kannst deine Stadt unten auswählen.",
+    "timeout": "Dein Standort wurde nicht gefunden. Versuche es erneut oder wähle deine Stadt unten aus.",
+    "failed": "Der Standort konnte nicht gespeichert werden. Versuche es erneut.",
+    "openDeviceSettings": "Geräteeinstellungen öffnen",
+    "privacy": "Dein Standort wird nur für die Gebetszeiten verwendet.",
+    "done": "Fertig"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "heading": "Wir erinnern dich.",
+    "subtitle": "Eine kleine Erinnerung, wenn die Gebetszeit beginnt.",
+    "enabled": "Gebetsbenachrichtigungen",
+    "which": "Welche Gebete?",
+    "prayer": "Benachrichtigung für {{prayer}}",
+    "timing": "Zeitpunkt der Benachrichtigung",
+    "lead": {
+      "0": "Zu Beginn der Zeit",
+      "5": "5 Minuten vorher",
+      "15": "15 Minuten vorher",
+      "30": "30 Minuten vorher"
+    },
+    "sound": "Benachrichtigungston",
+    "sounds": {
+      "soft": "Leiser Ton",
+      "default": "Standard",
+      "silent": "Lautlos"
+    },
+    "endReminder": "Vor dem Ende erinnern",
+    "endReminderDetail": "15 Minuten vorher, wenn nicht abgehakt.",
+    "done": "Fertig"
+  }
+}

@@ -19,13 +19,14 @@ import { createPrayerTracking } from '../application/prayer-tracking';
 import type { LocalDate } from '../domain/local-date';
 import { countByDate } from '../domain/statistics';
 import type { Settings } from '../domain/settings';
+import { isLanguage } from '../i18n';
 import { useClock } from './clock';
 import {
   createRecordsStore,
   type DayRecords,
   type RecordsStore,
 } from './records-store';
-import { useStorage } from './storage-context';
+import { useStorage, type StorageServices } from './storage-context';
 
 export type AppState =
   | { status: 'loading' }
@@ -35,6 +36,12 @@ export type AppState =
       schedule: PrayerSchedule;
       records: RecordsStore;
       repository: PrayerRecordRepository;
+      services: StorageServices;
+      /** First-launch onboarding finished (NK-050). */
+      onboarded: boolean;
+      completeOnboarding(): Promise<void>;
+      /** Re-reads settings saved outside `updateSettings` (GPS use case). */
+      reloadSettings(): Promise<void>;
       updateSettings(change: (current: Settings) => Settings): Promise<void>;
     };
 
@@ -50,6 +57,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const clock = useClock();
   const { i18n } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
+  const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const settingsRef = useRef<Settings | null>(null);
   settingsRef.current = settings;
 
@@ -58,10 +66,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!services) return;
     let active = true;
+    services.onboarding.get().then(
+      (state) => active && setOnboarded(state.completed),
+      () => active && setOnboarded(false),
+    );
     services.settings.load().then(
       ({ settings: loaded, stored }) => {
         if (!active) return;
-        setSettings(loaded);
+        // Before the first save the app follows the device language (i18n),
+        // so the language cards show what is on screen (NK-045).
+        setSettings(
+          stored || !isLanguage(i18n.language)
+            ? loaded
+            : { ...loaded, language: i18n.language },
+        );
         // Without saved settings the device language from i18n stays.
         if (stored && i18n.language !== loaded.language) {
           void i18n.changeLanguage(loaded.language);
@@ -93,25 +111,48 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [settings],
   );
 
+  // Changes are applied one after another: two quick taps both read and
+  // write the stored settings, and in parallel the second would overwrite
+  // the first (lost update).
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
   const updateSettings = useCallback(
-    async (change: (current: Settings) => Settings) => {
-      if (!services) return;
-      const saved = await services.settings.update(change);
-      setSettings(saved);
-      if (i18n.language !== saved.language)
-        await i18n.changeLanguage(saved.language);
+    (change: (current: Settings) => Settings) => {
+      const run = queue.current.then(async () => {
+        if (!services) return;
+        const saved = await services.settings.update(change);
+        setSettings(saved);
+        if (i18n.language !== saved.language)
+          await i18n.changeLanguage(saved.language);
+      });
+      queue.current = run.catch(() => undefined);
+      return run;
     },
     [services, i18n],
   );
 
+  const reloadSettings = useCallback(async () => {
+    if (!services) return;
+    setSettings(await services.settings.get());
+  }, [services]);
+
+  const completeOnboarding = useCallback(async () => {
+    if (!services) return;
+    await services.onboarding.complete();
+    setOnboarded(true);
+  }, [services]);
+
   const value: AppState =
-    settings && schedule && records && services
+    settings && schedule && records && services && onboarded !== null
       ? {
           status: 'ready',
           settings,
           schedule,
           records,
           repository: services.records,
+          services,
+          onboarded,
+          completeOnboarding,
+          reloadSettings,
           updateSettings,
         }
       : { status: 'loading' };
@@ -161,6 +202,7 @@ export function useRangeCounts(
     counts: new Map(),
   });
   const version = useSyncExternalStore(store.subscribe, () => store.version());
+  const epoch = store.epoch();
 
   useEffect(() => {
     let active = true;
@@ -173,7 +215,7 @@ export function useRangeCounts(
     return () => {
       active = false;
     };
-  }, [repository, from, to]);
+  }, [repository, from, to, epoch]);
 
   return useMemo(() => {
     const counts = new Map(base.counts);

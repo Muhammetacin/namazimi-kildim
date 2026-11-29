@@ -1,5 +1,5 @@
 import { createInstance, type i18n as I18n } from 'i18next';
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import { initReactI18next } from 'react-i18next';
 import { LANGUAGES, type Language } from '../domain/settings';
 import ar from './locales/ar.json';
@@ -63,6 +63,15 @@ export function applyDirection(
   > = I18nManager,
 ): boolean {
   const rtl = isRtl(language);
+  if (Platform.OS === 'web') {
+    // The browser applies `dir` at once; CSS flexbox mirrors rows (NK-049).
+    const root = globalThis.document?.documentElement;
+    if (root) {
+      root.dir = rtl ? 'rtl' : 'ltr';
+      root.lang = language;
+    }
+    return false;
+  }
   manager.allowRTL(true);
   if (manager.isRTL === rtl) return false;
   manager.forceRTL(rtl);
@@ -88,4 +97,13 @@ export function createI18n(
     },
   });
   return instance;
+}
+
+/**
+ * Direction the layout is actually drawn in: on native it only changes after
+ * a restart, so arrows follow I18nManager; on the web it follows the language.
+ */
+export function layoutIsRtl(language: string): boolean {
+  if (Platform.OS === 'web') return isLanguage(language) && isRtl(language);
+  return I18nManager.isRTL;
 }

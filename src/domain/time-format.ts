@@ -6,7 +6,9 @@ function formatter(timeZone: string, timeFormat: TimeFormat, locale: string) {
   const key = `${timeZone}|${timeFormat}|${locale}`;
   let result = cache.get(key);
   if (!result) {
-    result = new Intl.DateTimeFormat(timeFormat === '24h' ? 'en-GB' : locale, {
+    // Latin digits in every language, also Arabic (owner decision NK-049).
+    const tag = timeFormat === '24h' ? 'en-GB' : `${locale}-u-nu-latn`;
+    result = new Intl.DateTimeFormat(tag, {
       timeZone,
       hour: timeFormat === '24h' ? '2-digit' : 'numeric',
       minute: '2-digit',

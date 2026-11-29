@@ -9,13 +9,63 @@ import {
 } from '../src/i18n';
 import tr from '../src/i18n/locales/tr.json';
 
-test('Turkish is the source; other languages fall back to it', () => {
-  const i18n = createI18n('nl', () => undefined);
-  expect(i18n.t('tabs.home')).toBe('Saat');
+function leaves(node: unknown, prefix = ''): Map<string, string> {
+  const out = new Map<string, string>();
+  if (typeof node === 'string') out.set(prefix, node);
+  else if (Array.isArray(node))
+    node.forEach((v, i) =>
+      leaves(v, `${prefix}[${i}]`).forEach((x, k) => out.set(k, x)),
+    );
+  else if (node && typeof node === 'object')
+    for (const [k, v] of Object.entries(node))
+      leaves(v, prefix ? `${prefix}.${k}` : k).forEach((x, key) =>
+        out.set(key, x),
+      );
+  return out;
+}
+
+const placeholders = (text: string) =>
+  [...text.matchAll(/{{(\w+)}}/g)].map((m) => m[1]).sort();
+
+const OTHERS = ['en', 'nl', 'fr', 'de', 'ar'] as const;
+
+test('six languages; Turkish is the source and the fallback', () => {
   expect(Object.keys(resources)).toEqual(['tr', 'en', 'nl', 'fr', 'de', 'ar']);
-  for (const language of ['en', 'nl', 'fr', 'de', 'ar'] as const) {
-    expect(resources[language].translation).toEqual({});
+  const i18n = createI18n('nl', () => undefined);
+  expect(i18n.t('tabs.home')).toBe('Klok');
+  expect(i18n.t('app.name')).toBe('Namazımı Kıldım!');
+});
+
+test.each(OTHERS)(
+  '%s is complete: same keys, arrays and placeholders as Turkish',
+  (language) => {
+    const source = leaves(tr as unknown);
+    const target = leaves(resources[language].translation as unknown);
+    expect([...target.keys()].sort()).toEqual([...source.keys()].sort());
+    for (const [key, text] of source) {
+      expect({
+        key,
+        placeholders: placeholders(target.get(key) ?? ''),
+      }).toEqual({
+        key,
+        placeholders: placeholders(text),
+      });
+      if (text.trim() !== '')
+        expect({ key, empty: target.get(key)?.trim() === '' }).toEqual({
+          key,
+          empty: false,
+        });
+    }
+  },
+);
+
+test.each(OTHERS)('%s renders without missing keys', (language) => {
+  const report = jest.fn();
+  const i18n = createI18n(language, report);
+  for (const key of leaves(tr as unknown).keys()) {
+    if (!key.includes('[')) i18n.t(key);
   }
+  expect(report).not.toHaveBeenCalled();
 });
 
 test('a missing key is reported with its name', () => {
@@ -56,9 +106,16 @@ test('RTL flag for Arabic; native reload needed only when the direction changes'
 const root = path.join(__dirname, '..');
 const uiFiles = ['app', 'src/components']
   .flatMap((dir) =>
-    fs.readdirSync(path.join(root, dir)).map((file) => path.join(dir, file)),
+    (fs.readdirSync(path.join(root, dir), { recursive: true }) as string[]).map(
+      (file) => path.join(dir, file),
+    ),
   )
   .filter((file) => file.endsWith('.tsx') || file.endsWith('.ts'));
+
+test('the static checks see nested routes', () => {
+  expect(uiFiles).toContain(path.join('app', 'takip', '[date].tsx'));
+  expect(uiFiles).toContain(path.join('app', 'ayarlar', 'index.tsx'));
+});
 
 function hasKey(key: string): boolean {
   let node: unknown = tr;

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { useLayoutRtl } from './direction';
 import { Icon } from './Icon';
 
 type Props = { title: string; fallback: string };
@@ -10,6 +11,7 @@ type Props = { title: string; fallback: string };
 export function BackHeader({ title, fallback }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
+  const rtl = useLayoutRtl();
   return (
     <View style={styles.row}>
       <Pressable
@@ -20,7 +22,7 @@ export function BackHeader({ title, fallback }: Props) {
         }
         style={styles.button}
       >
-        <Icon name="back" color={tokens.colors.text} />
+        <Icon name={rtl ? 'next' : 'back'} color={tokens.colors.text} />
       </Pressable>
       <Text accessibilityRole="header" style={styles.title}>
         {title}

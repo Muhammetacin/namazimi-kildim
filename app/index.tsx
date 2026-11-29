@@ -34,6 +34,8 @@ export default function Home() {
       </Screen>
     );
   }
+  // First launch: onboarding until it is finished or skipped (NK-050).
+  if (!app.onboarded) return <Redirect href="/onboarding" />;
   return <Clock app={app} />;
 }
 

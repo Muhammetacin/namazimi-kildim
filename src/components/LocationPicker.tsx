@@ -1,0 +1,302 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  Linking,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type TextStyle,
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import {
+  cityLabel,
+  locationFromCity,
+  MIN_QUERY_LENGTH,
+  type City,
+  type CityIndex,
+} from '../application/cities';
+import {
+  applyDeviceLocation,
+  type CityCatalog,
+  type LocationPort,
+} from '../application/location';
+import { DEFAULT_SETTINGS, type Settings } from '../domain/settings';
+import type { AppState } from '../services/app-context';
+import { tokens } from '../theme/tokens';
+import { BackHeader } from './BackHeader';
+import { Button } from './Button';
+import { OnboardingSteps } from './OnboardingSteps';
+import { OptionCard } from './OptionCard';
+import { SvgIcon } from './SvgIcon';
+
+type Ready = Extract<AppState, { status: 'ready' }>;
+
+type Props = {
+  app: Ready;
+  /** Onboarding step 2/3 or opened from Ayarlar (back header, "Tamam"). */
+  mode: 'onboarding' | 'settings';
+  catalog: CityCatalog;
+  position: LocationPort;
+  onDone: () => void;
+};
+
+type GpsState =
+  | 'idle'
+  | 'locating'
+  | 'denied'
+  | 'deniedPermanent'
+  | 'unavailable'
+  | 'timeout'
+  | 'failed';
+
+const RESULT_LIMIT = 20;
+
+function sameLocation(a: Settings['location'], b: Settings['location']) {
+  return (
+    a.latitude === b.latitude &&
+    a.longitude === b.longitude &&
+    a.name === b.name
+  );
+}
+
+/** Konum seçimi (NK-046): GPS card, city search and cards, two modes. */
+export function LocationPicker({
+  app,
+  mode,
+  catalog,
+  position,
+  onDone,
+}: Props) {
+  const { t } = useTranslation();
+  const { settings } = app;
+  const [query, setQuery] = useState('');
+  const [index, setIndex] = useState<CityIndex | null>(null);
+  const [gps, setGps] = useState<GpsState>('idle');
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    catalog.load().then(
+      (loaded) => active && setIndex(loaded),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [catalog]);
+
+  const trimmed = query.trim();
+  const results = useMemo(
+    () =>
+      index && trimmed.length >= MIN_QUERY_LENGTH
+        ? index.search(trimmed, RESULT_LIMIT)
+        : [],
+    [index, trimmed],
+  );
+
+  const currentDetail = settings.autoLocation
+    ? t('location.deviceLocation')
+    : sameLocation(settings.location, DEFAULT_SETTINGS.location)
+      ? t('location.defaultLocation')
+      : t('location.currentLocation');
+
+  async function useDevice() {
+    setGps('locating');
+    setSaveFailed(false);
+    try {
+      const result = await applyDeviceLocation({
+        position,
+        catalog,
+        settings: app.services.settings,
+      });
+      await app.reloadSettings();
+      if (result.status === 'updated') setGps('idle');
+      else if (result.status === 'denied')
+        setGps(result.canAskAgain ? 'denied' : 'deniedPermanent');
+      else setGps(result.status);
+    } catch {
+      setGps('failed');
+    }
+  }
+
+  async function choose(city: City) {
+    setSaveFailed(false);
+    try {
+      await app.updateSettings((current) => ({
+        ...current,
+        ...locationFromCity(
+          city,
+          catalog.countryName(city.countryCode, current.language),
+        ),
+        autoLocation: false,
+      }));
+      setQuery('');
+    } catch {
+      setSaveFailed(true);
+    }
+  }
+
+  // Search state text: loading, too short or no results (NK-046).
+  const hint =
+    trimmed.length === 0
+      ? null
+      : !index
+        ? t('location.loadingCities')
+        : trimmed.length < MIN_QUERY_LENGTH
+          ? t('location.tooShort')
+          : results.length === 0
+            ? t('location.noResults', { query: trimmed })
+            : null;
+
+  const message = saveFailed
+    ? t('location.failed')
+    : gps === 'idle' || gps === 'locating'
+      ? null
+      : t(`location.${gps}`);
+
+  return (
+    <>
+      {mode === 'settings' ? (
+        <BackHeader title={t('location.title')} fallback="/ayarlar" />
+      ) : (
+        <OnboardingSteps current={1} />
+      )}
+      <View style={styles.icon}>
+        <SvgIcon name="pin" size={64} color={tokens.colors.primary} />
+      </View>
+      <View style={styles.centre}>
+        <Text accessibilityRole="header" style={styles.heading}>
+          {t('location.heading')}
+        </Text>
+        <Text style={styles.muted}>{t('location.subtitle')}</Text>
+      </View>
+      <View style={[styles.search, focused && styles.searchFocused]}>
+        <SvgIcon name="search" size={18} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('location.search')}
+          placeholderTextColor={tokens.colors.muted}
+          accessibilityLabel={t('location.search')}
+          autoCorrect={false}
+          autoCapitalize="none"
+          returnKeyType="search"
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          style={styles.input}
+        />
+      </View>
+      <OptionCard
+        testID="use-device-location"
+        title={t('location.useDevice')}
+        detail={
+          gps === 'locating'
+            ? t('location.locating')
+            : t('location.useDeviceDetail')
+        }
+        icon={<SvgIcon name="pin" size={20} color={tokens.colors.primary} />}
+        disabled={gps === 'locating'}
+        onPress={useDevice}
+      />
+      {message && (
+        <Text accessibilityRole="alert" style={styles.alert}>
+          {message}
+        </Text>
+      )}
+      {gps === 'deniedPermanent' && (
+        <Text
+          accessibilityRole="link"
+          onPress={() => void Linking.openSettings()}
+          style={styles.link}
+        >
+          {t('location.openDeviceSettings')}
+        </Text>
+      )}
+      <View style={styles.cards}>
+        {hint !== null && <Text style={styles.muted}>{hint}</Text>}
+        {trimmed.length === 0 && (
+          <OptionCard
+            testID="current-location"
+            title={settings.location.name}
+            detail={currentDetail}
+            icon={<SvgIcon name="pin" size={18} />}
+            selected
+            onPress={() => undefined}
+          />
+        )}
+        {results.map((city) => {
+          const country = catalog.countryName(
+            city.countryCode,
+            settings.language,
+          );
+          return (
+            <OptionCard
+              key={`${city.name}-${city.latitude}-${city.longitude}`}
+              title={cityLabel(city, country)}
+              detail={city.region || country}
+              icon={<SvgIcon name="pin" size={18} />}
+              selected={
+                settings.location.latitude === city.latitude &&
+                settings.location.longitude === city.longitude
+              }
+              onPress={() => void choose(city)}
+            />
+          );
+        })}
+      </View>
+      <Button
+        label={
+          mode === 'settings' ? t('location.done') : t('onboarding.continue')
+        }
+        onPress={onDone}
+      />
+      <Text style={[styles.muted, styles.centreText]}>
+        {t('location.privacy')}
+      </Text>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  icon: { alignItems: 'center', marginTop: tokens.spacing.sm },
+  centre: { alignItems: 'center', gap: 6 },
+  heading: {
+    color: tokens.colors.text,
+    fontSize: 25,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
+  centreText: { textAlign: 'center' },
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderColor: tokens.colors.inputBorder,
+    borderRadius: 10,
+    paddingHorizontal: 13,
+  },
+  // The whole field shows focus (emerald border) instead of the browser ring.
+  searchFocused: {
+    borderColor: tokens.colors.primary,
+    borderWidth: 2,
+    paddingHorizontal: 12,
+  },
+  // ≥16 px so iOS Safari does not zoom (NK-014, NK-046).
+  input: {
+    flex: 1,
+    minHeight: tokens.touchTarget,
+    fontSize: 16,
+    color: tokens.colors.text,
+    // Web only: CSS `outline-style: none` (not in the native style types).
+    ...(Platform.OS === 'web'
+      ? ({ outlineStyle: 'none' } as unknown as TextStyle)
+      : null),
+  },
+  cards: { gap: 10 },
+  alert: { color: tokens.colors.text, fontSize: 14 },
+  link: { color: tokens.colors.primary, fontSize: 14, fontWeight: '600' },
+});

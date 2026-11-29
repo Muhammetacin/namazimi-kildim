@@ -48,9 +48,9 @@ test('icons expose a label only when informative', () => {
 test('language flags expose labels and handle invalid codes', () => {
   const flag = LanguageFlag({ countryCode: 'tr', label: 'Türkçe' });
   expect(flag.props.accessibilityLabel).toBe('Türkçe');
-  expect(flag.props.children.props.children).toBe('🇹🇷');
+  expect(flag.props.children.props.testID).toBe('flag-TR');
   const fallback = LanguageFlag({ countryCode: '', label: 'Dil' });
-  expect(fallback.props.children.props.children).toBe('—');
+  expect(fallback.props.children.props.testID).toBe('flag-none');
 });
 
 test('empty onboarding steps render nothing', () => {
@@ -81,10 +81,13 @@ test('enabled button forwards its action', () => {
   expect(onPress).toHaveBeenCalledTimes(1);
 });
 
-test.each(['ß', 'ıı', 'TR\n', 'T1'])('rejects invalid flag code %s', (code) => {
-  const flag = LanguageFlag({ countryCode: code, label: 'Dil' });
-  expect(flag.props.children.props.children).toBe('—');
-});
+test.each(['ß', 'ıı', 'TR\n', 'T1', 'US'])(
+  'rejects invalid flag code %s',
+  (code) => {
+    const flag = LanguageFlag({ countryCode: code, label: 'Dil' });
+    expect(flag.props.children.props.testID).toBe('flag-none');
+  },
+);
 
 test('shape icons keep the label contract and use the requested size', () => {
   const icon = Icon({ name: 'settings', label: 'Ayarlar', size: 48 });
