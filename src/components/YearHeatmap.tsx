@@ -1,8 +1,16 @@
-import { useEffect, useRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
 import { tokens } from '../theme/tokens';
+import { useLayoutRtl } from './direction';
 import {
   heatColor,
   YEAR_CELL,
@@ -25,6 +33,29 @@ type Props = {
 };
 
 const LABEL_HEIGHT = 14;
+const PADDING = 3;
+
+/**
+ * Scroll position that shows the month at `offset` (measured from the start
+ * of the year). In RTL the content is mirrored: native scroll views count from
+ * the physical left edge, browsers count from the right with negative values.
+ */
+export function labelPosition(x: number, rtl: boolean) {
+  return rtl && Platform.OS === 'web' ? { right: x } : { start: x };
+}
+
+export function scrollX(
+  offset: number,
+  content: number,
+  viewport: number,
+  rtl: boolean,
+  web: boolean,
+): number {
+  const max = Math.max(0, content - viewport);
+  const fromStart = Math.min(offset, max);
+  if (!rtl) return fromStart;
+  return web ? -fromStart : max - fromStart;
+}
 
 /**
  * Year heatmap (NK-040): 7 rows Mon–Sun, one 9 pt column per week, month
@@ -44,15 +75,24 @@ export function YearHeatmap({
   const months = t('tracking.monthsShort', { returnObjects: true }) as string[];
   const longMonths = t('date.months', { returnObjects: true }) as string[];
   const width = layout.columns * YEAR_STEP;
-  const offset = yearScrollOffset(layout, today);
+  const rtl = useLayoutRtl();
+  const [viewport, setViewport] = useState(0);
+  const x = scrollX(
+    yearScrollOffset(layout, today),
+    width + 2 * PADDING,
+    viewport,
+    rtl,
+    Platform.OS === 'web',
+  );
 
   useEffect(() => {
+    if (viewport === 0) return;
     const timer = setTimeout(
-      () => scroll.current?.scrollTo({ x: offset, animated: false }),
+      () => scroll.current?.scrollTo({ x, animated: false }),
       0,
     );
     return () => clearTimeout(timer);
-  }, [offset]);
+  }, [x, viewport]);
 
   return (
     <View>
@@ -63,9 +103,9 @@ export function YearHeatmap({
         ref={scroll}
         horizontal
         testID="year-scroll"
-        contentOffset={{ x: offset, y: 0 }}
+        onLayout={(event) => setViewport(event.nativeEvent.layout.width)}
       >
-        <View style={{ width, padding: 3 }}>
+        <View style={{ width: width + 2 * PADDING, padding: PADDING }}>
           <View style={{ height: LABEL_HEIGHT + 4 }}>
             {months.map((label, m) => (
               <Pressable
@@ -78,8 +118,9 @@ export function YearHeatmap({
                 hitSlop={{ top: 14, bottom: 14, left: 4, right: 4 }}
                 style={[
                   styles.month,
-                  // `start` follows the layout direction on native and web.
-                  { start: layout.monthColumns[m] * YEAR_STEP },
+                  // Native swaps `start` in RTL; react-native-web does not, so the web
+                  // uses `right` explicitly.
+                  labelPosition(layout.monthColumns[m] * YEAR_STEP, rtl),
                 ]}
               >
                 <Text style={styles.monthText}>{label}</Text>

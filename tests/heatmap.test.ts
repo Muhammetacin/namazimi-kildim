@@ -10,6 +10,7 @@ import {
   yearLayout,
   yearScrollOffset,
 } from '../src/components/heatmap';
+import { scrollX } from '../src/components/YearHeatmap';
 import { localDate, weekdayIndex } from '../src/domain/local-date';
 import { tokens } from '../src/theme/tokens';
 import { testI18n } from './support/i18n';
@@ -118,5 +119,21 @@ describe('year (NK-040)', () => {
     expect(yearScrollOffset(layout, d('2026-11-29'))).toBe(
       (layout.monthColumns[10] - 1) * YEAR_STEP,
     );
+  });
+});
+
+describe('year scroll position in both directions', () => {
+  // content 589, viewport 300 → at most 289 can be scrolled.
+  test('LTR: from the left, clamped', () => {
+    expect(scrollX(110, 589, 300, false, false)).toBe(110);
+    expect(scrollX(500, 589, 300, false, true)).toBe(289);
+  });
+  test('RTL native: counted from the physical left edge', () => {
+    expect(scrollX(0, 589, 300, true, false)).toBe(289);
+    expect(scrollX(110, 589, 300, true, false)).toBe(179);
+    expect(scrollX(500, 589, 300, true, false)).toBe(0);
+  });
+  test('RTL web: negative scrollLeft from the right edge', () => {
+    expect(scrollX(110, 589, 300, true, true)).toBe(-110);
   });
 });
