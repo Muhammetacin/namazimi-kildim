@@ -6,6 +6,8 @@ import {
 } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import Home from '../app/index';
+import OnboardingNotifications from '../app/onboarding/bildirimler';
+import SettingsNotifications from '../app/ayarlar/bildirimler';
 import Settings from '../app/ayarlar/index';
 import {
   syncReminders,
@@ -225,6 +227,20 @@ describe('RemindersProvider', () => {
       screen.getByRole('switch', { name: 'Namaz hatırlatmaları' }),
     );
     await waitFor(() => expect(env.fake.state.pending).toEqual([]));
+  });
+
+  test('onboarding step 3 shows no permission state before the question', async () => {
+    const env = setup({ permission: 'denied', onboarded: false });
+    renderApp(env, <OnboardingNotifications />);
+    expect(await screen.findByText('Hazırım →')).toBeTruthy();
+    expect(screen.queryByText('Bildirim izni')).toBeNull();
+    screen.unmount();
+    renderApp(setup({ permission: 'denied' }), <SettingsNotifications />);
+    expect(
+      await screen.findByLabelText(
+        'Bildirim izni, Verilmedi. Tekrar sormak için dokun.',
+      ),
+    ).toBeTruthy();
   });
 
   test('blocked permission points to the device settings', async () => {

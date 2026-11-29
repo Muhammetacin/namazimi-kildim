@@ -60,7 +60,9 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
         </Text>
         <Text style={styles.muted}>{t('notifications.subtitle')}</Text>
       </View>
-      <ReminderStatus enabled={prefs.enabled} />
+      {/* In onboarding the system asks at "Hazırım"; Android reports
+          "denied" before the first question, so no status row there. */}
+      {mode === 'settings' && <ReminderStatus enabled={prefs.enabled} />}
       <SettingRow label={t('notifications.enabled')}>
         <Toggle
           label={t('notifications.enabled')}
