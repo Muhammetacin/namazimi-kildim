@@ -1,4 +1,4 @@
-/** Expected results of the on-device city search check (see app/tani.tsx). */
+/** Expected results of the on-device city search check (see app/diagnose.tsx). */
 export type CitySearchProbe = {
   search(
     query: string,

@@ -1,4 +1,5 @@
 import { localDate } from '../src/domain/local-date';
+import { diyanetAngles, solarPosition } from '../src/domain/diyanet';
 import {
   calculatePrayerTimes,
   TIME_EVENTS,
@@ -18,8 +19,11 @@ const evergem: CalculationInput = {
   asrSchool: 'standard',
   highLatitudeRule: 'recommended',
 };
-const tromso = {
+// The high-latitude rule setting applies to the Adhan methods; Diyanet has
+// its own seasonal rule.
+const tromso: CalculationInput = {
   ...evergem,
+  method: 'muslimWorldLeague',
   latitude: 69.649,
   longitude: 18.955,
   countryCode: 'NO',
@@ -92,14 +96,65 @@ test('Hanafi Asr (asr-i sani) is later than Standard Asr (asr-i evvel)', () => {
   expect(minutes).toBeLessThan(60);
 });
 
-test('Diyanet uses a separate Isha adjustment in Turkey', () => {
+test('Diyanet abroad: seasonal angles in summer, fixed in winter; Turkey 18°/17°', () => {
+  const at = (latitude: number, countryCode: string, date: string) =>
+    diyanetAngles({ latitude, countryCode }, localDate(date));
+  expect(at(51.1, 'BE', '2026-12-21')).toEqual({ fajr: 18, isha: 16.5 });
+  const summer = at(51.1, 'BE', '2026-06-21');
+  expect(summer.fajr).toBeGreaterThan(10);
+  expect(summer.fajr).toBeLessThan(11);
+  expect(summer.isha).toBeLessThan(summer.fajr);
+  expect(at(51.1, 'TR', '2026-06-21')).toEqual({ fajr: 18, isha: 17 });
+  // Low latitudes never reach the seasonal rule.
+  expect(at(30, 'EG', '2026-06-21')).toEqual({ fajr: 18, isha: 16.5 });
+  // Southern hemisphere: the seasonal rule applies in the southern summer.
+  expect(at(-51.1, 'AR', '2026-12-21').fajr).toBeLessThan(11);
+  const jd = (iso: string) => Date.parse(iso) / 86400000 + 2440587.5;
+  expect(solarPosition(jd('2026-06-21T00:00:00Z')).declination).toBeCloseTo(
+    23.43,
+    1,
+  );
+  expect(solarPosition(jd('2026-12-21T00:00:00Z')).declination).toBeCloseTo(
+    -23.43,
+    1,
+  );
+  // Equation of time: about +16 min early November, −14 min mid February.
+  expect(solarPosition(jd('2026-11-03T00:00:00Z')).equationOfTime).toBeCloseTo(
+    16.4,
+    0,
+  );
+  expect(solarPosition(jd('2026-02-11T00:00:00Z')).equationOfTime).toBeCloseTo(
+    -14.2,
+    0,
+  );
+});
+
+test('Diyanet Isha differs between Turkey and abroad', () => {
   const abroad = calculatePrayerTimes(evergem, localDate('2026-11-28'))
     .isha as Date;
   const turkey = calculatePrayerTimes(
     { ...evergem, countryCode: 'TR' },
     localDate('2026-11-28'),
   ).isha as Date;
-  expect((turkey.getTime() - abroad.getTime()) / 60000).toBe(6);
+  expect(turkey.getTime()).toBeGreaterThan(abroad.getTime());
+});
+
+test('Diyanet at polar latitudes returns null instead of crashing', () => {
+  const north = {
+    ...evergem,
+    latitude: 69.649,
+    longitude: 18.955,
+    countryCode: 'NO',
+  };
+  const midnightSun = calculatePrayerTimes(north, localDate('2026-06-21'));
+  expect(midnightSun.sunrise).toBeNull();
+  expect(midnightSun.dhuhr).not.toBeNull();
+  const polarNight = calculatePrayerTimes(north, localDate('2026-12-21'));
+  expect(polarNight.sunrise).toBeNull();
+  // In spring the seasonal angle keeps Fajr and Isha defined at 69°N.
+  const spring = calculatePrayerTimes(north, localDate('2026-04-25'));
+  expect(spring.fajr).not.toBeNull();
+  expect(spring.isha).not.toBeNull();
 });
 
 describe('high latitudes (Tromsø)', () => {
@@ -134,7 +189,10 @@ describe('high latitudes (Tromsø)', () => {
     // Around the solstice the sun stays above -16° at 51°N all night.
     const rules = HIGH_LATITUDE_RULES.map(
       (highLatitudeRule) =>
-        local({ ...evergem, highLatitudeRule }, '2026-06-21').isha,
+        local(
+          { ...evergem, method: 'muslimWorldLeague', highLatitudeRule },
+          '2026-06-21',
+        ).isha,
     );
     expect(rules.every((isha) => isha !== null)).toBe(true);
     expect(new Set(rules).size).toBeGreaterThan(1);

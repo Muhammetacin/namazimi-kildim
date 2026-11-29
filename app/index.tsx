@@ -2,13 +2,13 @@ import { Redirect, useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '../src/components/Button';
 import { Screen } from '../src/components/Screen';
-import { diagnosticsRequested } from '../src/services/diagnostics-launch';
+import { diagnoseRequested } from '../src/services/diagnose-launch';
 import { tokens } from '../src/theme/tokens';
 
 export default function Home() {
   const router = useRouter();
 
-  if (diagnosticsRequested()) return <Redirect href="/tani" />;
+  if (diagnoseRequested()) return <Redirect href="/diagnose" />;
 
   return (
     <Screen>

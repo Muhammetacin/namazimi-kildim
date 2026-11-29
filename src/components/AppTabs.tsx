@@ -42,7 +42,7 @@ export function AppTabs() {
         options={{ href: null, tabBarStyle: { display: 'none' } }}
       />
       <Tabs.Screen
-        name="tani"
+        name="diagnose"
         options={{ href: null, tabBarStyle: { display: 'none' } }}
       />
     </Tabs>

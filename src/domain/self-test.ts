@@ -10,7 +10,7 @@ import { formatClockTime } from './time-format';
 /**
  * Deterministic checks of the engine features prayer times depend on: IANA
  * time zones and DST in Intl, Unicode normalization and Adhan. Jest proves
- * the expected values on Node; the hidden /tani screen runs the same checks
+ * the expected values on Node; the hidden /diagnose screen runs the same checks
  * on Hermes in the native smoke tests (NK-023, NK-024).
  */
 const evergem: CalculationInput = {
@@ -80,14 +80,25 @@ export const SELF_TEST_CHECKS: readonly {
     expected: 'izmir sanliurfa liege',
   },
   {
-    name: 'adhan-evergem',
+    name: 'diyanet-evergem',
     actual: () => times(evergem, '2026-10-25', 'Europe/Brussels'),
-    expected: '05:34 07:18 12:34 15:07 17:40 19:12',
+    expected: '05:34 07:18 12:34 15:07 17:41 19:12',
   },
   {
-    name: 'adhan-ankara',
+    // Official Diyanet table for Ankara on 2026-11-29.
+    name: 'diyanet-ankara',
     actual: () => times(ankara, '2026-11-29', 'Europe/Istanbul'),
-    expected: '06:13 07:42 12:42 15:11 17:33 18:56',
+    expected: '06:13 07:42 12:42 15:10 17:32 18:55',
+  },
+  {
+    name: 'adhan-mwl-evergem',
+    actual: () =>
+      times(
+        { ...evergem, method: 'muslimWorldLeague' },
+        '2026-06-21',
+        'Europe/Brussels',
+      ),
+    expected: '01:47 05:30 13:48 18:09 22:04 01:47',
   },
 ];
 

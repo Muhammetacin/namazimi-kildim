@@ -7,11 +7,11 @@ import { cityCatalog } from '../src/services/cities';
 import { tokens } from '../src/theme/tokens';
 
 /**
- * Hidden diagnostics screen (deep link namazimikildim://tani), not reachable
+ * Hidden "diagnose" screen (deep link namazimikildim://diagnose), not reachable
  * from the UI. The native smoke tests open it to verify Intl time zones,
  * Adhan and the lazily loaded city dataset on Hermes. No personal data.
  */
-export default function Diagnostics() {
+export default function Diagnose() {
   const result = runSelfTest();
   const [cities, setCities] = useState<'loading' | 'ok' | 'failed'>('loading');
 
@@ -34,7 +34,9 @@ export default function Diagnostics() {
   return (
     <Screen>
       <Text accessibilityRole="header" style={styles.text}>
-        {result.ok ? 'TANI: TAMAM' : `TANI: HATA ${result.failed.join(' ')}`}
+        {result.ok
+          ? 'DIAGNOSE: TAMAM'
+          : `DIAGNOSE: HATA ${result.failed.join(' ')}`}
       </Text>
       <Text style={styles.text}>
         {cities === 'loading'
