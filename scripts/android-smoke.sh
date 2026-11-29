@@ -40,6 +40,8 @@ ui tap 'Devam et →'
 ui wait 'Vaktini hatırlatalım.'
 shot notifications
 ui tap 'Hazırım →'
+# Android 13+ asks for POST_NOTIFICATIONS right after "Hazırım" (NK-052).
+ui tap 'Allow'
 
 # --- Saat screen: today's counter and the active-prayer indicator. ---
 sleep 3
@@ -52,6 +54,12 @@ if grep -F 'Kayıtlar açılamadı' /tmp/foundation.xml; then
   echo "Local storage failed to open on Android" >&2
   exit 1
 fi
+
+# --- Reminders are handed to Android's AlarmManager (NK-053). ---
+sleep 3
+alarms=$(adb shell dumpsys alarm | grep -c "$app_id" || true)
+echo "Pending alarms for the app: $alarms"
+[[ "$alarms" -ge 1 ]]
 
 # --- Onboarding is not shown again after a restart (NK-050). ---
 adb shell am force-stop "$app_id"
@@ -123,10 +131,29 @@ ui tap 'Yıl'
 sleep 2
 shot track-year
 
-# --- Ayarlar (NK-048): real version, then the settings screenshot. ---
+# --- Ayarlar (NK-048, NK-052, NK-053): permission, exact alarms, version. ---
 open_link ayarlar
 ui wait 'Ayarlar'
 shot settings
+ui wait 'Verildi'
+shot settings-reminders
+# Exact alarms: read by modules/exact-alarm. Set the access explicitly both
+# ways, so the check does not depend on the emulator's default.
+relaunch() {
+  adb shell input keyevent KEYCODE_HOME
+  sleep 1
+  adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
+  sleep 3
+  # Revoking the access stops the app; it restarts on Saat.
+  open_link ayarlar
+}
+adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM deny
+relaunch
+ui wait 'Tam zamanında hatırlatma, Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun.'
+shot settings-exact-off
+adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM allow
+relaunch
+ui wait 'Açık'
 ui wait "Sürüm $(python3 -c 'import json; print(json.load(open("app.json"))["expo"]["version"])')"
 
 # --- Hidden diagnostics screen: Intl time zones, Adhan and cities on Hermes. ---

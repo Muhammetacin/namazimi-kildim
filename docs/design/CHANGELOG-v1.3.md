@@ -48,3 +48,6 @@ panel exist only in the prototype and are not part of the app.
 | Claude translates EN/NL/FR/DE/AR; native-speaker review is an open item before release              | 2026-11-29 | NK-049         |
 | Location screen: only search and "Konumumu kullan", no preset cities; onboarding continues after a choice | 2026-11-29 | NK-046 |
 | Italian and Spanish added as app languages                                                          | 2026-11-29 | NK-045, NK-049 |
+| Android: exact prayer reminders with the "Alarms & reminders" access (`SCHEDULE_EXACT_ALARM`), asked from Ayarlar | 2026-11-29 | NK-053 |
+| Web/PWA: no reminders (would need a push server); the app explains this                                   | 2026-11-29 | NK-057 |
+| "Hafif ses" is a soft chime made for the app; "Varsayılan" is the system sound                              | 2026-11-29 | NK-047, NK-054 |

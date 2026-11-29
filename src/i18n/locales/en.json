@@ -255,6 +255,29 @@
     },
     "endReminder": "Remind me before the time ends",
     "endReminderDetail": "15 minutes before, if not marked.",
-    "done": "Done"
+    "done": "Done",
+    "permission": {
+      "label": "Notification permission",
+      "granted": "Allowed",
+      "undetermined": "Not allowed yet. Tap to allow.",
+      "denied": "Not allowed. Tap to ask again.",
+      "blocked": "Off. Tap to turn it on in the device settings.",
+      "web": "Reminders only work in the iOS and Android app; the browser does not send notifications.",
+      "exactLabel": "On-time reminders",
+      "exactGranted": "On",
+      "exactDenied": "Off: reminders may come a few minutes late. Tap to turn on."
+    }
+  },
+  "reminders": {
+    "startNow": "It is time for {{prayer}}",
+    "startSoon": "{{prayer}} begins in {{minutes}} minutes",
+    "endSoon": "{{prayer}} ends in {{minutes}} minutes",
+    "startBody": "May your prayer be accepted.",
+    "endBody": "If you have prayed, don't forget to mark it.",
+    "channels": {
+      "soft": "Prayer reminders (soft sound)",
+      "default": "Prayer reminders (default sound)",
+      "silent": "Prayer reminders (silent)"
+    }
   }
 }

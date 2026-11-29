@@ -255,6 +255,29 @@
     },
     "endReminder": "Vakit bitmeden hatırlat",
     "endReminderDetail": "İşaretlenmediyse 15 dakika önce.",
-    "done": "Tamam"
+    "done": "Tamam",
+    "permission": {
+      "label": "Bildirim izni",
+      "granted": "Verildi",
+      "undetermined": "Henüz verilmedi. İzin vermek için dokun.",
+      "denied": "Verilmedi. Tekrar sormak için dokun.",
+      "blocked": "Kapalı. Cihaz ayarlarından açmak için dokun.",
+      "web": "Hatırlatmalar yalnızca iOS ve Android uygulamasında çalışır; tarayıcıda bildirim gönderilmez.",
+      "exactLabel": "Tam zamanında hatırlatma",
+      "exactGranted": "Açık",
+      "exactDenied": "Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun."
+    }
+  },
+  "reminders": {
+    "startNow": "{{prayer}} vakti girdi",
+    "startSoon": "{{prayer}} vaktine {{minutes}} dakika kaldı",
+    "endSoon": "{{prayer}} vaktinin çıkmasına {{minutes}} dakika kaldı",
+    "startBody": "Hayırlı namazlar.",
+    "endBody": "Kıldıysan işaretlemeyi unutma.",
+    "channels": {
+      "soft": "Namaz hatırlatmaları (hafif ses)",
+      "default": "Namaz hatırlatmaları (varsayılan ses)",
+      "silent": "Namaz hatırlatmaları (sessiz)"
+    }
   }
 }

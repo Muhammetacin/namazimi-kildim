@@ -17,7 +17,14 @@
           "isAndroidForegroundServiceEnabled": false
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "sounds": ["./assets/sounds/chime.wav"],
+          "color": "#086347"
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true,

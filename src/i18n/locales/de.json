@@ -255,6 +255,29 @@
     },
     "endReminder": "Vor dem Ende erinnern",
     "endReminderDetail": "15 Minuten vorher, wenn nicht abgehakt.",
-    "done": "Fertig"
+    "done": "Fertig",
+    "permission": {
+      "label": "Benachrichtigungen erlaubt",
+      "granted": "Erlaubt",
+      "undetermined": "Noch nicht erlaubt. Zum Erlauben tippen.",
+      "denied": "Nicht erlaubt. Zum erneuten Fragen tippen.",
+      "blocked": "Aus. Zum Einschalten in den Geräteeinstellungen tippen.",
+      "web": "Erinnerungen funktionieren nur in der iOS- und Android-App; der Browser sendet keine Benachrichtigungen.",
+      "exactLabel": "Pünktliche Erinnerungen",
+      "exactGranted": "An",
+      "exactDenied": "Aus: Erinnerungen können einige Minuten später kommen. Zum Einschalten tippen."
+    }
+  },
+  "reminders": {
+    "startNow": "Es ist Zeit für {{prayer}}",
+    "startSoon": "{{prayer}} beginnt in {{minutes}} Minuten",
+    "endSoon": "{{prayer}} endet in {{minutes}} Minuten",
+    "startBody": "Möge dein Gebet angenommen werden.",
+    "endBody": "Wenn du gebetet hast, vergiss nicht, es abzuhaken.",
+    "channels": {
+      "soft": "Gebetserinnerungen (leiser Ton)",
+      "default": "Gebetserinnerungen (Standardton)",
+      "silent": "Gebetserinnerungen (lautlos)"
+    }
   }
 }

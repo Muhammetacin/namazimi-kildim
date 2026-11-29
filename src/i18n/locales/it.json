@@ -255,6 +255,29 @@
     },
     "endReminder": "Ricorda prima della fine",
     "endReminderDetail": "15 minuti prima, se non segnata.",
-    "done": "Fatto"
+    "done": "Fatto",
+    "permission": {
+      "label": "Permesso per le notifiche",
+      "granted": "Concesso",
+      "undetermined": "Non ancora concesso. Tocca per consentire.",
+      "denied": "Non concesso. Tocca per chiedere di nuovo.",
+      "blocked": "Disattivato. Tocca per attivarlo nelle impostazioni del dispositivo.",
+      "web": "I promemoria funzionano solo nell'app iOS e Android; il browser non invia notifiche.",
+      "exactLabel": "Promemoria puntuali",
+      "exactGranted": "Attivi",
+      "exactDenied": "Disattivi: i promemoria possono arrivare con qualche minuto di ritardo. Tocca per attivare."
+    }
+  },
+  "reminders": {
+    "startNow": "È l'ora di {{prayer}}",
+    "startSoon": "{{prayer}} inizia tra {{minutes}} minuti",
+    "endSoon": "{{prayer}} finisce tra {{minutes}} minuti",
+    "startBody": "Che la tua preghiera sia accettata.",
+    "endBody": "Se hai pregato, non dimenticare di segnarlo.",
+    "channels": {
+      "soft": "Promemoria di preghiera (suono leggero)",
+      "default": "Promemoria di preghiera (suono predefinito)",
+      "silent": "Promemoria di preghiera (silenzioso)"
+    }
   }
 }

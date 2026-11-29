@@ -128,3 +128,23 @@ Not covered by any job:
 | Italian and Spanish: complete translations, overflow budgets, flags, country names                               | Jest (`i18n`, `i18n-overflow`, `cities`)       |
 
 Not covered: native-speaker review of Italian and Spanish (open item, as for the other languages).
+
+## Epic 08 coverage and gaps
+
+| Check                                                                                                                         | Where                                              |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Plan: every lead time (0/5/15/30), only selected prayers, past instants left out, window of 3 days, never more than 60 (< 64) | Jest (`tests/notification-plan.test.ts`)           |
+| End reminders: Sabah ends at sunrise, Yatsı at the next Sabah, short periods, last night's Yatsı, recorded prayers            | Jest                                               |
+| DST day in Brussels, another time zone (Istanbul), polar day                                                                  | Jest                                               |
+| Sync: off / no permission clears everything; web touches nothing; sound passed on                                             | Jest                                               |
+| App: plans on start (not before onboarding), Kıldım removes the end reminder, undo plans it again, language and settings      | Jest integration with a fake notification platform |
+| Permission flow: asked at "Hazırım", from Ayarlar; refused / blocked / web texts; Android exact-alarm row                     | Jest integration; Android smoke taps "Allow"       |
+| Reminders reach Android's AlarmManager; exact-alarm access off → on read by the native module                                 | Android smoke (`dumpsys alarm`, `appops`)          |
+
+Not covered by any job:
+
+- A reminder actually firing at the prayer time with sound and vibration, on Android and iOS (the smoke cannot wait hours): owner device test NK-076.
+- iOS permission dialog and the 64-notification limit on a device: NK-076.
+- Reminders after more than 3 days without opening the app (no background refresh in the MVP).
+- Reboot: expo-notifications re-registers pending alarms on boot (`RECEIVE_BOOT_COMPLETED`); not tested in CI.
+- Play Console "Exact alarm" declaration: at store release.

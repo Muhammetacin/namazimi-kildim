@@ -255,6 +255,29 @@
     },
     "endReminder": "Herinneren voor de tijd voorbij is",
     "endReminderDetail": "15 minuten vooraf, als het niet is aangevinkt.",
-    "done": "Klaar"
+    "done": "Klaar",
+    "permission": {
+      "label": "Toestemming voor meldingen",
+      "granted": "Toegestaan",
+      "undetermined": "Nog niet toegestaan. Tik om toe te staan.",
+      "denied": "Niet toegestaan. Tik om opnieuw te vragen.",
+      "blocked": "Uit. Tik om het aan te zetten in de toestelinstellingen.",
+      "web": "Herinneringen werken alleen in de iOS- en Android-app; de browser stuurt geen meldingen.",
+      "exactLabel": "Herinneringen op tijd",
+      "exactGranted": "Aan",
+      "exactDenied": "Uit: herinneringen kunnen enkele minuten later komen. Tik om aan te zetten."
+    }
+  },
+  "reminders": {
+    "startNow": "Het is tijd voor {{prayer}}",
+    "startSoon": "{{prayer}} begint over {{minutes}} minuten",
+    "endSoon": "{{prayer}} eindigt over {{minutes}} minuten",
+    "startBody": "Moge je gebed aanvaard worden.",
+    "endBody": "Heb je gebeden? Vergeet het niet aan te vinken.",
+    "channels": {
+      "soft": "Gebedsherinneringen (zacht geluid)",
+      "default": "Gebedsherinneringen (standaardgeluid)",
+      "silent": "Gebedsherinneringen (stil)"
+    }
   }
 }
