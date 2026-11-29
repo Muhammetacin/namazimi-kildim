@@ -219,7 +219,6 @@
     "useDevice": "Konumumu kullan",
     "useDeviceDetail": "GPS ile otomatik belirle",
     "locating": "Konum bulunuyor…",
-    "defaultLocation": "Varsayılan konum",
     "currentLocation": "Seçili konum",
     "deviceLocation": "Yakındaki şehir",
     "loadingCities": "Şehirler yükleniyor…",

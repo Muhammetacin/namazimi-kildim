@@ -16,4 +16,6 @@ export const LANGUAGE_OPTIONS: readonly {
   { language: 'fr', name: 'Français', flag: 'FR' },
   { language: 'de', name: 'Deutsch', flag: 'DE' },
   { language: 'ar', name: 'العربية', flag: 'SA' },
+  { language: 'it', name: 'Italiano', flag: 'IT' },
+  { language: 'es', name: 'Español', flag: 'ES' },
 ];

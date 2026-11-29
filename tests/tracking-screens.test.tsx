@@ -118,6 +118,28 @@ describe('Takip screen', () => {
     });
   });
 
+  test('month cells are capped in height so the totals stay on screen', async () => {
+    renderApp(<Tracking />);
+    const grid = await screen.findByTestId('heat-grid');
+    fireEvent(grid, 'layout', { nativeEvent: { layout: { width: 300 } } });
+    // Jest's window is 1334 pt high → 40 pt cap; cells would be 39.4 square.
+    const square = (300 - 6 * 4) / 7;
+    expect(
+      StyleSheet.flatten((await cell('2026-11-10')).props.style).height,
+    ).toBe(Math.min(square, 40));
+    fireEvent(grid, 'layout', { nativeEvent: { layout: { width: 400 } } });
+    const style = StyleSheet.flatten((await cell('2026-11-10')).props.style);
+    expect(style.height).toBe(40);
+    expect(style.aspectRatio).toBeUndefined();
+
+    fireEvent.press(screen.getByRole('tab', { name: 'Hafta' }));
+    const week = await screen.findByTestId('heat-grid');
+    fireEvent(week, 'layout', { nativeEvent: { layout: { width: 400 } } });
+    expect(
+      StyleSheet.flatten((await cell('2026-11-24')).props.style).height,
+    ).toBe((400 - 24) / 7);
+  });
+
   test('week view: Monday–Sunday of today', async () => {
     renderApp(<Tracking />);
     fireEvent.press(await screen.findByRole('tab', { name: 'Hafta' }));

@@ -118,3 +118,13 @@ Not covered by any job:
 - Layout direction of the year heatmap scroll position in Arabic on a device.
 - Native-speaker review of EN, NL, FR, DE and AR (open item, see [i18n.md](i18n.md)).
 - Asking for the notification permission and scheduling: Epic 08 (NK-052).
+
+## Follow-up after Epic 07 (owner feedback 2026-11-29)
+
+| Check                                                                                                            | Where                                          |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Location: no preset cities, "Devam et" disabled until a city is searched and chosen or GPS succeeded             | Jest integration; Android smoke types "Gent"   |
+| Month view: cells capped in height, so the totals ("Bu ay kılınan", "beş vakit tamamlanan") stay on short phones | Android smoke checks both totals in month view |
+| Italian and Spanish: complete translations, overflow budgets, flags, country names                               | Jest (`i18n`, `i18n-overflow`, `cities`)       |
+
+Not covered: native-speaker review of Italian and Spanish (open item, as for the other languages).

@@ -46,3 +46,5 @@ panel exist only in the prototype and are not part of the app.
 | Arabic (RTL): calendar grids are mirrored (Monday on the right); digits stay Latin (0–9)            | 2026-11-29 | NK-049         |
 | Import of the export JSON is part of the MVP (records merged without duplicates)                    | 2026-11-29 | NK-051         |
 | Claude translates EN/NL/FR/DE/AR; native-speaker review is an open item before release              | 2026-11-29 | NK-049         |
+| Location screen: only search and "Konumumu kullan", no preset cities; onboarding continues after a choice | 2026-11-29 | NK-046 |
+| Italian and Spanish added as app languages                                                          | 2026-11-29 | NK-045, NK-049 |

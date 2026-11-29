@@ -5,7 +5,9 @@ import { LANGUAGES, type Language } from '../domain/settings';
 import ar from './locales/ar.json';
 import de from './locales/de.json';
 import en from './locales/en.json';
+import es from './locales/es.json';
 import fr from './locales/fr.json';
+import it from './locales/it.json';
 import nl from './locales/nl.json';
 import tr from './locales/tr.json';
 
@@ -23,6 +25,8 @@ export const resources = {
   fr: { translation: fr },
   de: { translation: de },
   ar: { translation: ar },
+  it: { translation: it },
+  es: { translation: es },
 } as const;
 
 export type MissingKeyReporter = (language: string, key: string) => void;

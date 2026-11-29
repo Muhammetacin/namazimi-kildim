@@ -6,7 +6,12 @@ import { tokens } from '../theme/tokens';
 export function Screen({ children }: { children: ReactNode }) {
   return (
     <SafeAreaView style={styles.safe}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        // A tap on a search result selects it at once, also while the
+        // keyboard is open (otherwise the first tap only closes it).
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={styles.content}>{children}</View>
       </ScrollView>
     </SafeAreaView>

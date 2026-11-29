@@ -219,7 +219,6 @@
     "useDevice": "Use my location",
     "useDeviceDetail": "Set automatically with GPS",
     "locating": "Finding your location…",
-    "defaultLocation": "Default location",
     "currentLocation": "Selected location",
     "deviceLocation": "Nearby city",
     "loadingCities": "Loading cities…",

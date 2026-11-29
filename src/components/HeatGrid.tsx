@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
@@ -8,6 +9,11 @@ import { heatColor, heatTextColor } from './heatmap';
 type Props = {
   dates: readonly LocalDate[];
   leading: number;
+  /**
+   * Month view: cells are at most this tall, so the six rows leave room for
+   * the totals below on small phones. Week cells stay square.
+   */
+  maxCellHeight?: number;
   counts: ReadonlyMap<LocalDate, number>;
   today: LocalDate;
   onSelect: (date: LocalDate) => void;
@@ -17,8 +23,29 @@ type Props = {
  * Week and month heatmap: Monday-first columns with Pzt–Paz headers, the
  * day number in each cell, today outlined, future days inactive (NK-038/039).
  */
-export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
+export function HeatGrid({
+  dates,
+  leading,
+  maxCellHeight,
+  counts,
+  today,
+  onSelect,
+}: Props) {
   const { t } = useTranslation();
+  const [width, setWidth] = useState(0);
+  const square = (width - 6 * GAP) / 7;
+  // Square cells (aspect ratio until the width is known), capped in height
+  // for the month view. An explicit height replaces the aspect ratio: on
+  // native `aspectRatio: undefined` does not reset an earlier value.
+  const cellSize =
+    width > 0
+      ? {
+          height:
+            maxCellHeight === undefined
+              ? square
+              : Math.min(square, maxCellHeight),
+        }
+      : styles.square;
   const weekdays = t('tracking.weekdaysShort', {
     returnObjects: true,
   }) as string[];
@@ -32,7 +59,11 @@ export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
   );
 
   return (
-    <View style={styles.grid}>
+    <View
+      style={styles.grid}
+      testID="heat-grid"
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+    >
       <View
         style={styles.row}
         importantForAccessibility="no-hide-descendants"
@@ -47,7 +78,8 @@ export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
       {rows.map((row, r) => (
         <View key={r} style={styles.row}>
           {row.map((date, i) => {
-            if (!date) return <View key={`pad-${i}`} style={styles.cell} />;
+            if (!date)
+              return <View key={`pad-${i}`} style={[styles.cell, cellSize]} />;
             const count = counts.get(date) ?? 0;
             const future = compareLocalDates(date, today) > 0;
             const isToday = date === today;
@@ -65,6 +97,7 @@ export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
                 onPress={() => onSelect(date)}
                 style={[
                   styles.cell,
+                  cellSize,
                   styles.day,
                   { backgroundColor: heatColor(count) },
                   isToday && styles.today,
@@ -83,6 +116,8 @@ export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
   );
 }
 
+const GAP = 4;
+
 const styles = StyleSheet.create({
   grid: { gap: 4 },
   row: { flexDirection: 'row', gap: 4 },
@@ -92,7 +127,8 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: tokens.colors.muted,
   },
-  cell: { flex: 1, aspectRatio: 1 },
+  cell: { flex: 1 },
+  square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: tokens.colors.text },
   future: { opacity: 0.4 },

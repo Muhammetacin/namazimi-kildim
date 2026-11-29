@@ -1,0 +1,260 @@
+{
+  "app": {
+    "name": "Namazımı Kıldım!",
+    "tagline": "Conoce la hora, lleva el registro de tus oraciones."
+  },
+  "tabs": {
+    "home": "Reloj",
+    "times": "Horarios",
+    "track": "Registro"
+  },
+  "common": {
+    "back": "Atrás",
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "openSettings": "Ajustes",
+    "close": "Cerrar",
+    "cancel": "Cancelar"
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "sunrise": "Amanecer",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "duration": {
+    "hoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "date": {
+    "months": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "weekdays": [
+      "lunes",
+      "martes",
+      "miércoles",
+      "jueves",
+      "viernes",
+      "sábado",
+      "domingo"
+    ],
+    "long": "{{day}} de {{month}} de {{year}}",
+    "dial": "{{day}} {{month}} · {{weekday}}"
+  },
+  "home": {
+    "activeTitle": "Oración de {{prayer}}",
+    "untilNextPrayer": "Hasta {{prayer}}",
+    "remaining": "Tiempo restante: {{duration}}",
+    "untilNext": "Próxima oración en {{duration}}",
+    "today": "Hoy",
+    "todayCount": "{{count}}/5",
+    "markPrayed": "✓ Rezada",
+    "marked": "✓ Alhamdulillah, rezada",
+    "notYet": "Aún no es hora de rezar",
+    "dialLabel": "{{title}}, {{detail}}"
+  },
+  "times": {
+    "title": "Horarios de oración",
+    "today": "Hoy",
+    "current": "Oración actual",
+    "previousDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "methodLine": "{{method}} · {{asr}}",
+    "unavailable": "—"
+  },
+  "tracking": {
+    "title": "Registro de oraciones",
+    "empty": "Aún no hay datos.",
+    "square": "{{prayer}}, {{date}}",
+    "periods": {
+      "week": "Semana",
+      "month": "Mes",
+      "year": "Año"
+    },
+    "monthLabel": "{{month}} de {{year}}",
+    "weekSameMonth": "{{from}}–{{to}} de {{month}}",
+    "weekTwoMonths": "{{from}} de {{fromMonth}} – {{to}} de {{toMonth}}",
+    "yearDays": "{{count}} días",
+    "weekdaysShort": ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"],
+    "monthsShort": [
+      "ene",
+      "feb",
+      "mar",
+      "abr",
+      "may",
+      "jun",
+      "jul",
+      "ago",
+      "sep",
+      "oct",
+      "nov",
+      "dic"
+    ],
+    "prayed": {
+      "week": "Oraciones esta semana",
+      "month": "Oraciones este mes",
+      "year": "Oraciones este año"
+    },
+    "complete": {
+      "week": "Días con las cinco esta semana",
+      "month": "Días con las cinco este mes",
+      "year": "Días con las cinco este año"
+    },
+    "prayedUnit": "Oraciones",
+    "completeUnit": "Días",
+    "hint": "Toca un día para ver los detalles.",
+    "cell": "{{date}}, {{count}}/5",
+    "legend": "Escala de colores: de 0 a 5 oraciones",
+    "legendLow": "0",
+    "legendHigh": "5",
+    "yearSummary": "{{year}}: {{prayed}} oraciones registradas, {{complete}} días con las cinco oraciones. Toca el nombre de un mes para ver sus días.",
+    "openMonth": "Abrir {{month}}"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "asr": {
+      "standard": "Maliki/Shafi'i/Hanbali",
+      "hanafi": "Hanafi"
+    },
+    "methods": {
+      "diyanet": "Diyanet",
+      "muslimWorldLeague": "Muslim World League",
+      "isna": "ISNA",
+      "egypt": "Egipto",
+      "karachi": "Karachi"
+    },
+    "sections": {
+      "location": "Ubicación",
+      "times": "Horarios de oración",
+      "notifications": "Notificaciones",
+      "general": "General",
+      "data": "Datos y privacidad"
+    },
+    "location": "Ubicación",
+    "autoLocation": "Ubicación automática",
+    "method": "Método de cálculo",
+    "asrLabel": "Cálculo del Asr",
+    "reminders": "Recordatorios de oración",
+    "notificationPrefs": "Preferencias de notificación",
+    "language": "Idioma de la app",
+    "timeFormat": "Formato de hora",
+    "formats": {
+      "24h": "24 horas",
+      "12h": "12 horas"
+    },
+    "selectHint": "Abre las opciones",
+    "restartForDirection": "La dirección del texto cambia al volver a abrir la app.",
+    "privacy": "Tus oraciones registradas son personales. No necesitas cuenta; tus datos se guardan solo en este dispositivo.",
+    "export": "Exportar datos",
+    "exportDetail": "Guardar o compartir una copia de seguridad (JSON)",
+    "exportFailed": "La exportación ha fallado. Tus datos no han cambiado.",
+    "import": "Importar datos",
+    "importDetail": "Restaurar desde una copia de seguridad",
+    "importConfirm": "El archivo contiene {{count}} registros. Se combinarán con tus registros actuales; tus ajustes se sustituirán por los del archivo.",
+    "importAction": "Importar",
+    "imported": "{{added}} registros añadidos, {{existing}} ya existían, {{skipped}} omitidos.",
+    "importErrors": {
+      "notJson": "No se ha podido leer este archivo.",
+      "wrongFormat": "Este archivo no es una copia de seguridad de Namazımı Kıldım!.",
+      "newerVersion": "Esta copia es de una versión más reciente de la app. Actualiza primero la app.",
+      "failed": "No se ha podido completar la importación. Los registros ya añadidos se conservan; puedes volver a intentarlo."
+    },
+    "version": "Versión {{version}}"
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Idioma",
+      "location": "Ubicación",
+      "start": "Empezar"
+    },
+    "welcome": {
+      "subtitle": "Un reloj de oración sencillo que te acompaña todo el día.",
+      "language": "Elige el idioma",
+      "dialLabel": "Reloj de oración con una marca de verificación",
+      "privacy": "Sin cuenta. Tus datos son tuyos."
+    },
+    "continue": "Continuar →",
+    "ready": "Estoy listo →",
+    "skip": "Omitir por ahora"
+  },
+  "empty": {
+    "noTimesTitle": "No se pudieron calcular los horarios",
+    "noTimesBody": "En este lugar y fecha el sol no sale o no se pone. Puedes elegir otra ubicación en los ajustes."
+  },
+  "storageError": {
+    "title": "No se pudieron abrir los registros",
+    "quota": "El dispositivo no tiene espacio. Tus registros no se han borrado; libera algo de espacio e inténtalo de nuevo.",
+    "corrupt": "No se pudieron leer los registros. Tus datos no se han borrado; reinicia la app e inténtalo de nuevo.",
+    "unavailable": "No se pudo abrir el almacenamiento. Tus datos no se han borrado. Si la navegación privada está activa, usa una ventana normal.",
+    "unsupportedVersion": "Los registros se crearon con una versión más reciente de la app. Tus datos no se han borrado; actualiza la app."
+  },
+  "detail": {
+    "title": "Detalle del día",
+    "ringCount": "{{count}}/5",
+    "ringLabel": "rezadas",
+    "ringAccessible": "{{count}}/5 oraciones registradas",
+    "hint": "Toca las casillas para editar tus registros.",
+    "previousDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "invalidDate": "Esta fecha no se puede mostrar."
+  },
+  "location": {
+    "title": "Ubicación",
+    "heading": "¿Dónde estás?",
+    "subtitle": "Ajustemos los horarios de oración a tu ubicación.",
+    "search": "Busca una ciudad o un país",
+    "useDevice": "Usar mi ubicación",
+    "useDeviceDetail": "Detectar automáticamente con GPS",
+    "locating": "Buscando tu ubicación…",
+    "currentLocation": "Ubicación elegida",
+    "deviceLocation": "Ciudad cercana",
+    "loadingCities": "Cargando ciudades…",
+    "tooShort": "Escribe al menos 2 letras para buscar.",
+    "noResults": "No hay resultados para «{{query}}».",
+    "denied": "No se concedió el permiso de ubicación. Puedes elegir tu ciudad abajo.",
+    "deniedPermanent": "El permiso de ubicación está desactivado. Actívalo en los ajustes del dispositivo o elige tu ciudad abajo.",
+    "unavailable": "Los servicios de ubicación están desactivados o no disponibles en este dispositivo. Puedes elegir tu ciudad abajo.",
+    "timeout": "No se encontró tu ubicación. Inténtalo de nuevo o elige tu ciudad abajo.",
+    "failed": "No se pudo guardar la ubicación. Inténtalo de nuevo.",
+    "openDeviceSettings": "Abrir los ajustes del dispositivo",
+    "privacy": "Tu ubicación solo se usa para los horarios de oración.",
+    "done": "Listo"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "heading": "Te lo recordaremos.",
+    "subtitle": "Un pequeño aviso cuando empieza la hora de la oración.",
+    "enabled": "Notificaciones de oración",
+    "which": "¿Qué oraciones?",
+    "prayer": "Notificación de {{prayer}}",
+    "timing": "Momento del aviso",
+    "lead": {
+      "0": "Al empezar la hora",
+      "5": "5 minutos antes",
+      "15": "15 minutos antes",
+      "30": "30 minutos antes"
+    },
+    "sound": "Sonido del aviso",
+    "sounds": {
+      "soft": "Sonido suave",
+      "default": "Predeterminado",
+      "silent": "Silencio"
+    },
+    "endReminder": "Recordar antes del final",
+    "endReminderDetail": "15 minutos antes, si no está marcada.",
+    "done": "Listo"
+  }
+}

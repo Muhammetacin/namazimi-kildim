@@ -2,7 +2,16 @@ import { View } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 
 /** Built-in flags, identical on every platform (owner decision NK-045). */
-export const FLAG_CODES = ['TR', 'GB', 'BE', 'FR', 'DE', 'SA'] as const;
+export const FLAG_CODES = [
+  'TR',
+  'GB',
+  'BE',
+  'FR',
+  'DE',
+  'SA',
+  'IT',
+  'ES',
+] as const;
 export type FlagCode = (typeof FLAG_CODES)[number];
 
 type Props = { countryCode: string; label: string; size?: number };
@@ -79,6 +88,14 @@ const FLAGS: Record<FlagCode, React.ReactElement> = {
   ),
   BE: vertical('#000000', '#FDDA24', '#EF3340'),
   FR: vertical('#0055A4', '#FFFFFF', '#EF4135'),
+  IT: vertical('#009246', '#FFFFFF', '#CE2B37'),
+  // Simplified at icon size: the coat of arms is left out.
+  ES: (
+    <>
+      <Rect width={30} height={20} fill="#AA151B" />
+      <Rect y={5} width={30} height={10} fill="#F1BF00" />
+    </>
+  ),
   DE: (
     <>
       <Rect width={30} height={7} fill="#000000" />

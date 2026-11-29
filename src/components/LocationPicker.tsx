@@ -21,7 +21,6 @@ import {
   type CityCatalog,
   type LocationPort,
 } from '../application/location';
-import { DEFAULT_SETTINGS, type Settings } from '../domain/settings';
 import type { AppState } from '../services/app-context';
 import { tokens } from '../theme/tokens';
 import { BackHeader } from './BackHeader';
@@ -52,15 +51,12 @@ type GpsState =
 
 const RESULT_LIMIT = 20;
 
-function sameLocation(a: Settings['location'], b: Settings['location']) {
-  return (
-    a.latitude === b.latitude &&
-    a.longitude === b.longitude &&
-    a.name === b.name
-  );
-}
-
-/** Konum seçimi (NK-046): GPS card, city search and cards, two modes. */
+/**
+ * Konum seçimi (NK-046): only "Konumumu kullan" and the search; no preset
+ * cities (owner decision 2026-11-29). In onboarding nothing is selected
+ * until the user picks a city or uses GPS; from Ayarlar the current
+ * location is shown as the selected card.
+ */
 export function LocationPicker({
   app,
   mode,
@@ -75,6 +71,7 @@ export function LocationPicker({
   const [gps, setGps] = useState<GpsState>('idle');
   const [saveFailed, setSaveFailed] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [chosen, setChosen] = useState(mode === 'settings');
 
   useEffect(() => {
     let active = true;
@@ -98,9 +95,7 @@ export function LocationPicker({
 
   const currentDetail = settings.autoLocation
     ? t('location.deviceLocation')
-    : sameLocation(settings.location, DEFAULT_SETTINGS.location)
-      ? t('location.defaultLocation')
-      : t('location.currentLocation');
+    : t('location.currentLocation');
 
   async function useDevice() {
     setGps('locating');
@@ -112,8 +107,10 @@ export function LocationPicker({
         settings: app.services.settings,
       });
       await app.reloadSettings();
-      if (result.status === 'updated') setGps('idle');
-      else if (result.status === 'denied')
+      if (result.status === 'updated') {
+        setGps('idle');
+        setChosen(true);
+      } else if (result.status === 'denied')
         setGps(result.canAskAgain ? 'denied' : 'deniedPermanent');
       else setGps(result.status);
     } catch {
@@ -133,6 +130,7 @@ export function LocationPicker({
         autoLocation: false,
       }));
       setQuery('');
+      setChosen(true);
     } catch {
       setSaveFailed(true);
     }
@@ -216,7 +214,7 @@ export function LocationPicker({
       )}
       <View style={styles.cards}>
         {hint !== null && <Text style={styles.muted}>{hint}</Text>}
-        {trimmed.length === 0 && (
+        {trimmed.length === 0 && chosen && (
           <OptionCard
             testID="current-location"
             title={settings.location.name}
@@ -250,6 +248,8 @@ export function LocationPicker({
         label={
           mode === 'settings' ? t('location.done') : t('onboarding.continue')
         }
+        // Onboarding continues only once a location was chosen here.
+        disabled={!chosen}
         onPress={onDone}
       />
       <Text style={[styles.muted, styles.centreText]}>

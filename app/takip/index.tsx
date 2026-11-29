@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../../src/components/EmptyState';
 import { HeatGrid } from '../../src/components/HeatGrid';
@@ -51,6 +51,8 @@ function TrackingScreen({
   const router = useRouter();
   const now = useNow();
   const today = app.schedule.today(now);
+  // Six month rows must leave the totals visible on short phones.
+  const monthCell = useWindowDimensions().height < 760 ? 30 : 40;
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
   const period = periodOf(view.kind, view.anchor ?? today);
@@ -105,6 +107,7 @@ function TrackingScreen({
         <HeatGrid
           dates={datesOf(period)}
           leading={leadingBlanks(period)}
+          maxCellHeight={view.kind === 'month' ? monthCell : undefined}
           counts={counts}
           today={today}
           onSelect={open}

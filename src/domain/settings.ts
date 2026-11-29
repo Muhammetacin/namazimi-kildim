@@ -16,7 +16,16 @@ export const HIGH_LATITUDE_RULES = [
   'seventhOfTheNight',
   'twilightAngle',
 ] as const;
-export const LANGUAGES = ['tr', 'en', 'nl', 'fr', 'de', 'ar'] as const;
+export const LANGUAGES = [
+  'tr',
+  'en',
+  'nl',
+  'fr',
+  'de',
+  'ar',
+  'it',
+  'es',
+] as const;
 export const TIME_FORMATS = ['24h', '12h'] as const;
 export const NOTIFICATION_LEAD_MINUTES = [0, 5, 15, 30] as const;
 export const NOTIFICATION_SOUNDS = ['soft', 'default', 'silent'] as const;

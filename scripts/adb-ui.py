@@ -5,7 +5,8 @@
   adb-ui.py wait LABEL      wait until a node with LABEL is on screen
   adb-ui.py has TEXT        exit 0 when TEXT occurs anywhere in the dump
 
-Matching is exact on text/content-desc for tap and wait. When the node is not
+Matching is exact on text/content-desc for tap and wait; a trailing "*"
+matches a prefix. When the node is not
 visible the screen is scrolled up to four times. Only labels are printed,
 never other screen content.
 """
@@ -25,9 +26,16 @@ def dump() -> ET.Element:
     return ET.fromstring(adb("exec-out", "cat", "/sdcard/ui.xml"))
 
 
+def matches(value: str | None, label: str) -> bool:
+    # "Gent, Belçika*" matches any label that starts with "Gent, Belçika".
+    if value is None:
+        return False
+    return value.startswith(label[:-1]) if label.endswith("*") else value == label
+
+
 def find(root: ET.Element, label: str):
     for node in root.iter("node"):
-        if label in (node.get("text"), node.get("content-desc")):
+        if matches(node.get("text"), label) or matches(node.get("content-desc"), label):
             match = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
             if match:
                 x1, y1, x2, y2 = map(int, match.groups())
@@ -47,18 +55,25 @@ def locate(label: str, attempts: int = 10, tap: bool = True):
         point = find(dump(), label)
         # A tap needs the node clear of the bottom edge; a check only needs it.
         if point and (not tap or point[1] < height * 0.9):
-            return point
+            if not tap:
+                return point
+            # Tap only on a settled layout (keyboard or scroll animations).
+            time.sleep(0.8)
+            if find(dump(), label) == point:
+                return point
+            continue
         if attempt >= 3 and attempt < 8:
             # Scroll down a bit: the target may be below the fold.
             adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.75)),
                 str(width // 2), str(int(height * 0.35)), "400")
         time.sleep(1.5)
     # Show similar labels (same first word) to explain the miss.
-    first = label.split()[0]
+    first = label.rstrip("*").split()[0]
     similar = sorted(
         {v for n in dump().iter("node") for v in (n.get("text"), n.get("content-desc")) if v and first in v}
     )
-    sys.exit(f"UI label not found: {label}; similar on screen: {similar}")
+    shown = [v for n in dump().iter("node") for v in (n.get("text"), n.get("content-desc")) if v][:20]
+    sys.exit(f"UI label not found: {label}; similar on screen: {similar}; on screen: {shown}")
 
 
 command, label = sys.argv[1], sys.argv[2]
