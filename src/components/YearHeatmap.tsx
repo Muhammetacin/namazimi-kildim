@@ -3,7 +3,6 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
 import { tokens } from '../theme/tokens';
-import { useLayoutRtl } from './direction';
 import {
   heatColor,
   YEAR_CELL,
@@ -42,7 +41,6 @@ export function YearHeatmap({
   const { t } = useTranslation();
   const layout = yearLayout(year);
   const scroll = useRef<ScrollView>(null);
-  const rtl = useLayoutRtl();
   const months = t('tracking.monthsShort', { returnObjects: true }) as string[];
   const longMonths = t('date.months', { returnObjects: true }) as string[];
   const width = layout.columns * YEAR_STEP;
@@ -80,10 +78,8 @@ export function YearHeatmap({
                 hitSlop={{ top: 14, bottom: 14, left: 4, right: 4 }}
                 style={[
                   styles.month,
-                  {
-                    [rtl ? 'right' : 'left']:
-                      layout.monthColumns[m] * YEAR_STEP,
-                  },
+                  // `start` follows the layout direction on native and web.
+                  { start: layout.monthColumns[m] * YEAR_STEP },
                 ]}
               >
                 <Text style={styles.monthText}>{label}</Text>

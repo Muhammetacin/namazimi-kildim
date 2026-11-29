@@ -1,5 +1,6 @@
-import { View } from 'react-native';
-import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle, Line, Path } from 'react-native-svg';
 import type { ActivePeriod } from '../domain/active-period';
 import {
   TIME_EVENTS,
@@ -63,12 +64,15 @@ export function PrayerDial(props: Props) {
     }),
   );
   const marker = pointAt(nowMinute, DIAL.ring);
+  const [width, setWidth] = useState(0);
+  const scale = width / DIAL.width;
 
   return (
     <View
       accessible
       accessibilityRole="image"
       accessibilityLabel={props.accessibilityLabel}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       <Svg
         viewBox={`0 0 ${DIAL.width} ${DIAL.height}`}
@@ -128,18 +132,6 @@ export function PrayerDial(props: Props) {
             fill={c.dialDot}
           />
         ))}
-        {placed.map((label) => (
-          <SvgText
-            key={`label-${label.event}`}
-            x={label.x}
-            y={label.y}
-            fontSize={DIAL.labelFontSize}
-            textAnchor="middle"
-            fill={c.muted}
-          >
-            {label.text}
-          </SvgText>
-        ))}
         <Circle
           cx={marker.x}
           cy={marker.y}
@@ -148,25 +140,82 @@ export function PrayerDial(props: Props) {
           stroke={c.primary}
           strokeWidth={2}
         />
-        <SvgText
-          x={DIAL.cx}
-          y={129}
-          textAnchor="middle"
-          fontSize={11}
-          fill={c.muted}
-        >
-          {props.dateText}
-        </SvgText>
-        <SvgText
-          x={DIAL.cx}
-          y={175}
-          textAnchor="middle"
-          fontSize={props.compactTime ? 34 : 46}
-          fill={c.text}
-        >
-          {props.timeText}
-        </SvgText>
       </Svg>
+      {/*
+        Text is drawn by React Native on top of the SVG: SVG text does not
+        shape Arabic on Android. The layer is LTR so the dial is never
+        mirrored (it is a clock); the text itself keeps its own direction.
+      */}
+      {width > 0 && (
+        <View pointerEvents="none" style={styles.layer}>
+          {placed.map((label) => (
+            <DialText
+              key={`label-${label.event}`}
+              x={label.x}
+              y={label.y}
+              size={DIAL.labelFontSize}
+              scale={scale}
+              color={c.muted}
+            >
+              {label.text}
+            </DialText>
+          ))}
+          <DialText x={DIAL.cx} y={129} size={11} scale={scale} color={c.muted}>
+            {props.dateText}
+          </DialText>
+          <DialText
+            x={DIAL.cx}
+            y={175}
+            size={props.compactTime ? 34 : 46}
+            scale={scale}
+            color={c.text}
+          >
+            {props.timeText}
+          </DialText>
+        </View>
+      )}
     </View>
   );
 }
+
+/** Text centred on (x, baseline y) in dial units, like SVG text-anchor middle. */
+function DialText({
+  x,
+  y,
+  size,
+  scale,
+  color,
+  children,
+}: {
+  x: number;
+  y: number;
+  size: number;
+  scale: number;
+  color: string;
+  children: string;
+}) {
+  const box = 200;
+  const lineHeight = size * 1.25;
+  // With this line height the baseline sits about 0.925 em below the top.
+  return (
+    <Text
+      numberOfLines={1}
+      style={{
+        position: 'absolute',
+        left: (x - box / 2) * scale,
+        top: (y - size * 0.925) * scale,
+        width: box * scale,
+        fontSize: size * scale,
+        lineHeight: lineHeight * scale,
+        color,
+        textAlign: 'center',
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  layer: { ...StyleSheet.absoluteFillObject, direction: 'ltr' },
+});
