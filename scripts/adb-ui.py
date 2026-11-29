@@ -49,7 +49,7 @@ def size() -> tuple[int, int]:
     return int(w), int(h)
 
 
-def locate(label: str, attempts: int = 10, tap: bool = True):
+def locate(label: str, attempts: int = 14, tap: bool = True):
     width, height = size()
     for attempt in range(attempts):
         point = find(dump(), label)
@@ -62,10 +62,14 @@ def locate(label: str, attempts: int = 10, tap: bool = True):
             if find(dump(), label) == point:
                 return point
             continue
-        if attempt >= 3 and attempt < 8:
-            # Scroll down a bit: the target may be below the fold.
+        # The target may be below the fold (scroll down a few times) or above
+        # it, when an earlier step scrolled past (then scroll back up).
+        if 3 <= attempt < 8:
             adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.75)),
                 str(width // 2), str(int(height * 0.35)), "400")
+        elif 8 <= attempt < 13:
+            adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.35)),
+                str(width // 2), str(int(height * 0.75)), "400")
         time.sleep(1.5)
     # Show similar labels (same first word) to explain the miss.
     first = label.rstrip("*").split()[0]

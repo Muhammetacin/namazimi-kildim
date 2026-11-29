@@ -136,14 +136,21 @@ open_link ayarlar
 ui wait 'Ayarlar'
 shot settings
 ui wait 'Verildi'
-ui wait 'Tam zamanında hatırlatma, Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun.'
 shot settings-reminders
+# Exact alarms: read by modules/exact-alarm. Set the access explicitly both
+# ways, so the check does not depend on the emulator's default.
+relaunch() {
+  adb shell input keyevent KEYCODE_HOME
+  sleep 1
+  adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
+  sleep 3
+}
+adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM deny
+relaunch
+ui wait 'Tam zamanında hatırlatma, Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun.'
+shot settings-exact-off
 adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM allow
-# Back to the foreground: the app reads the state again.
-adb shell input keyevent KEYCODE_HOME
-sleep 1
-adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
-sleep 3
+relaunch
 ui wait 'Açık'
 ui wait "Sürüm $(python3 -c 'import json; print(json.load(open("app.json"))["expo"]["version"])')"
 
