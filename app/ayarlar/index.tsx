@@ -16,6 +16,7 @@ import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
 import { LanguageFlag } from '../../src/components/LanguageFlag';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
+import { ReminderStatus } from '../../src/components/ReminderStatus';
 import { Screen } from '../../src/components/Screen';
 import { Select } from '../../src/components/Select';
 import {
@@ -41,6 +42,7 @@ import { cityCatalog, deviceLocation } from '../../src/services/cities';
 import { useClock } from '../../src/services/clock';
 import { appVersion } from '../../src/services/app-version';
 import { fileTransfer } from '../../src/services/file-transfer';
+import { useReminders } from '../../src/services/reminders';
 import { tokens } from '../../src/theme/tokens';
 
 export default function SettingsScreen() {
@@ -64,6 +66,7 @@ function SettingsBody({ app }: { app: Ready }) {
   const { t } = useTranslation();
   const router = useRouter();
   const clock = useClock();
+  const reminders = useReminders();
   const { settings } = app;
   const [notice, setNotice] = useState<Notice>(null);
   const [pending, setPending] = useState<Extract<
@@ -215,14 +218,17 @@ function SettingsBody({ app }: { app: Ready }) {
         <Toggle
           label={t('settings.reminders')}
           value={settings.notifications.enabled}
-          onChange={(enabled) =>
-            save((current) => ({
+          onChange={(enabled) => {
+            void save((current) => ({
               ...current,
               notifications: { ...current.notifications, enabled },
-            }))
-          }
+            }));
+            // Turning reminders on asks for the permission when still possible.
+            if (enabled) void reminders.request();
+          }}
         />
       </SettingRow>
+      <ReminderStatus enabled={settings.notifications.enabled} />
       <LinkRow
         label={t('settings.notificationPrefs')}
         onPress={() => router.push('/ayarlar/bildirimler')}

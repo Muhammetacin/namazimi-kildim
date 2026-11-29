@@ -255,6 +255,29 @@
     },
     "endReminder": "Recordar antes del final",
     "endReminderDetail": "15 minutos antes, si no está marcada.",
-    "done": "Listo"
+    "done": "Listo",
+    "permission": {
+      "label": "Permiso de notificaciones",
+      "granted": "Permitido",
+      "undetermined": "Aún no permitido. Toca para permitir.",
+      "denied": "No permitido. Toca para volver a preguntar.",
+      "blocked": "Desactivado. Toca para activarlo en los ajustes del dispositivo.",
+      "web": "Los recordatorios solo funcionan en la app de iOS y Android; el navegador no envía notificaciones.",
+      "exactLabel": "Recordatorios puntuales",
+      "exactGranted": "Activados",
+      "exactDenied": "Desactivados: los recordatorios pueden llegar unos minutos tarde. Toca para activar."
+    }
+  },
+  "reminders": {
+    "startNow": "Es la hora de {{prayer}}",
+    "startSoon": "{{prayer}} empieza en {{minutes}} minutos",
+    "endSoon": "{{prayer}} termina en {{minutes}} minutos",
+    "startBody": "Que tu oración sea aceptada.",
+    "endBody": "Si ya has rezado, no olvides marcarlo.",
+    "channels": {
+      "soft": "Recordatorios de oración (sonido suave)",
+      "default": "Recordatorios de oración (sonido predeterminado)",
+      "silent": "Recordatorios de oración (silencio)"
+    }
   }
 }

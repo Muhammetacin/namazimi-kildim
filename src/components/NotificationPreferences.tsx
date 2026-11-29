@@ -12,6 +12,7 @@ import { BackHeader } from './BackHeader';
 import { Button } from './Button';
 import { OnboardingSteps } from './OnboardingSteps';
 import { Select } from './Select';
+import { ReminderStatus } from './ReminderStatus';
 import { RadioRow, SectionHeading, SettingRow } from './SettingsParts';
 import { SvgIcon } from './SvgIcon';
 import { TextButton } from './TextButton';
@@ -59,6 +60,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
         </Text>
         <Text style={styles.muted}>{t('notifications.subtitle')}</Text>
       </View>
+      <ReminderStatus enabled={prefs.enabled} />
       <SettingRow label={t('notifications.enabled')}>
         <Toggle
           label={t('notifications.enabled')}

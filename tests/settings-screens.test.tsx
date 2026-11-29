@@ -21,6 +21,7 @@ import {
 } from '../src/infrastructure/storage/memory-storage';
 import { AppProviders } from '../src/services/app-providers';
 import { useApp } from '../src/services/app-context';
+import { createFakeNotifications } from './support/fake-notifications';
 
 const mockRouter = {
   push: jest.fn(),
@@ -106,16 +107,18 @@ function renderWith(
   language: Language = 'tr',
 ) {
   const i18n = createI18n(language, () => undefined);
+  const notifications = createFakeNotifications();
   const view = render(
     <AppProviders
       i18n={i18n}
+      notifications={notifications.port}
       clock={() => new Date(NOW)}
       openStorage={async () => createMemoryStorage(backend)}
     >
       {children}
     </AppProviders>,
   );
-  return { backend, i18n, view };
+  return { backend, i18n, view, notifications: notifications.state };
 }
 
 function Probe() {
@@ -195,7 +198,7 @@ describe('onboarding (NK-044, NK-050)', () => {
 
   test('finishing step 3 completes onboarding; skipping also turns reminders off', async () => {
     const backend = createMemoryBackend();
-    renderWith(
+    const { notifications } = renderWith(
       <>
         <OnboardingNotifications />
         <Probe />
@@ -211,10 +214,12 @@ describe('onboarding (NK-044, NK-050)', () => {
     );
     expect(mockRouter.replace).toHaveBeenCalledWith('/');
     expect(probe().settings.notifications.enabled).toBe(true);
+    // The system permission is asked right then (NK-052).
+    expect(notifications.requests).toBe(1);
 
     screen.unmount();
     const skipped = createMemoryBackend();
-    renderWith(
+    const second = renderWith(
       <>
         <OnboardingNotifications />
         <Probe />
@@ -228,6 +233,8 @@ describe('onboarding (NK-044, NK-050)', () => {
       }),
     );
     expect(probe().settings.notifications.enabled).toBe(false);
+    // Skipping does not ask.
+    expect(second.notifications.requests).toBe(0);
   });
 
   test('an unfinished onboarding is shown again', async () => {

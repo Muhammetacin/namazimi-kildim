@@ -9,7 +9,9 @@ import {
   isLanguage,
   languageFromDevice,
 } from '../i18n';
+import type { NotificationPort } from '../application/reminders';
 import { AppProvider } from './app-context';
+import { RemindersProvider } from './reminders';
 import { ClockProvider, type Clock } from './clock';
 import { StorageProvider } from './storage-context';
 
@@ -19,6 +21,7 @@ type Props = {
   i18n?: I18n;
   clock?: Clock;
   openStorage?: () => Promise<Storage>;
+  notifications?: NotificationPort;
 };
 
 function deviceLanguage() {
@@ -29,7 +32,13 @@ function deviceLanguage() {
   }
 }
 
-export function AppProviders({ children, i18n, clock, openStorage }: Props) {
+export function AppProviders({
+  children,
+  i18n,
+  clock,
+  openStorage,
+  notifications,
+}: Props) {
   const instance = useMemo(() => i18n ?? createI18n(deviceLanguage()), [i18n]);
 
   useEffect(() => {
@@ -46,7 +55,11 @@ export function AppProviders({ children, i18n, clock, openStorage }: Props) {
     <I18nextProvider i18n={instance}>
       <ClockProvider clock={clock}>
         <StorageProvider open={openStorage}>
-          <AppProvider>{children}</AppProvider>
+          <AppProvider>
+            <RemindersProvider port={notifications}>
+              {children}
+            </RemindersProvider>
+          </AppProvider>
         </StorageProvider>
       </ClockProvider>
     </I18nextProvider>

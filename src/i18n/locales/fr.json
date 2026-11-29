@@ -255,6 +255,29 @@
     },
     "endReminder": "Rappeler avant la fin",
     "endReminderDetail": "15 minutes avant, si ce n'est pas coché.",
-    "done": "OK"
+    "done": "OK",
+    "permission": {
+      "label": "Autorisation des notifications",
+      "granted": "Autorisées",
+      "undetermined": "Pas encore autorisées. Touche pour autoriser.",
+      "denied": "Refusées. Touche pour redemander.",
+      "blocked": "Désactivées. Touche pour les activer dans les réglages de l'appareil.",
+      "web": "Les rappels ne fonctionnent que dans l'app iOS et Android ; le navigateur n'envoie pas de notifications.",
+      "exactLabel": "Rappels à l'heure exacte",
+      "exactGranted": "Activés",
+      "exactDenied": "Désactivés : les rappels peuvent arriver avec quelques minutes de retard. Touche pour activer."
+    }
+  },
+  "reminders": {
+    "startNow": "C'est l'heure de {{prayer}}",
+    "startSoon": "{{prayer}} commence dans {{minutes}} minutes",
+    "endSoon": "{{prayer}} se termine dans {{minutes}} minutes",
+    "startBody": "Qu'Allah accepte ta prière.",
+    "endBody": "Si tu as prié, n'oublie pas de cocher.",
+    "channels": {
+      "soft": "Rappels de prière (son doux)",
+      "default": "Rappels de prière (son par défaut)",
+      "silent": "Rappels de prière (silencieux)"
+    }
   }
 }
