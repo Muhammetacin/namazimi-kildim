@@ -48,3 +48,4 @@ done
 cat /tmp/diagnose-ios.txt
 grep -E 'DIAGNOSE: TAMAM' /tmp/diagnose-ios.txt
 grep -E 'H.R: TAMAM' /tmp/diagnose-ios.txt
+bash scripts/print-png.sh /tmp/home-ios.png

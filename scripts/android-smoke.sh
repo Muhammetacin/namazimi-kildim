@@ -45,3 +45,4 @@ for attempt in $(seq 1 12); do
 done
 grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
 grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml
+bash scripts/print-png.sh /tmp/home-android.png /tmp/times-android.png
