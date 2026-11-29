@@ -3,6 +3,8 @@ set -euo pipefail
 app_id=com.namazimikildim.app
 ui() { python3 scripts/adb-ui.py "$@"; }
 shot() { adb exec-out screencap -p > "/tmp/$1-android.png"; }
+# Screenshots are printed also when a check fails, to see what was on screen.
+trap 'bash scripts/print-png.sh /tmp/*-android.png' EXIT
 open_link() {
   adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://$1" "$app_id" > /dev/null
   sleep 3
@@ -139,4 +141,3 @@ open_link takip
 ui wait 'متابعة الصلاة'
 shot track-ar
 
-bash scripts/print-png.sh /tmp/{welcome-en,welcome,location,notifications,home,times,detail,track-month,track-week,track-year,settings,home-ar,track-ar}-android.png

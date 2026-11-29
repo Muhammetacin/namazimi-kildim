@@ -1,6 +1,12 @@
+import * as Application from 'expo-application';
 import Constants from 'expo-constants';
 
-/** Version of the running build (app.json `version`), not a prototype label (NK-048). */
+/**
+ * Version of the running build (NK-048), not a prototype label: the native
+ * app version on iOS and Android, the `app.json` version on the web.
+ */
 export function appVersion(): string {
-  return Constants.expoConfig?.version ?? '';
+  return (
+    Application.nativeApplicationVersion ?? Constants.expoConfig?.version ?? ''
+  );
 }

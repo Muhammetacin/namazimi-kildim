@@ -52,7 +52,12 @@ def locate(label: str, attempts: int = 10):
             adb("shell", "input", "swipe", str(width // 2), str(int(height * 0.75)),
                 str(width // 2), str(int(height * 0.35)), "400")
         time.sleep(1.5)
-    sys.exit(f"UI label not found: {label}")
+    # Show similar labels (same first word) to explain the miss.
+    first = label.split()[0]
+    similar = sorted(
+        {v for n in dump().iter("node") for v in (n.get("text"), n.get("content-desc")) if v and first in v}
+    )
+    sys.exit(f"UI label not found: {label}; similar on screen: {similar}")
 
 
 command, label = sys.argv[1], sys.argv[2]

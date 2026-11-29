@@ -78,7 +78,9 @@ jest.mock('../src/services/cities', () => {
   };
 });
 
-// The real app.json, as expo-constants embeds it in a build.
+// No native version (as on the web), so the real app.json version is shown,
+// as expo-constants embeds it in a build.
+jest.mock('expo-application', () => ({ nativeApplicationVersion: null }));
 jest.mock('expo-constants', () => ({
   __esModule: true,
   default: { expoConfig: jest.requireActual('../app.json').expo },
