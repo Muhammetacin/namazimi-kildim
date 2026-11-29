@@ -6,6 +6,7 @@ import {
   Madhab,
   PrayerTimes,
 } from 'adhan';
+import { calculateDiyanetTimes } from './diyanet';
 import type { LocalDate } from './local-date';
 import type { PrayerId } from './prayer';
 import type {
@@ -43,28 +44,6 @@ export type CalculationInput = {
   highLatitudeRule: LatitudeRule;
 };
 
-type Adjustments = Record<TimeEvent, number>;
-
-/**
- * Diyanet calibration (NK-028, docs/prayer-times-verification.md): Fajr 18°,
- * Isha 17° and minute adjustments fitted on official Diyanet tables. Asr and
- * Isha differ between Turkey and cities abroad. Summer at high latitudes is
- * not reproduced (Diyanet uses an unpublished seasonal rule there).
- */
-export const DIYANET_ADJUSTMENTS_ABROAD: Adjustments = {
-  fajr: 0,
-  sunrise: -7,
-  dhuhr: 5,
-  asr: 6,
-  maghrib: 8,
-  isha: -5,
-};
-export const DIYANET_ADJUSTMENTS_TURKEY: Adjustments = {
-  ...DIYANET_ADJUSTMENTS_ABROAD,
-  asr: 5,
-  isha: 1,
-};
-
 /**
  * `recommended` is the mildest rule (middle of the night, Adhan's default):
  * it only applies when the twilight angle is never reached. Adhan's own
@@ -81,17 +60,11 @@ const HIGH_LATITUDE: Record<
   twilightAngle: HighLatitudeRule.TwilightAngle,
 };
 
-function parameters(input: CalculationInput) {
+function parameters(
+  input: CalculationInput & { method: Exclude<Method, 'diyanet'> },
+) {
   let params: CalculationParameters;
   switch (input.method) {
-    case 'diyanet': {
-      params = CalculationMethod.Turkey();
-      params.methodAdjustments =
-        input.countryCode === 'TR'
-          ? DIYANET_ADJUSTMENTS_TURKEY
-          : DIYANET_ADJUSTMENTS_ABROAD;
-      break;
-    }
     case 'muslimWorldLeague':
       params = CalculationMethod.MuslimWorldLeague();
       break;
@@ -122,12 +95,16 @@ export function calculatePrayerTimes(
   input: CalculationInput,
   date: LocalDate,
 ): DayPrayerTimes {
+  if (input.method === 'diyanet') {
+    // Own implementation: Diyanet's astronomy differs from Adhan's.
+    return { date, ...calculateDiyanetTimes(input, date) };
+  }
   const [year, month, day] = date.split('-').map(Number);
   const coordinates = new Coordinates(input.latitude, input.longitude);
   const times = new PrayerTimes(
     coordinates,
     new Date(year, month - 1, day, 12),
-    parameters(input),
+    parameters({ ...input, method: input.method }),
   );
   return {
     date,

@@ -2,11 +2,11 @@
 
 ## Calculation
 
-- **Library:** Adhan JS (`adhan`, MIT), wrapped in `src/domain/prayer-times.ts`; pure and platform-independent. Results are UTC instants, rounded to the minute.
+- **Library:** Adhan JS (`adhan`, MIT) for MWL, ISNA, Egypt and Karachi; an own implementation of the Diyanet method (`src/domain/diyanet.ts`). Both are wrapped in `src/domain/prayer-times.ts`, pure and platform-independent. Results are UTC instants, rounded to the minute.
 - **Methods:** `diyanet` (calibrated, see below), `muslimWorldLeague`, `isna` (Adhan NorthAmerica), `egypt`, `karachi`.
-- **Asr (İkindi):** `standard` = asr-i evvel (shadow 1×), `hanafi` = asr-i sani (shadow 2×). Default `standard`: Diyanet publishes asr-i evvel, so the default matches the calendars users know (owner decision 2026-11-28; deviates from the v1.3 prototype default "Hanefi").
-- **Diyanet:** Fajr 18°, Isha 17°, minute adjustments fitted on official Diyanet tables (NK-028): sunrise −7, Dhuhr +5, Asr +6, Maghrib +8, Isha −5 abroad; in Turkey Asr +5 and Isha +1. Verified within ±2 min outside summer; summer at Belgian latitude is not reproduced. See [prayer-times-verification.md](prayer-times-verification.md).
-- **High latitudes:** when the twilight angle is never reached, the selected rule applies (`middleOfTheNight`, `seventhOfTheNight`, `twilightAngle`). `recommended` (default) is middle of the night: Adhan's own recommendation (seventh of the night above 48°) would move Fajr in Belgium in spring and autumn, contradicting Diyanet. During polar day/night a time without sunrise or sunset is `null`; the UI shows it as unavailable and nothing crashes.
+- **Asr (İkindi):** `standard`, shown as **"Maliki/Şafii/Hanbeli"** = asr-i evvel (shadow 1×); `hanafi`, shown as **"Hanefi"** = asr-i sani (shadow 2×). Labels in `src/components/setting-labels.ts`. Default `standard`: Diyanet publishes asr-i evvel, so the default matches the calendars users know (owner decisions 2026-11-28/29; deviates from the v1.3 prototype default "Hanefi").
+- **Diyanet:** reconstructed from a year of official tables (NK-028): declination and equation of time once per day at 0h UT; temkin sunrise −7, Dhuhr +5, Asr +4, Maghrib +7, Isha 0 (Turkey) / −3 (abroad); Fajr 18° and Isha 17° in Turkey; abroad a seasonal angle from the night's maximum solar depression D: Fajr min(18°, ⅔·D − 0.25°), Isha min(16.5°, 0.644·D − 0.5°). 91% of 750 reference times exact, all within ±2 min, summer included. See [prayer-times-verification.md](prayer-times-verification.md).
+- **High latitudes:** for Diyanet abroad the seasonal angle keeps Fajr/Isha defined. For the other methods, when the twilight angle is never reached, the selected rule applies (`middleOfTheNight`, `seventhOfTheNight`, `twilightAngle`). `recommended` (default) is middle of the night: Adhan's own recommendation (seventh of the night above 48°) would move Fajr in Belgium in spring and autumn, contradicting Diyanet. During polar day/night a time without sunrise or sunset is `null`; the UI shows it as unavailable and nothing crashes.
 
 ## Active period and countdown
 

@@ -26,12 +26,12 @@ for file in namazimi-kildim.db namazimi-kildim.db-wal namazimi-kildim.db-shm; do
 done
 python3 scripts/check-sqlite-schema.py "$db_dir"
 # Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
-adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://tani" "$app_id"
+adb shell am start -W -a android.intent.action.VIEW -d "namazimikildim://diagnose" "$app_id"
 for attempt in $(seq 1 12); do
   sleep 5
-  adb shell uiautomator dump /sdcard/tani.xml
-  adb pull /sdcard/tani.xml /tmp/tani.xml
-  if grep -qF 'ŞEHİR: TAMAM' /tmp/tani.xml || grep -qF 'HATA' /tmp/tani.xml; then break; fi
+  adb shell uiautomator dump /sdcard/diagnose.xml
+  adb pull /sdcard/diagnose.xml /tmp/diagnose.xml
+  if grep -qF 'ŞEHİR: TAMAM' /tmp/diagnose.xml || grep -qF 'HATA' /tmp/diagnose.xml; then break; fi
 done
-grep -F 'TANI: TAMAM' /tmp/tani.xml
-grep -F 'ŞEHİR: TAMAM' /tmp/tani.xml
+grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
+grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml

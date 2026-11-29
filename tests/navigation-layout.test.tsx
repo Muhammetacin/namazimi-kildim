@@ -13,7 +13,7 @@ test('exposes the three approved primary tab destinations', () => {
   expect(tabs[3].props.options.href).toBeNull();
   expect(tabs[4].props.options.href).toBeNull();
   expect(tabs[5].props).toMatchObject({
-    name: 'tani',
+    name: 'diagnose',
     options: { href: null },
   });
 });

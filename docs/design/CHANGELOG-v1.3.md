@@ -38,5 +38,7 @@ panel exist only in the prototype and are not part of the app.
 
 | Decision                                                                                          | Date       | Tickets        |
 | ------------------------------------------------------------------------------------------------- | ---------- | -------------- |
-| Default "İkindi hesaplaması" is "Standart" (asr-i evvel, as published by Diyanet) instead of "Hanefi" | 2026-11-28 | NK-019, NK-025 |
+| Default "İkindi hesaplaması" is asr-i evvel (as published by Diyanet) instead of "Hanefi"           | 2026-11-28 | NK-019, NK-025 |
+| The asr-i evvel option is labelled "Maliki/Şafii/Hanbeli" instead of "Standart"                     | 2026-11-29 | NK-025, NK-048 |
 | Yatsı stays active until the next Sabah (as in the prototype)                                      | 2026-11-28 | NK-026         |
+| The hidden test screen is called "diagnose" (`namazimikildim://diagnose`)                           | 2026-11-29 | NK-023         |

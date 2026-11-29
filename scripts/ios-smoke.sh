@@ -37,13 +37,13 @@ python3 scripts/check-sqlite-schema.py "$data/Documents/SQLite"
 # Hidden diagnostics screen: Intl time zones, Adhan and the city dataset on Hermes.
 # Relaunch with a launch argument: openurl would show a confirmation dialog.
 xcrun simctl terminate "$udid" "$app_id"
-xcrun simctl launch "$udid" "$app_id" -nkDiagnostics YES
+xcrun simctl launch "$udid" "$app_id" -nkDiagnose YES
 for attempt in $(seq 1 12); do
   sleep 5
-  xcrun simctl io "$udid" screenshot /tmp/tani-ios.png
-  swift scripts/ocr.swift /tmp/tani-ios.png > /tmp/tani-ios.txt
-  if grep -Eq 'H.R: TAMAM|HATA' /tmp/tani-ios.txt; then break; fi
+  xcrun simctl io "$udid" screenshot /tmp/diagnose-ios.png
+  swift scripts/ocr.swift /tmp/diagnose-ios.png > /tmp/diagnose-ios.txt
+  if grep -Eq 'H.R: TAMAM|HATA' /tmp/diagnose-ios.txt; then break; fi
 done
-cat /tmp/tani-ios.txt
-grep -E 'TAN.: TAMAM' /tmp/tani-ios.txt
-grep -E 'H.R: TAMAM' /tmp/tani-ios.txt
+cat /tmp/diagnose-ios.txt
+grep -E 'DIAGNOSE: TAMAM' /tmp/diagnose-ios.txt
+grep -E 'H.R: TAMAM' /tmp/diagnose-ios.txt
