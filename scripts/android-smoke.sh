@@ -28,6 +28,7 @@ ui wait 'Neredesin?'
 ui tap 'Şehir veya ülke ara'
 adb shell input text 'Gent'
 sleep 2
+shot location-search
 ui tap 'Gent, Belçika*'
 ui wait 'Gent, Belçika, Seçili konum'
 shot location
