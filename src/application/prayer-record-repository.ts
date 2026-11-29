@@ -20,6 +20,8 @@ export type PrayerRecordRepository = {
   year(year: number): Promise<PrayerRecord[]>;
   save(record: PrayerRecord): Promise<PutRecordResult>;
   remove(date: LocalDate, prayer: PrayerId): Promise<boolean>;
+  /** Oldest recorded date, or null when nothing is recorded yet. */
+  earliest(): Promise<LocalDate | null>;
 };
 
 function assertMonth(month: number) {
@@ -56,5 +58,6 @@ export function createPrayerRecordRepository(
     },
     save: (record) => storage.putRecord(record),
     remove: (date, prayer) => storage.deleteRecord(date, prayer),
+    earliest: () => storage.earliestRecordDate(),
   };
 }

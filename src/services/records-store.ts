@@ -21,6 +21,10 @@ export type RecordsStore = {
   load(date: LocalDate): Promise<void>;
   mark(date: LocalDate, prayer: PrayerId): Promise<void>;
   toggle(date: LocalDate, prayer: PrayerId): Promise<void>;
+  /** Increases on every change (for useSyncExternalStore snapshots). */
+  version(): number;
+  /** Every day currently cached. */
+  known(): Iterable<[LocalDate, DayRecords]>;
 };
 
 export function createRecordsStore(
@@ -29,7 +33,11 @@ export function createRecordsStore(
 ): RecordsStore {
   const days = new Map<LocalDate, DayRecords>();
   const listeners = new Set<() => void>();
-  const notify = () => listeners.forEach((listener) => listener());
+  let version = 0;
+  const notify = () => {
+    version += 1;
+    listeners.forEach((listener) => listener());
+  };
   const set = (date: LocalDate, value: DayRecords) => {
     days.set(date, value);
     notify();
@@ -72,6 +80,8 @@ export function createRecordsStore(
       return () => listeners.delete(listener);
     },
     load,
+    version: () => version,
+    known: () => days.entries(),
     mark: (date, prayer) => write(date, prayer, true),
     toggle: (date, prayer) =>
       write(date, prayer, !(days.get(date)?.prayers.has(prayer) ?? false)),

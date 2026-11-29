@@ -1,0 +1,270 @@
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
+import { StyleSheet, View } from 'react-native';
+import Detail from '../app/takip/[date]';
+import Tracking from '../app/takip/index';
+import { createPrayerRecordRepository } from '../src/application/prayer-record-repository';
+import { ringDash } from '../src/components/DayRing';
+import { localDate } from '../src/domain/local-date';
+import { PRAYERS, type PrayerId } from '../src/domain/prayer';
+import {
+  createMemoryBackend,
+  createMemoryStorage,
+  type MemoryBackend,
+} from '../src/infrastructure/storage/memory-storage';
+import { AppProviders } from '../src/services/app-providers';
+import { testI18n } from './support/i18n';
+
+const mockPush = jest.fn();
+let mockParams: { date?: string } = {};
+jest.mock('expo-router', () => ({
+  useRouter: () => ({
+    push: mockPush,
+    back: jest.fn(),
+    replace: jest.fn(),
+    canGoBack: () => true,
+  }),
+  useLocalSearchParams: () => mockParams,
+  Redirect: () => null,
+}));
+
+beforeEach(() => {
+  mockPush.mockClear();
+  mockParams = {};
+});
+
+// 29 November 2026 (Sunday), 13:00 Brussels.
+const NOW = '2026-11-29T12:00:00Z';
+
+function seed(
+  backend: MemoryBackend,
+  date: string,
+  prayers: readonly PrayerId[],
+) {
+  for (const prayer of prayers)
+    backend.records.set(`${date}|${prayer}`, {
+      date,
+      prayer,
+      recordedAt: `${date}T20:00:00.000Z`,
+    });
+}
+
+function renderApp(
+  children: React.ReactNode,
+  backend: MemoryBackend = createMemoryBackend(),
+) {
+  render(
+    <AppProviders
+      i18n={testI18n}
+      clock={() => new Date(NOW)}
+      openStorage={async () => createMemoryStorage(backend)}
+    >
+      {children}
+    </AppProviders>,
+  );
+  return backend;
+}
+
+const cell = (date: string) => screen.findByTestId(`heat-${date}`);
+const stat = (label: string) =>
+  screen.getByLabelText(new RegExp(`^${label}: `));
+
+describe('Takip screen', () => {
+  test('month heatmap: colours, today outlined, future inactive, statistics', async () => {
+    const backend = createMemoryBackend();
+    seed(backend, '2026-11-02', PRAYERS);
+    seed(backend, '2026-11-03', ['fajr', 'dhuhr']);
+    seed(backend, '2026-10-31', PRAYERS); // other month: not counted
+    renderApp(<Tracking />, backend);
+
+    expect(await screen.findByText('Kasım 2026')).toBeTruthy();
+    await waitFor(() =>
+      expect(stat('Bu ay kılınan').props.accessibilityLabel).toBe(
+        'Bu ay kılınan: 7 Namaz',
+      ),
+    );
+    expect(stat('Bu ay beş vakit tamamlanan').props.accessibilityLabel).toBe(
+      'Bu ay beş vakit tamamlanan: 1 Gün',
+    );
+    const full = await cell('2026-11-02');
+    expect(StyleSheet.flatten(full.props.style)).toMatchObject({
+      backgroundColor: '#086347',
+    });
+    expect(
+      StyleSheet.flatten(within(full).getByText('2').props.style),
+    ).toMatchObject({ color: '#FFFFFF' });
+    expect(
+      StyleSheet.flatten((await cell('2026-11-03')).props.style),
+    ).toMatchObject({ backgroundColor: '#A7C6A3' });
+    expect((await cell('2026-11-29')).props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+    expect((await cell('2026-11-30')).props.accessibilityState).toMatchObject({
+      disabled: true,
+    });
+    expect(screen.getByLabelText('2 Kasım 2026, 5/5')).toBeTruthy();
+    // There is no "missed" figure anywhere.
+    expect(screen.queryByText(/kaçır|kılınmayan/i)).toBeNull();
+
+    fireEvent.press(await cell('2026-11-03'));
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/takip/[date]',
+      params: { date: '2026-11-03' },
+    });
+  });
+
+  test('week view: Monday–Sunday of today', async () => {
+    renderApp(<Tracking />);
+    fireEvent.press(await screen.findByRole('tab', { name: 'Hafta' }));
+    expect(await screen.findByText('23–29 Kasım')).toBeTruthy();
+    expect(await cell('2026-11-23')).toBeTruthy();
+    expect(screen.queryByTestId('heat-2026-11-22')).toBeNull();
+    expect(screen.queryByTestId('heat-2026-11-30')).toBeNull();
+  });
+
+  test('year view: 365 days, summary for screen readers, month label opens month', async () => {
+    const backend = createMemoryBackend();
+    seed(backend, '2026-03-10', PRAYERS);
+    seed(backend, '2026-11-02', ['isha']);
+    renderApp(<Tracking />, backend);
+    fireEvent.press(await screen.findByRole('tab', { name: 'Yıl' }));
+    expect(await screen.findByText('365 gün')).toBeTruthy();
+    expect(
+      await screen.findByText(
+        '2026: 6 namaz kılındı, 1 gün beş vakit tamamlandı. Bir ayın günlerini görmek için ay adına dokun.',
+      ),
+    ).toBeTruthy();
+    expect(
+      StyleSheet.flatten(
+        screen.getByTestId('year-2026-03-10', { includeHiddenElements: true })
+          .props.style,
+      ),
+    ).toMatchObject({ backgroundColor: '#086347' });
+    fireEvent.press(screen.getByLabelText('Mart ayını aç'));
+    expect(await screen.findByText('Mart 2026')).toBeTruthy();
+    expect(await cell('2026-03-10')).toBeTruthy();
+  });
+});
+
+describe('Gün Detayı', () => {
+  test('0/5: no progress arc; 5/5: full ring', () => {
+    expect(ringDash(0)).toBeNull();
+    expect(ringDash(5)).toBe(`${2 * Math.PI * 75} ${2 * Math.PI * 75}`);
+    expect(Number(ringDash(2)?.split(' ')[0])).toBeCloseTo(
+      (2 / 5) * 2 * Math.PI * 75,
+    );
+  });
+
+  test('edit a past day: ring, storage and reopen give the same result', async () => {
+    mockParams = { date: '2026-11-20' };
+    const backend = renderApp(<Detail />);
+    expect(await screen.findByLabelText('0/5 namaz kılındı')).toBeTruthy();
+    expect(screen.queryByTestId('day-ring-progress')).toBeNull();
+
+    fireEvent.press(screen.getByLabelText('Akşam, 20 Kasım 2026'));
+    expect(await screen.findByLabelText('1/5 namaz kılındı')).toBeTruthy();
+    expect(screen.getByTestId('day-ring-progress')).toBeTruthy();
+    const repo = createPrayerRecordRepository(createMemoryStorage(backend));
+    await waitFor(async () =>
+      expect(
+        (
+          await repo.range(localDate('2026-11-20'), localDate('2026-11-20'))
+        ).map((r) => r.prayer),
+      ).toEqual(['maghrib']),
+    );
+
+    screen.unmount();
+    renderApp(<Detail />, backend);
+    expect(await screen.findByLabelText('1/5 namaz kılındı')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Akşam, 20 Kasım 2026').props.accessibilityState,
+    ).toMatchObject({ checked: true });
+  });
+
+  test('five recorded prayers show 5/5 with their times; Güneş is not listed', async () => {
+    mockParams = { date: '2026-11-28' };
+    const backend = createMemoryBackend();
+    seed(backend, '2026-11-28', PRAYERS);
+    renderApp(<Detail />, backend);
+    expect(await screen.findByLabelText('5/5 namaz kılındı')).toBeTruthy();
+    expect(screen.queryByText('Güneş')).toBeNull();
+    for (const name of ['Sabah', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'])
+      expect(
+        screen.getAllByText(name, { includeHiddenElements: true }).length,
+      ).toBeGreaterThan(0);
+  });
+
+  test('boundaries: not after today, not before the first record', async () => {
+    mockParams = { date: '2026-11-29' };
+    const backend = createMemoryBackend();
+    seed(backend, '2026-11-27', ['fajr']);
+    renderApp(<Detail />, backend);
+    const next = await screen.findByLabelText('Sonraki gün');
+    const previous = screen.getByLabelText('Önceki gün');
+    expect(next.props.accessibilityState).toMatchObject({ disabled: true });
+    await waitFor(() =>
+      expect(previous.props.accessibilityState).toMatchObject({
+        disabled: false,
+      }),
+    );
+    fireEvent.press(previous);
+    fireEvent.press(screen.getByLabelText('Önceki gün'));
+    expect(await screen.findByText('27 Kasım 2026')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Önceki gün').props.accessibilityState,
+    ).toMatchObject({ disabled: true });
+    expect(
+      screen.getByLabelText('Sonraki gün').props.accessibilityState,
+    ).toMatchObject({ disabled: false });
+  });
+
+  test('without records the opened day is the lower bound', async () => {
+    mockParams = { date: '2026-11-25' };
+    renderApp(<Detail />);
+    expect(await screen.findByText('25 Kasım 2026')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Önceki gün').props.accessibilityState,
+    ).toMatchObject({ disabled: true });
+  });
+
+  test('future and malformed dates are rejected', async () => {
+    mockParams = { date: '2026-11-30' };
+    renderApp(<Detail />);
+    expect(await screen.findByText('Bu tarih gösterilemiyor.')).toBeTruthy();
+    expect(screen.queryByLabelText(/30 Kasım/)).toBeNull();
+    screen.unmount();
+    mockParams = { date: '2026-02-30' };
+    renderApp(<Detail />);
+    expect(await screen.findByText('Bu tarih gösterilemiyor.')).toBeTruthy();
+  });
+
+  test('an edit in the detail shows up in the heatmap and statistics at once', async () => {
+    mockParams = { date: '2026-11-29' };
+    renderApp(
+      <>
+        <View testID="track">
+          <Tracking />
+        </View>
+        <View testID="detail">
+          <Detail />
+        </View>
+      </>,
+    );
+    const track = within(await screen.findByTestId('track'));
+    const detail = within(screen.getByTestId('detail'));
+    await waitFor(() =>
+      expect(track.getByLabelText('29 Kasım 2026, 0/5')).toBeTruthy(),
+    );
+    fireEvent.press(await detail.findByLabelText('Öğle, 29 Kasım 2026'));
+    fireEvent.press(detail.getByLabelText('İkindi, 29 Kasım 2026'));
+    expect(await track.findByLabelText('29 Kasım 2026, 2/5')).toBeTruthy();
+    expect(track.getByLabelText('Bu ay kılınan: 2 Namaz')).toBeTruthy();
+    fireEvent.press(detail.getByLabelText('Öğle, 29 Kasım 2026'));
+    expect(await track.findByLabelText('29 Kasım 2026, 1/5')).toBeTruthy();
+  });
+});

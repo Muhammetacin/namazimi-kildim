@@ -1,0 +1,100 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { compareLocalDates, type LocalDate } from '../domain/local-date';
+import { formatLongDate } from '../i18n/format';
+import { tokens } from '../theme/tokens';
+import { heatColor, heatTextColor } from './heatmap';
+
+type Props = {
+  dates: readonly LocalDate[];
+  leading: number;
+  counts: ReadonlyMap<LocalDate, number>;
+  today: LocalDate;
+  onSelect: (date: LocalDate) => void;
+};
+
+/**
+ * Week and month heatmap: Monday-first columns with Pzt–Paz headers, the
+ * day number in each cell, today outlined, future days inactive (NK-038/039).
+ */
+export function HeatGrid({ dates, leading, counts, today, onSelect }: Props) {
+  const { t } = useTranslation();
+  const weekdays = t('tracking.weekdaysShort', {
+    returnObjects: true,
+  }) as string[];
+  const cells: (LocalDate | null)[] = [
+    ...Array<null>(leading).fill(null),
+    ...dates,
+  ];
+  while (cells.length % 7) cells.push(null);
+  const rows = Array.from({ length: cells.length / 7 }, (_, i) =>
+    cells.slice(i * 7, i * 7 + 7),
+  );
+
+  return (
+    <View style={styles.grid}>
+      <View
+        style={styles.row}
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden
+      >
+        {weekdays.map((day) => (
+          <Text key={day} style={styles.weekday}>
+            {day}
+          </Text>
+        ))}
+      </View>
+      {rows.map((row, r) => (
+        <View key={r} style={styles.row}>
+          {row.map((date, i) => {
+            if (!date) return <View key={`pad-${i}`} style={styles.cell} />;
+            const count = counts.get(date) ?? 0;
+            const future = compareLocalDates(date, today) > 0;
+            const isToday = date === today;
+            return (
+              <Pressable
+                key={date}
+                testID={`heat-${date}`}
+                accessibilityRole="button"
+                accessibilityLabel={t('tracking.cell', {
+                  date: formatLongDate(t, date),
+                  count,
+                })}
+                accessibilityState={{ disabled: future, selected: isToday }}
+                disabled={future}
+                onPress={() => onSelect(date)}
+                style={[
+                  styles.cell,
+                  styles.day,
+                  { backgroundColor: heatColor(count) },
+                  isToday && styles.today,
+                  future && styles.future,
+                ]}
+              >
+                <Text style={[styles.number, { color: heatTextColor(count) }]}>
+                  {Number(date.slice(8))}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  grid: { gap: 4 },
+  row: { flexDirection: 'row', gap: 4 },
+  weekday: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 10,
+    color: tokens.colors.muted,
+  },
+  cell: { flex: 1, aspectRatio: 1 },
+  day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
+  today: { borderWidth: 2, borderColor: tokens.colors.text },
+  future: { opacity: 0.4 },
+  number: { fontSize: 12 },
+});

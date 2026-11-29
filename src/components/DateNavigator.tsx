@@ -6,28 +6,47 @@ import { tokens } from '../theme/tokens';
 
 type Props = {
   date: LocalDate;
+  /** Shows "Bugün" instead of the weekday (Vakitler). */
   isToday: boolean;
   onStep: (days: -1 | 1) => void;
+  canPrevious?: boolean;
+  canNext?: boolean;
+  /** Day detail uses a larger date (v1.3 h2). */
+  large?: boolean;
 };
 
 /** ‹ date › with ≥48 pt arrows; "Bugün" or the weekday below (NK-035). */
-export function DateNavigator({ date, isToday, onStep }: Props) {
+export function DateNavigator({
+  date,
+  isToday,
+  onStep,
+  canPrevious = true,
+  canNext = true,
+  large = false,
+}: Props) {
   const { t } = useTranslation();
-  const arrow = (days: -1 | 1) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t(days < 0 ? 'times.previousDay' : 'times.nextDay')}
-      onPress={() => onStep(days)}
-      style={styles.arrow}
-    >
-      <Text style={styles.arrowText}>{days < 0 ? '‹' : '›'}</Text>
-    </Pressable>
-  );
+  const arrow = (days: -1 | 1) => {
+    const enabled = days < 0 ? canPrevious : canNext;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t(days < 0 ? 'times.previousDay' : 'times.nextDay')}
+        accessibilityState={{ disabled: !enabled }}
+        disabled={!enabled}
+        onPress={() => onStep(days)}
+        style={[styles.arrow, !enabled && styles.disabled]}
+      >
+        <Text style={styles.arrowText}>{days < 0 ? '‹' : '›'}</Text>
+      </Pressable>
+    );
+  };
   return (
     <View style={styles.row}>
       {arrow(-1)}
       <View style={styles.centre} accessible accessibilityRole="text">
-        <Text style={styles.date}>{formatLongDate(t, date)}</Text>
+        <Text style={[styles.date, large && styles.large]}>
+          {formatLongDate(t, date)}
+        </Text>
         <Text style={styles.muted}>
           {isToday ? t('times.today') : formatWeekday(t, date)}
         </Text>
@@ -49,6 +68,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  disabled: { opacity: 0.4 },
+  large: { fontSize: 19 },
   arrowText: { fontSize: 24, lineHeight: 28, color: tokens.colors.text },
   centre: { alignItems: 'center', flex: 1 },
   date: { color: tokens.colors.text, fontSize: 14, fontWeight: '600' },

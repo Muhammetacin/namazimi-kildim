@@ -3,7 +3,7 @@ import {
   type Storage,
   type StorageErrorKind,
 } from '../../application/storage';
-import { compareLocalDates } from '../../domain/local-date';
+import { compareLocalDates, type LocalDate } from '../../domain/local-date';
 import {
   compareRecords,
   decodePrayerRecord,
@@ -61,6 +61,20 @@ export function createMemoryStorage(
     async deleteRecord(date, prayer) {
       check(true);
       return backend.records.delete(keyOf({ date, prayer }));
+    },
+    async earliestRecordDate() {
+      check(false);
+      let earliest: LocalDate | null = null;
+      for (const value of backend.records.values()) {
+        const record = decodePrayerRecord(value);
+        if (
+          record &&
+          (earliest === null || compareLocalDates(record.date, earliest) < 0)
+        ) {
+          earliest = record.date;
+        }
+      }
+      return earliest;
     },
     async readSettings() {
       check(false);

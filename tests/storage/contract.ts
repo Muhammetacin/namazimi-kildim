@@ -58,6 +58,7 @@ export async function scenario(storage: Storage) {
   out.push(await storage.deleteRecord(d('2026-11-28'), 'isha'));
   out.push(await storage.deleteRecord(d('2026-11-28'), 'isha'));
   out.push(await storage.listRecords(d('2026-11-28'), d('2026-11-28')));
+  out.push(await storage.earliestRecordDate());
   out.push(await storage.readSettings());
   await storage.writeSettings(customSettings);
   out.push(await storage.readSettings());
@@ -188,6 +189,16 @@ export function storageContract(
       await expect(storage.readOnboarding()).resolves.toEqual({
         completed: true,
       });
+    });
+
+    test('earliest record date', async () => {
+      await expect(storage.earliestRecordDate()).resolves.toBeNull();
+      await storage.putRecord(record('2026-11-28', 'isha'));
+      await storage.putRecord(record('2024-02-29', 'fajr'));
+      await storage.putRecord(record('2025-06-01', 'asr'));
+      await expect(storage.earliestRecordDate()).resolves.toBe('2024-02-29');
+      await storage.deleteRecord(d('2024-02-29'), 'fajr');
+      await expect(storage.earliestRecordDate()).resolves.toBe('2025-06-01');
     });
 
     test('reports a persistence level', async () => {
