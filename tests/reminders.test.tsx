@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -162,7 +163,29 @@ describe('RemindersProvider', () => {
     const fresh = setup({ onboarded: false });
     renderApp(fresh, <Home />);
     await new Promise((r) => setTimeout(r, 700));
-    expect(fresh.fake.state.replaceCalls).toBe(0);
+    // Before onboarding nothing is planned; anything left is cleared
+    // (also after "Tüm verileri sil").
+    expect(fresh.fake.state.pending).toEqual([]);
+    expect(fresh.fake.state.replaceCalls).toBeLessThanOrEqual(1);
+  });
+
+  test('after "Tüm verileri sil" no reminder stays scheduled', async () => {
+    const env = setup();
+    renderApp(env, <SettingsGeneral />);
+    await waitFor(() =>
+      expect(env.fake.state.pending.length).toBeGreaterThan(0),
+    );
+    const action = await screen.findByText('Tüm verileri sil');
+    jest.useFakeTimers();
+    try {
+      fireEvent.press(action);
+      act(() => jest.advanceTimersByTime(5000));
+    } finally {
+      jest.useRealTimers();
+    }
+    fireEvent.press(screen.getByRole('button', { name: 'Sil' }));
+    await waitFor(() => expect(env.fake.state.pending).toEqual([]));
+    expect(env.backend.records.size).toBe(0);
   });
 
   test('Kıldım removes the end reminder of that prayer; undo plans it again (NK-056)', async () => {

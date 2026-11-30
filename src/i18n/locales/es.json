@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Pon el teléfono en vertical",
     "body": "Namazımı Kıldım! funciona en vertical."
+  },
+  "reset": {
+    "action": "Borrar todos los datos",
+    "title": "¿Borrar todos los datos?",
+    "body": "Todos tus registros de oración y ajustes de este dispositivo se borrarán para siempre. No se puede deshacer. Puedes hacer antes una copia de seguridad en Datos y privacidad.",
+    "wait": "Borrar ({{seconds}})",
+    "confirm": "Borrar",
+    "failed": "No se pudieron borrar los datos. Inténtalo de nuevo."
   }
 }

@@ -304,6 +304,11 @@ export async function openIndexedDbStorage(
     writeSettings: (settings) => writePreference(SETTINGS_KEY, settings),
     readOnboarding: () => readPreference(ONBOARDING_KEY),
     writeOnboarding: (state) => writePreference(ONBOARDING_KEY, state),
+    clearAll: () =>
+      transact<void>([RECORDS_TABLE, PREFERENCES_TABLE], 'readwrite', (tx) => {
+        tx.objectStore(RECORDS_TABLE).clear();
+        tx.objectStore(PREFERENCES_TABLE).clear();
+      }),
     persistence: () => persistence,
     async close() {
       db.close();

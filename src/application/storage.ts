@@ -67,6 +67,11 @@ export interface Storage {
   writeSettings(settings: Settings): Promise<void>;
   readOnboarding(): Promise<unknown>;
   writeOnboarding(state: OnboardingState): Promise<void>;
+  /**
+   * Deletes every record, the settings and the onboarding state in one step
+   * ("Tüm verileri sil", owner decision 2026-11-30). The schema stays.
+   */
+  clearAll(): Promise<void>;
   persistence(): Promise<StoragePersistence>;
   close(): Promise<void>;
 }

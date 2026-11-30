@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Tenez votre téléphone droit",
     "body": "Namazımı Kıldım! s’utilise en mode portrait."
+  },
+  "reset": {
+    "action": "Effacer toutes les données",
+    "title": "Effacer toutes les données ?",
+    "body": "Tous vos enregistrements de prière et vos réglages sur cet appareil seront définitivement effacés. Cette action est irréversible. Vous pouvez d’abord faire une sauvegarde dans Données et confidentialité.",
+    "wait": "Effacer ({{seconds}})",
+    "confirm": "Effacer",
+    "failed": "Les données n’ont pas pu être effacées. Réessayez."
   }
 }

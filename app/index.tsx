@@ -9,7 +9,7 @@ import {
   clockTime,
   kildimButtonState,
 } from '../src/components/home-text';
-import { FitBox } from '../src/components/fit';
+import { FitBox, useFit } from '../src/components/fit';
 import { DIAL_ASPECT, PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
@@ -43,6 +43,7 @@ export default function Home() {
 function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   const { t, i18n } = useTranslation();
   const now = useNow();
+  const { compact } = useFit();
   const { schedule, settings, records } = app;
   const language = i18n.language;
   const today = schedule.today(now);
@@ -81,7 +82,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
         />
       )}
       {/* The dial takes the height left over, so the screen never scrolls. */}
-      <FitBox aspect={DIAL_ASPECT} minHeight={160}>
+      <FitBox aspect={DIAL_ASPECT} minHeight={160} grow={3} align="top">
         {(width) => (
           <PrayerDial
             width={width}
@@ -107,19 +108,34 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
         recorded={todayRecords.prayers}
         onToggle={(prayer) => records.toggle(today, prayer).catch(ignore)}
       />
-      <Button
-        label={button.label}
-        disabled={button.disabled}
-        onPress={() => {
-          if (period.kind === 'prayer')
-            records.mark(period.date, period.prayer).catch(ignore);
-        }}
-      />
+      {/* Room around Kıldım and above the tab bar, so the button has the
+          focus (owner feedback 2026-11-30); the dial gives up the height. */}
+      <View style={compact ? styles.actionCompact : styles.action}>
+        <Button
+          label={button.label}
+          disabled={button.disabled}
+          onPress={() => {
+            if (period.kind === 'prayer')
+              records.mark(period.date, period.prayer).catch(ignore);
+          }}
+        />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  // Takes a share of the leftover height with Kıldım in its middle.
+  action: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: tokens.spacing.lg,
+  },
+  actionCompact: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: tokens.spacing.sm,
+  },
   centre: { alignItems: 'center', gap: 5 },
   title: {
     color: tokens.colors.primary,

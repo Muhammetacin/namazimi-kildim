@@ -5,11 +5,22 @@ type Props = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
+  /** `danger`: red, for a destructive action. */
+  tone?: 'primary' | 'danger';
 };
 
-export function Button({ label, onPress, disabled = false }: Props) {
+export function Button({
+  label,
+  onPress,
+  disabled = false,
+  tone = 'primary',
+}: Props) {
   const labelStyle = [styles.label, disabled && styles.disabledLabel];
-  const buttonStyle = [styles.button, disabled && styles.disabled];
+  const buttonStyle = [
+    styles.button,
+    tone === 'danger' && styles.danger,
+    disabled && styles.disabled,
+  ];
 
   return (
     <Pressable
@@ -34,6 +45,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  danger: { backgroundColor: tokens.colors.danger },
   disabled: { backgroundColor: tokens.colors.inactive },
   pressed: { opacity: 0.85 },
   label: {

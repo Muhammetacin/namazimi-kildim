@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Hold your phone upright",
     "body": "Namazımı Kıldım! works in portrait."
+  },
+  "reset": {
+    "action": "Delete all data",
+    "title": "Delete all data?",
+    "body": "All your prayer records and settings on this device will be deleted permanently. This cannot be undone. You can make a backup first under Data and privacy.",
+    "wait": "Delete ({{seconds}})",
+    "confirm": "Delete",
+    "failed": "The data could not be deleted. Try again."
   }
 }

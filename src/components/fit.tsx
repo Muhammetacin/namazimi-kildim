@@ -37,11 +37,17 @@ export function FitBox({
   aspect,
   minHeight = 0,
   maxWidth = Number.POSITIVE_INFINITY,
+  grow = 1,
+  align = 'centre',
   children,
 }: {
   aspect: number;
   minHeight?: number;
   maxWidth?: number;
+  /** Share of the leftover height compared with other growing parts. */
+  grow?: number;
+  /** `top`: the child sits at the top of the box instead of the middle. */
+  align?: 'centre' | 'top';
   children: (width: number) => ReactNode;
 }) {
   const [box, setBox] = useState<{ width: number; height: number } | null>(
@@ -59,10 +65,16 @@ export function FitBox({
     ? Math.floor(Math.min(box.width, box.height * aspect, maxWidth))
     : Math.min(FALLBACK_WIDTH, maxWidth);
   return (
-    <View style={[styles.box, { minHeight }]} onLayout={onLayout}>
+    <View
+      style={[styles.box, { minHeight, flexGrow: grow }]}
+      onLayout={onLayout}
+    >
       {/* Absolute, so the child never makes the box taller than the room
           the layout gave it (native layout would otherwise grow the box). */}
-      <View style={styles.centre} pointerEvents="box-none">
+      <View
+        style={[styles.centre, align === 'top' && styles.top]}
+        pointerEvents="box-none"
+      >
         {width > 0 ? children(width) : null}
       </View>
     </View>
@@ -88,6 +100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  top: { justifyContent: 'flex-start' },
   spacer: { flexGrow: 1 },
   list: { flexGrow: 1, flexShrink: 1, flexBasis: 0, overflow: 'hidden' },
 });

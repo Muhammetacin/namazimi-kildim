@@ -203,3 +203,13 @@ Not covered by any job:
 - Very large system text (e.g. 200 %): scrolling is the accepted fallback; checked on a device (NK-076).
 - Rare states with an extra message (GPS denied, import confirmation) on the smallest windows.
 - Windows smaller than 320 × 560 pt (e.g. a phone browser with both toolbars on an iPhone SE): checked on a device.
+
+## Delete all data (2026-11-30)
+
+| Check                                                                                                                                    | Where                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `clearAll` deletes records, settings and onboarding in one step; storage stays usable and empty after reopening                          | Jest storage contract: memory, SQLite (sql.js), IndexedDB (fake-indexeddb) |
+| "Sil" is disabled during the 5-second countdown; cancel keeps everything; after the countdown everything is deleted and onboarding opens | Jest (fake timers)                                                         |
+| No reminder stays scheduled after deleting                                                                                               | Jest (fake notifications)                                                  |
+
+Not covered by any job: deleting on a real device (expo-sqlite) and in Safari: owner device test NK-076.

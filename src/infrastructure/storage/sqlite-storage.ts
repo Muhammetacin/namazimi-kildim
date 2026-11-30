@@ -215,6 +215,14 @@ export async function openSqliteStorage(
     writeSettings: (settings) => writePreference(SETTINGS_KEY, settings),
     readOnboarding: () => readPreference(ONBOARDING_KEY),
     writeOnboarding: (state) => writePreference(ONBOARDING_KEY, state),
+    clearAll: () =>
+      guard(() =>
+        // One transaction: everything is gone, or nothing is.
+        db.withExclusiveTransactionAsync(async (txn) => {
+          await txn.runAsync(`DELETE FROM ${RECORDS_TABLE}`, []);
+          await txn.runAsync(`DELETE FROM ${PREFERENCES_TABLE}`, []);
+        }),
+      ),
     async persistence() {
       return 'persistent';
     },

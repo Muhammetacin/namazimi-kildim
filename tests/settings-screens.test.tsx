@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -491,6 +492,61 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     fireEvent.press(await screen.findByLabelText('Deutsch'));
     expect(await screen.findByText('Allgemein')).toBeTruthy();
     expect(backend.preferences.get('onboarding')).toEqual({ completed: true });
+  });
+
+  test('Tüm verileri sil: 5-second countdown, cancel keeps everything', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', { completed: true });
+    backend.records.set('2026-11-28|fajr', {
+      date: '2026-11-28',
+      prayer: 'fajr',
+      recordedAt: '2026-11-28T06:30:00.000Z',
+    });
+    renderWith(<SettingsGeneral />, backend);
+    const action = await screen.findByText('Tüm verileri sil');
+    jest.useFakeTimers();
+    try {
+      fireEvent.press(action);
+      expect(screen.getByText('Tüm veriler silinsin mi?')).toBeTruthy();
+      const button = screen.getByRole('button', { name: 'Sil (5)' });
+      expect(button.props.accessibilityState).toMatchObject({ disabled: true });
+      fireEvent.press(button);
+      act(() => jest.advanceTimersByTime(4000));
+      expect(screen.getByText('Sil (1)')).toBeTruthy();
+      fireEvent.press(screen.getByText('Vazgeç'));
+    } finally {
+      jest.useRealTimers();
+    }
+    expect(backend.records.size).toBe(1);
+    expect(backend.preferences.get('onboarding')).toEqual({ completed: true });
+  });
+
+  test('Tüm verileri sil: after 5 seconds everything is deleted and onboarding opens', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', { completed: true });
+    backend.preferences.set('settings', { timeFormat: '12h' });
+    backend.records.set('2026-11-28|fajr', {
+      date: '2026-11-28',
+      prayer: 'fajr',
+      recordedAt: '2026-11-28T06:30:00.000Z',
+    });
+    renderWith(<SettingsGeneral />, backend);
+    const action = await screen.findByText('Tüm verileri sil');
+    jest.useFakeTimers();
+    try {
+      fireEvent.press(action);
+      act(() => jest.advanceTimersByTime(5000));
+    } finally {
+      jest.useRealTimers();
+    }
+    const button = screen.getByRole('button', { name: 'Sil' });
+    expect(button.props.accessibilityState).toMatchObject({ disabled: false });
+    fireEvent.press(button);
+    await waitFor(() =>
+      expect(mockRouter.replace).toHaveBeenCalledWith('/onboarding'),
+    );
+    expect(backend.records.size).toBe(0);
+    expect(backend.preferences.size).toBe(0);
   });
 
   test('labels next to selects never wrap', async () => {
