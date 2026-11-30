@@ -34,6 +34,7 @@ export function DateNavigator({
         accessibilityRole="button"
         accessibilityLabel={t(days < 0 ? 'times.previousDay' : 'times.nextDay')}
         accessibilityState={{ disabled: !enabled }}
+        aria-disabled={!enabled}
         disabled={!enabled}
         onPress={() => onStep(days)}
         style={[styles.arrow, !enabled && styles.disabled]}

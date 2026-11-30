@@ -9,3 +9,5 @@ coverage/
 /ios/
 playwright-report/
 test-results/
+__pycache__/
+maestro/maestro-*.png

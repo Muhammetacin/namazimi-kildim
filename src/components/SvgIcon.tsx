@@ -14,6 +14,7 @@ const shapes = {
   moon: { paths: ['M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'], circles: [] },
   bell: { paths: ['M5 17h14l-2-4V8a5 5 0 0 0-10 0v5ZM10 20h4'], circles: [] },
   search: { paths: ['m20 20-3.5-3.5'], circles: [[11, 11, 7]] },
+  chevron: { paths: ['m9 5 7 7-7 7'], circles: [] },
 } as const;
 
 export type SvgIconName = keyof typeof shapes;

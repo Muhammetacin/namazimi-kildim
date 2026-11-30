@@ -15,6 +15,8 @@ export function Toggle({ value, onChange, label, disabled = false }: Props) {
       accessibilityRole="switch"
       accessibilityLabel={label}
       accessibilityState={{ checked: value, disabled }}
+      aria-checked={value}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={() => onChange(!value)}
       style={styles.target}

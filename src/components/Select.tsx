@@ -53,7 +53,14 @@ export function Select<T extends string>({
         <Text numberOfLines={1} style={styles.value}>
           {current.label}
         </Text>
-        <Text style={styles.caret}>▾</Text>
+        <Text
+          style={styles.caret}
+          importantForAccessibility="no"
+          accessibilityElementsHidden
+          aria-hidden
+        >
+          ▾
+        </Text>
       </Pressable>
       <Modal
         visible={open}
@@ -78,6 +85,7 @@ export function Select<T extends string>({
                     key={option.value}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: selected }}
+                    aria-checked={selected}
                     accessibilityLabel={option.label}
                     onPress={() => {
                       setOpen(false);
@@ -87,7 +95,14 @@ export function Select<T extends string>({
                   >
                     {option.icon}
                     <Text style={styles.optionLabel}>{option.label}</Text>
-                    <Text style={styles.radio}>{selected ? '●' : '○'}</Text>
+                    <Text
+                      style={styles.radio}
+                      importantForAccessibility="no"
+                      accessibilityElementsHidden
+                      aria-hidden
+                    >
+                      {selected ? '●' : '○'}
+                    </Text>
                   </Pressable>
                 );
               })}

@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Namazımı Kıldım!",
+    "NSLocationWhenInUseUsageDescription": "Your location is used once to calculate prayer times for where you are. It is not stored or shared."
+  },
+  "android": {}
+}

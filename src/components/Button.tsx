@@ -15,6 +15,7 @@ export function Button({ label, onPress, disabled = false }: Props) {
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [...buttonStyle, pressed && styles.pressed]}

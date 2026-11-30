@@ -35,6 +35,13 @@ test('starts offline after the first visit, with its data', async ({
   // City search works offline: the dataset is part of the precache.
   await page.goto('onboarding/konum');
   await page.getByLabel('Search city or country').fill('Istanbul');
-  await expect(page.getByLabel(/^Istanbul, /).first()).toBeVisible();
+  await expect(
+    page.getByRole('radio', { name: /^Istanbul, / }).first(),
+  ).toBeVisible();
+  // The privacy policy stays its own page, also offline.
+  await page.goto('privacy/');
+  await expect(
+    page.getByRole('heading', { name: 'Privacy Policy' }),
+  ).toBeVisible();
   await context.setOffline(false);
 });

@@ -8,3 +8,4 @@ ios
 docs/design
 src/infrastructure/cities/cities-data.ts
 src/infrastructure/cities/country-names.ts
+public/privacy/index.html

@@ -19,6 +19,8 @@ export function TrackingSquare({
       accessibilityRole="checkbox"
       accessibilityLabel={label}
       accessibilityState={{ checked: recorded, disabled }}
+      aria-checked={recorded}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={styles.target}

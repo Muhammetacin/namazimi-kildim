@@ -172,7 +172,8 @@
       "newerVersion": "Cette sauvegarde provient d'une version plus récente de l'app. Mets d'abord l'app à jour.",
       "failed": "L'import n'a pas pu être terminé. Les enregistrements déjà ajoutés sont conservés ; tu peux réessayer."
     },
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "privacyPolicy": "Politique de confidentialité"
   },
   "onboarding": {
     "steps": {

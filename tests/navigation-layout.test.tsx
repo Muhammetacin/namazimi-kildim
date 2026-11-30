@@ -1,4 +1,5 @@
-import { StyleSheet } from 'react-native';
+import { render, screen } from '@testing-library/react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 import { appTabs } from '../src/components/AppTabs';
 import { testI18n } from './support/i18n';
 import { Screen } from '../src/components/Screen';
@@ -30,12 +31,18 @@ test('exposes the three approved primary tab destinations', () => {
 });
 
 test('uses a scrolling screen with a bounded flexible content width', () => {
-  const screen = Screen({ children: null });
-  const scroll = screen.props.children;
-  const scrollStyle = StyleSheet.flatten(scroll.props.contentContainerStyle);
-  expect(scrollStyle.flexGrow).toBe(1);
-  const content = scroll.props.children;
-  expect(StyleSheet.flatten(content.props.style)).toMatchObject({
+  render(
+    <Screen>
+      <Text>x</Text>
+    </Screen>,
+  );
+  const scroll = screen.UNSAFE_getByType(ScrollView);
+  expect(StyleSheet.flatten(scroll.props.contentContainerStyle).flexGrow).toBe(
+    1,
+  );
+  expect(
+    StyleSheet.flatten(screen.getByText('x').parent!.parent!.props.style),
+  ).toMatchObject({
     width: '100%',
     maxWidth: tokens.contentWidth,
   });

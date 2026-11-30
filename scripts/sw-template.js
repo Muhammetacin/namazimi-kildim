@@ -40,12 +40,18 @@ self.addEventListener('fetch', (event) => {
   // Every page of the app is the same shell: offline deep links work and the
   // shell always matches the cached scripts of this version.
   if (request.mode === 'navigate') {
+    // Static pages of their own (the privacy policy) are served as they are.
+    const own =
+      url.pathname.endsWith('/') && url.pathname !== BASE
+        ? `${url.pathname}index.html`
+        : null;
     event.respondWith(
-      caches
-        .open(CACHE)
-        .then((cache) =>
-          cache.match(BASE).then((shell) => shell || fetch(request)),
-        ),
+      caches.open(CACHE).then(async (cache) => {
+        const page = own && (await cache.match(own));
+        if (page) return page;
+        if (own) return fetch(request).catch(() => cache.match(BASE));
+        return (await cache.match(BASE)) || fetch(request);
+      }),
     );
     return;
   }

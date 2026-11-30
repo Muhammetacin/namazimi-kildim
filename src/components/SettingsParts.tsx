@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -8,7 +9,7 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
-import { chevrons, useLayoutRtl } from './direction';
+import { Chevron } from './Chevron';
 
 /** Uppercase section heading ("KONUM") with even spacing (v1.3). */
 export function SectionHeading({ children }: { children: string }) {
@@ -67,11 +68,18 @@ export function LinkRow({
   detail?: string;
   onPress: () => void;
 }) {
-  const arrow = chevrons(useLayoutRtl()).forward;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={detail ? `${label}, ${detail}` : label}
+      // Native screen readers get one combined label. On the web the name
+      // comes from the visible text (axe: label-content-name-mismatch).
+      accessibilityLabel={
+        Platform.OS === 'web'
+          ? undefined
+          : detail
+            ? `${label}, ${detail}`
+            : label
+      }
       onPress={onPress}
       style={styles.row}
     >
@@ -79,7 +87,7 @@ export function LinkRow({
         <Text style={styles.label}>{label}</Text>
         {detail ? <Text style={styles.detail}>{detail}</Text> : null}
       </View>
-      <Text style={styles.arrow}>{arrow}</Text>
+      <Chevron />
     </Pressable>
   );
 }
@@ -99,11 +107,19 @@ export function RadioRow({
       accessibilityRole="radio"
       accessibilityLabel={label}
       accessibilityState={{ checked: selected }}
+      aria-checked={selected}
       onPress={onPress}
       style={styles.row}
     >
       <Text style={[styles.label, styles.text]}>{label}</Text>
-      <Text style={styles.radio}>{selected ? '●' : '○'}</Text>
+      <Text
+        style={styles.radio}
+        importantForAccessibility="no"
+        accessibilityElementsHidden
+        aria-hidden
+      >
+        {selected ? '●' : '○'}
+      </Text>
     </Pressable>
   );
 }
@@ -136,6 +152,5 @@ const styles = StyleSheet.create({
   stackedControl: { alignSelf: 'stretch' },
   label: { color: tokens.colors.text, fontSize: 15 },
   detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  arrow: { color: tokens.colors.muted, fontSize: 22, paddingHorizontal: 8 },
   radio: { color: tokens.colors.primary, fontSize: 16, paddingHorizontal: 8 },
 });

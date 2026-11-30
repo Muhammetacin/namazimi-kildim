@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Runs the Maestro flows (NK-066) against the installed app on the booted
+# emulator/simulator and prints the screenshots into the job log.
+# Usage: bash scripts/maestro.sh android|ios
+set -euo pipefail
+platform=$1
+export PATH="$HOME/.maestro/bin:$PATH"
+export MAESTRO_CLI_NO_ANALYTICS=1
+mkdir -p /tmp/maestro
+cd /tmp/maestro
+status=0
+maestro test --format junit --output "/tmp/maestro/report-$platform.xml" \
+  "$OLDPWD/maestro/onboarding.yaml" "$OLDPWD/maestro/record.yaml" || status=$?
+# Screenshots land in the working directory or next to the flows,
+# depending on the Maestro version.
+for file in /tmp/maestro/maestro-*.png "$OLDPWD"/maestro/maestro-*.png; do
+  [[ -f "$file" ]] && mv "$file" "/tmp/maestro/$(basename "$file" .png)-$platform.png"
+done
+bash "$OLDPWD/scripts/print-png.sh" /tmp/maestro/*-"$platform".png
+exit "$status"

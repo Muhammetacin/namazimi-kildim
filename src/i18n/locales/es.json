@@ -172,7 +172,8 @@
       "newerVersion": "Esta copia es de una versión más reciente de la app. Actualiza primero la app.",
       "failed": "No se ha podido completar la importación. Los registros ya añadidos se conservan; puedes volver a intentarlo."
     },
-    "version": "Versión {{version}}"
+    "version": "Versión {{version}}",
+    "privacyPolicy": "Política de privacidad"
   },
   "onboarding": {
     "steps": {

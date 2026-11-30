@@ -24,9 +24,12 @@ export function LanguageFlag({ countryCode, label, size = 22 }: Props) {
   const code = countryCode.toUpperCase();
   return (
     <View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={label}
+      // Without a label the flag is decoration (the card names the language).
+      accessible={Boolean(label)}
+      accessibilityRole={label ? 'image' : undefined}
+      accessibilityLabel={label || undefined}
+      aria-hidden={!label}
+      importantForAccessibility={label ? 'auto' : 'no-hide-descendants'}
       style={{
         width: size,
         height: (size * 2) / 3,
