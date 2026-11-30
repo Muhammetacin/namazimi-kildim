@@ -59,8 +59,10 @@ test('a day: Kıldım, times, tracking, day detail and 12-hour clock', async ({
   await page.goto('ayarlar');
   await page.getByLabel('Saat biçimi: 24 saat').click();
   await page.getByRole('radio', { name: '12 saat' }).click();
+  await expect(page.getByLabel('Saat biçimi: 12 saat')).toBeVisible();
   await page.goto('vakitler');
-  await expect(page.getByText(/\d{1,2}:\d{2} PM/).first()).toBeVisible();
+  // \s: newer ICU puts a narrow no-break space (U+202F) before "PM".
+  await expect(page.getByText(/\d{1,2}:\d{2}\s?PM/).first()).toBeVisible();
 });
 
 test('no future records: tomorrow can be viewed but not marked', async ({

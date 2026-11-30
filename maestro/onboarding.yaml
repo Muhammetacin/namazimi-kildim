@@ -15,7 +15,9 @@ name: Onboarding
 - assertVisible: 'Neredesin\?'
 - tapOn: 'Şehir veya ülke ara'
 - inputText: 'Gent'
-- hideKeyboard
+# Enter submits the search field, which closes the keyboard on both
+# platforms (hideKeyboard is not reliable on iOS).
+- pressKey: Enter
 - tapOn: 'Gent, Belçika.*'
 - assertVisible: '.*Seçili konum.*'
 - tapOn: 'Devam et →'
