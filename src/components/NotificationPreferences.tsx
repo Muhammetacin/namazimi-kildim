@@ -174,14 +174,18 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
         </View>
       ) : (
         <>
-          <Button
-            label={
-              mode === 'settings'
-                ? t('notifications.done')
-                : t('onboarding.ready')
-            }
-            onPress={onDone}
-          />
+          {/* From Ayarlar on short windows the back arrow is enough: the
+              Android permission rows need the room. */}
+          {!(compact && mode === 'settings') && (
+            <Button
+              label={
+                mode === 'settings'
+                  ? t('notifications.done')
+                  : t('onboarding.ready')
+              }
+              onPress={onDone}
+            />
+          )}
           {mode === 'onboarding' && onSkip && (
             <TextButton label={t('onboarding.skip')} onPress={onSkip} />
           )}
