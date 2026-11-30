@@ -1,4 +1,7 @@
 {
-  "CFBundleDisplayName": "Namazımı Kıldım!",
-  "NSLocationWhenInUseUsageDescription": "Tu ubicación se usa una vez para calcular los horarios de oración de tu lugar. No se guarda ni se comparte."
+  "ios": {
+    "CFBundleDisplayName": "Namazımı Kıldım!",
+    "NSLocationWhenInUseUsageDescription": "Tu ubicación se usa una vez para calcular los horarios de oración de tu lugar. No se guarda ni se comparte."
+  },
+  "android": {}
 }

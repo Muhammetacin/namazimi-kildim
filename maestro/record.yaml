@@ -5,7 +5,7 @@ appId: com.namazimikildim.app
 name: Record and track
 ---
 - launchApp
-- tapOn: 'Vakitler'
+- tapOn: 'Vakitler.*'
 - assertVisible: 'Namaz Vakitleri'
 - tapOn: 'Önceki gün'
 - tapOn: 'Sabah, .*'
@@ -16,12 +16,12 @@ name: Record and track
 # Kept after closing the app (local database).
 - stopApp
 - launchApp
-- tapOn: 'Vakitler'
+- tapOn: 'Vakitler.*'
 - tapOn: 'Önceki gün'
 - assertVisible:
     text: 'Sabah, .*'
     checked: true
-- tapOn: 'Takip'
+- tapOn: 'Takip.*'
 - assertVisible: 'Namaz Takibi'
 - tapOn: 'Yıl'
 - assertVisible: 'Bu yıl kılınan: 1 Namaz'

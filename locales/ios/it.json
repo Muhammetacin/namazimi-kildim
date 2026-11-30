@@ -1,4 +1,7 @@
 {
-  "CFBundleDisplayName": "Namazımı Kıldım!",
-  "NSLocationWhenInUseUsageDescription": "La tua posizione viene usata una volta per calcolare gli orari di preghiera del tuo luogo. Non viene salvata né condivisa."
+  "ios": {
+    "CFBundleDisplayName": "Namazımı Kıldım!",
+    "NSLocationWhenInUseUsageDescription": "La tua posizione viene usata una volta per calcolare gli orari di preghiera del tuo luogo. Non viene salvata né condivisa."
+  },
+  "android": {}
 }

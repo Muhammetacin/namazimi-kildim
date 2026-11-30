@@ -1,4 +1,7 @@
 {
-  "CFBundleDisplayName": "Namazımı Kıldım!",
-  "NSLocationWhenInUseUsageDescription": "يُستخدم موقعك مرة واحدة لحساب مواقيت الصلاة في مكانك. لا يُحفظ ولا يُشارك."
+  "ios": {
+    "CFBundleDisplayName": "Namazımı Kıldım!",
+    "NSLocationWhenInUseUsageDescription": "يُستخدم موقعك مرة واحدة لحساب مواقيت الصلاة في مكانك. لا يُحفظ ولا يُشارك."
+  },
+  "android": {}
 }

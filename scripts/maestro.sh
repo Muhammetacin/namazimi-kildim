@@ -11,7 +11,9 @@ cd /tmp/maestro
 status=0
 maestro test --format junit --output "/tmp/maestro/report-$platform.xml" \
   "$OLDPWD/maestro/onboarding.yaml" "$OLDPWD/maestro/record.yaml" || status=$?
-for file in /tmp/maestro/*.png; do
+# Screenshots land in the working directory or next to the flows,
+# depending on the Maestro version.
+for file in /tmp/maestro/maestro-*.png "$OLDPWD"/maestro/maestro-*.png; do
   [[ -f "$file" ]] && mv "$file" "/tmp/maestro/$(basename "$file" .png)-$platform.png"
 done
 bash "$OLDPWD/scripts/print-png.sh" /tmp/maestro/*-"$platform".png
