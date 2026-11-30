@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { NARROW_WIDTH } from './SettingsParts';
 import { useFit } from './fit';
+import { useLayoutRtl } from './direction';
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -41,6 +42,9 @@ export function Select<T extends string>({
   // On narrow phones the row stacks and the select takes the full width.
   const narrow = useWindowDimensions().width < NARROW_WIDTH;
   const { compact } = useFit();
+  // An option in another script (العربية in a Turkish list) follows the
+  // list's direction, not its own (QA 2026-12-01).
+  const align = useLayoutRtl() ? 'right' : 'left';
   const current = options.find((o) => o.value === value) ?? options[0];
   return (
     <>
@@ -52,7 +56,8 @@ export function Select<T extends string>({
         style={[styles.box, narrow && styles.fill]}
       >
         {current.icon}
-        <Text numberOfLines={1} style={styles.value}>
+        {/* Two lines, so long values ("Maliki/Şafii/Hanbeli") stay readable. */}
+        <Text numberOfLines={2} style={styles.value}>
           {current.label}
         </Text>
         <Text
@@ -97,7 +102,9 @@ export function Select<T extends string>({
                     style={styles.option}
                   >
                     {option.icon}
-                    <Text style={styles.optionLabel}>{option.label}</Text>
+                    <Text style={[styles.optionLabel, { textAlign: align }]}>
+                      {option.label}
+                    </Text>
                     <Text
                       style={styles.radio}
                       importantForAccessibility="no"

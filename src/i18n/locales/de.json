@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} Gebete eingetragen, {{complete}} Tage mit allen fünf Gebeten. Tippe auf einen Monatsnamen, um seine Tage zu sehen.",
-    "openMonth": "{{month}} öffnen"
+    "openMonth": "{{month}} öffnen",
+    "previous": {
+      "week": "Vorherige Woche",
+      "month": "Vorheriger Monat",
+      "year": "Vorheriges Jahr"
+    },
+    "next": {
+      "week": "Nächste Woche",
+      "month": "Nächster Monat",
+      "year": "Nächstes Jahr"
+    }
   },
   "settings": {
     "title": "Einstellungen",

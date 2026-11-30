@@ -52,7 +52,7 @@ export function SettingRow({
       ]}
     >
       <View style={stacked ? styles.stackedText : styles.text}>
-        <Text style={styles.label} numberOfLines={children ? 1 : undefined}>
+        <Text style={styles.label} numberOfLines={children ? 2 : undefined}>
           {label}
         </Text>
         {detail ? <Text style={styles.detail}>{detail}</Text> : null}

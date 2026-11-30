@@ -2,7 +2,9 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { ArrowButton } from '../../src/components/ArrowButton';
 import { EmptyState } from '../../src/components/EmptyState';
+import { useFit } from '../../src/components/fit';
 import { HeatGrid } from '../../src/components/HeatGrid';
 import { HeatLegend } from '../../src/components/HeatLegend';
 import {
@@ -10,13 +12,18 @@ import {
   leadingBlanks,
   periodLabel,
   periodOf,
+  stepPeriod,
   type PeriodKind,
 } from '../../src/components/heatmap';
 import { Screen } from '../../src/components/Screen';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { SegmentedControl } from '../../src/components/SegmentedControl';
 import { YearHeatmap } from '../../src/components/YearHeatmap';
-import { formatLocalDate, type LocalDate } from '../../src/domain/local-date';
+import {
+  compareLocalDates,
+  formatLocalDate,
+  type LocalDate,
+} from '../../src/domain/local-date';
 import { periodStats } from '../../src/domain/statistics';
 import {
   useApp,
@@ -52,7 +59,8 @@ function TrackingScreen({
   const now = useNow();
   const today = app.schedule.today(now);
   // Six month rows must leave the totals visible on short phones.
-  const monthCell = useWindowDimensions().height < 760 ? 28 : 40;
+  const monthCell = useWindowDimensions().height < 760 ? 26 : 40;
+  const { compact } = useFit();
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
   const period = periodOf(view.kind, view.anchor ?? today);
@@ -78,13 +86,32 @@ function TrackingScreen({
         value={view.kind}
         onChange={(kind) => setView({ kind, anchor: null })}
       />
+      {/* ‹ period › : browse earlier weeks, months and years (owner
+          feedback 2026-12-01); the future cannot be opened. */}
       <View style={styles.row}>
-        <Text style={styles.bold}>{periodLabel(t, period)}</Text>
-        {view.kind === 'year' && (
-          <Text style={styles.muted}>
-            {t('tracking.yearDays', { count: datesOf(period).length })}
-          </Text>
-        )}
+        <ArrowButton
+          direction="previous"
+          label={t(`tracking.previous.${view.kind}`)}
+          onPress={() =>
+            setView({ kind: view.kind, anchor: stepPeriod(period, -1) })
+          }
+        />
+        <View style={styles.period} accessible accessibilityRole="text">
+          <Text style={styles.bold}>{periodLabel(t, period)}</Text>
+          {view.kind === 'year' && (
+            <Text style={styles.muted}>
+              {t('tracking.yearDays', { count: datesOf(period).length })}
+            </Text>
+          )}
+        </View>
+        <ArrowButton
+          direction="next"
+          label={t(`tracking.next.${view.kind}`)}
+          disabled={compareLocalDates(period.to, today) >= 0}
+          onPress={() =>
+            setView({ kind: view.kind, anchor: stepPeriod(period, 1) })
+          }
+        />
       </View>
       {status === 'error' && <EmptyState title={t('tracking.empty')} />}
       {status !== 'error' && view.kind === 'year' && (
@@ -127,7 +154,9 @@ function TrackingScreen({
           unit={t('tracking.completeUnit')}
         />
       </View>
-      <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
+      {!compact && (
+        <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
+      )}
     </Screen>
   );
 }
@@ -161,6 +190,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: tokens.spacing.sm,
   },
+  period: { flex: 1, alignItems: 'center' },
   bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },

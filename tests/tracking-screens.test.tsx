@@ -149,6 +149,23 @@ describe('Takip screen', () => {
     expect(screen.queryByTestId('heat-2026-11-30')).toBeNull();
   });
 
+  test('‹ › browse months, weeks and years; the future stays closed', async () => {
+    renderApp(<Tracking />);
+    expect(await screen.findByText('Kasım 2026')).toBeTruthy();
+    const next = screen.getByLabelText('Sonraki ay');
+    expect(next.props.accessibilityState).toMatchObject({ disabled: true });
+    fireEvent.press(screen.getByLabelText('Önceki ay'));
+    expect(await screen.findByText('Ekim 2026')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Sonraki ay'));
+    expect(await screen.findByText('Kasım 2026')).toBeTruthy();
+    fireEvent.press(screen.getByRole('tab', { name: 'Hafta' }));
+    fireEvent.press(await screen.findByLabelText('Önceki hafta'));
+    expect(await screen.findByText('16–22 Kasım')).toBeTruthy();
+    fireEvent.press(screen.getByRole('tab', { name: 'Yıl' }));
+    fireEvent.press(await screen.findByLabelText('Önceki yıl'));
+    expect(await screen.findByText('2025')).toBeTruthy();
+  });
+
   test('year view: 365 days, summary for screen readers, month label opens month', async () => {
     const backend = createMemoryBackend();
     seed(backend, '2026-03-10', PRAYERS);

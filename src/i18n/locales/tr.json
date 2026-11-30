@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} namaz kılındı, {{complete}} gün beş vakit tamamlandı. Bir ayın günlerini görmek için ay adına dokun.",
-    "openMonth": "{{month}} ayını aç"
+    "openMonth": "{{month}} ayını aç",
+    "previous": {
+      "week": "Önceki hafta",
+      "month": "Önceki ay",
+      "year": "Önceki yıl"
+    },
+    "next": {
+      "week": "Sonraki hafta",
+      "month": "Sonraki ay",
+      "year": "Sonraki yıl"
+    }
   },
   "settings": {
     "title": "Ayarlar",

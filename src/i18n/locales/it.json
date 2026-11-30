@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} preghiere registrate, {{complete}} giorni con tutte e cinque le preghiere. Tocca il nome di un mese per vederne i giorni.",
-    "openMonth": "Apri {{month}}"
+    "openMonth": "Apri {{month}}",
+    "previous": {
+      "week": "Settimana precedente",
+      "month": "Mese precedente",
+      "year": "Anno precedente"
+    },
+    "next": {
+      "week": "Settimana successiva",
+      "month": "Mese successivo",
+      "year": "Anno successivo"
+    }
   },
   "settings": {
     "title": "Impostazioni",

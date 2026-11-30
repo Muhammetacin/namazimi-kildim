@@ -69,3 +69,6 @@ panel exist only in the prototype and are not part of the app.
 | Back button of sub-screens: a 28 pt drawn chevron instead of the small "‹" | 2026-11-30 | NK-048 |
 | Saat: content moved up; Kıldım sits in the middle of its own space, with room above the tab bar | 2026-11-30 | NK-033 |
 | Ayarlar → Genel: red "Tüm verileri sil"; a confirmation whose "Sil" works only after a 5-second countdown; deletes records and settings and restarts onboarding | 2026-11-30 | NK-048, NK-051 |
+| Takip: ‹ period › to browse earlier weeks, months and years (the future stays closed) | 2026-12-01 | NK-038, NK-039, NK-040 |
+| Tab bar: taller (64 pt, 62 on short windows) so labels are never cut; a line between the tabs | 2026-12-01 | NK-032 |
+| QA: arrows of date and period navigation are drawn chevrons; setting labels and select values may take two lines; city results measure each card; option labels follow the list direction | 2026-12-01 | NK-067 |

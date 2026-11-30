@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { chevrons, useLayoutRtl } from './direction';
+import { ArrowButton } from './ArrowButton';
 import type { LocalDate } from '../domain/local-date';
 import { formatLongDate, formatWeekday } from '../i18n/format';
 import { tokens } from '../theme/tokens';
@@ -26,25 +26,14 @@ export function DateNavigator({
   large = false,
 }: Props) {
   const { t } = useTranslation();
-  const arrows = chevrons(useLayoutRtl());
-  const arrow = (days: -1 | 1) => {
-    const enabled = days < 0 ? canPrevious : canNext;
-    return (
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t(days < 0 ? 'times.previousDay' : 'times.nextDay')}
-        accessibilityState={{ disabled: !enabled }}
-        aria-disabled={!enabled}
-        disabled={!enabled}
-        onPress={() => onStep(days)}
-        style={[styles.arrow, !enabled && styles.disabled]}
-      >
-        <Text style={styles.arrowText}>
-          {days < 0 ? arrows.back : arrows.forward}
-        </Text>
-      </Pressable>
-    );
-  };
+  const arrow = (days: -1 | 1) => (
+    <ArrowButton
+      direction={days < 0 ? 'previous' : 'next'}
+      label={t(days < 0 ? 'times.previousDay' : 'times.nextDay')}
+      disabled={days < 0 ? !canPrevious : !canNext}
+      onPress={() => onStep(days)}
+    />
+  );
   return (
     <View style={styles.row}>
       {arrow(-1)}
@@ -67,15 +56,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  arrow: {
-    minWidth: tokens.touchTarget,
-    minHeight: tokens.touchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  disabled: { opacity: 0.4 },
   large: { fontSize: 19 },
-  arrowText: { fontSize: 24, lineHeight: 28, color: tokens.colors.text },
   centre: { alignItems: 'center', flex: 1 },
   date: { color: tokens.colors.text, fontSize: 14, fontWeight: '600' },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },

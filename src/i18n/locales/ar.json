@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: سُجّلت {{prayed}} صلاة، و{{complete}} يومًا بالصلوات الخمس. اضغط على اسم شهر لرؤية أيامه.",
-    "openMonth": "فتح شهر {{month}}"
+    "openMonth": "فتح شهر {{month}}",
+    "previous": {
+      "week": "الأسبوع السابق",
+      "month": "الشهر السابق",
+      "year": "السنة السابقة"
+    },
+    "next": {
+      "week": "الأسبوع التالي",
+      "month": "الشهر التالي",
+      "year": "السنة التالية"
+    }
   },
   "settings": {
     "title": "الإعدادات",

@@ -9,7 +9,6 @@ import {
 } from '../src/application/data-transfer';
 import { createPrayerRecordRepository } from '../src/application/prayer-record-repository';
 import { createSettingsRepository } from '../src/application/settings-repository';
-import { chevrons } from '../src/components/direction';
 import { localDate } from '../src/domain/local-date';
 import { DEFAULT_SETTINGS } from '../src/domain/settings';
 import { createMemoryStorage } from '../src/infrastructure/storage/memory-storage';
@@ -108,9 +107,4 @@ test('invalid settings fields fall back to defaults; invalid records are counted
     records: [],
     invalid: 2,
   });
-});
-
-test('RTL: chevrons point in the reading direction', () => {
-  expect(chevrons(false)).toEqual({ back: '‹', forward: '›' });
-  expect(chevrons(true)).toEqual({ back: '›', forward: '‹' });
 });

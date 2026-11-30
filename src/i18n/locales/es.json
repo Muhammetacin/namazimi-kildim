@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} oraciones registradas, {{complete}} días con las cinco oraciones. Toca el nombre de un mes para ver sus días.",
-    "openMonth": "Abrir {{month}}"
+    "openMonth": "Abrir {{month}}",
+    "previous": {
+      "week": "Semana anterior",
+      "month": "Mes anterior",
+      "year": "Año anterior"
+    },
+    "next": {
+      "week": "Semana siguiente",
+      "month": "Mes siguiente",
+      "year": "Año siguiente"
+    }
   },
   "settings": {
     "title": "Ajustes",

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   StyleSheet,
   useWindowDimensions,
@@ -121,16 +121,30 @@ export function FitList<T>({
   more?: ReactNode;
 }) {
   const [height, setHeight] = useState<number | null>(null);
-  const [itemHeight, setItemHeight] = useState<number | null>(null);
-  const [moreHeight, setMoreHeight] = useState(0);
-  const fits = (room: number) =>
-    itemHeight ? Math.max(1, Math.floor((room + gap) / (itemHeight + gap))) : 1;
-  let count = items.length;
-  if (height !== null && itemHeight) {
-    count = Math.min(items.length, fits(height));
-    if (count < items.length && more)
-      count = Math.min(count, fits(height - moreHeight - gap));
-  } else if (height === null) count = Math.min(items.length, 3);
+  // Measured heights per shown item: titles can wrap to two lines.
+  const [heights, setHeights] = useState<Record<number, number>>({});
+  // New results: measure again (keep the typical height as a first guess).
+  useEffect(() => {
+    setHeights((current): Record<number, number> =>
+      current[0] ? { 0: current[0] } : {},
+    );
+  }, [items]);
+  // Room for the "more" line before it was measured (one or two lines).
+  const [moreHeight, setMoreHeight] = useState(36);
+  const typical = heights[0] ?? 64;
+  const sizeOf = (index: number) => heights[index] ?? typical;
+  let count = Math.min(items.length, 3);
+  if (height !== null) {
+    count = 0;
+    let used = 0;
+    for (let i = 0; i < items.length; i += 1) {
+      const next = used + (i > 0 ? gap : 0) + sizeOf(i);
+      const rest = i + 1 < items.length && more ? gap + moreHeight : 0;
+      if (next + rest > height && i > 0) break;
+      used = next;
+      count = i + 1;
+    }
+  }
   const shown = items.slice(0, count);
   return (
     <View
@@ -140,11 +154,14 @@ export function FitList<T>({
       {shown.map((item, index) => (
         <View
           key={index}
-          onLayout={
-            index === 0
-              ? (event) => setItemHeight(event.nativeEvent.layout.height)
-              : undefined
-          }
+          onLayout={(event) => {
+            const measured = event.nativeEvent.layout.height;
+            setHeights((current) =>
+              current[index] === measured
+                ? current
+                : { ...current, [index]: measured },
+            );
+          }}
         >
           {renderItem(item)}
         </View>

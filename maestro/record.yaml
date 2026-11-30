@@ -19,3 +19,10 @@ name: Record and track
 - tapOn: 'Yıl'
 - assertVisible: 'Bu yıl kılınan: 1 Namaz'
 - takeScreenshot: maestro-track
+# Screenshots for the visual check: Ayarlar and Genel.
+- tapOn: 'Ayarlar'
+- assertVisible: 'Genel.*'
+- takeScreenshot: maestro-settings
+- tapOn: 'Genel.*'
+- assertVisible: 'Tüm verileri sil'
+- takeScreenshot: maestro-general

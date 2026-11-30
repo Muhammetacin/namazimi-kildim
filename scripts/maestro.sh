@@ -13,8 +13,10 @@ maestro test --format junit --output "/tmp/maestro/report-$platform.xml" \
   "$OLDPWD/maestro/onboarding.yaml" "$OLDPWD/maestro/record.yaml" || status=$?
 # Screenshots land in the working directory or next to the flows,
 # depending on the Maestro version.
-for file in /tmp/maestro/maestro-*.png "$OLDPWD"/maestro/maestro-*.png; do
-  [[ -f "$file" ]] && mv "$file" "/tmp/maestro/$(basename "$file" .png)-$platform.png"
-done
+# Search the usual places (also ~/.maestro/tests), so they reach the log.
+while IFS= read -r file; do
+  mv "$file" "/tmp/maestro/$(basename "$file" .png)-$platform.png"
+done < <(find /tmp/maestro "$OLDPWD/maestro" "$HOME/.maestro" -name 'maestro-*.png' \
+  ! -name "*-android.png" ! -name "*-ios.png" 2>/dev/null)
 bash "$OLDPWD/scripts/print-png.sh" /tmp/maestro/*-"$platform".png
 exit "$status"

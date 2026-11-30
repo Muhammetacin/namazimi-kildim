@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} gebeden geregistreerd, {{complete}} dagen met alle vijf gebeden. Tik op een maandnaam om de dagen te zien.",
-    "openMonth": "{{month}} openen"
+    "openMonth": "{{month}} openen",
+    "previous": {
+      "week": "Vorige week",
+      "month": "Vorige maand",
+      "year": "Vorig jaar"
+    },
+    "next": {
+      "week": "Volgende week",
+      "month": "Volgende maand",
+      "year": "Volgend jaar"
+    }
   },
   "settings": {
     "title": "Instellingen",
