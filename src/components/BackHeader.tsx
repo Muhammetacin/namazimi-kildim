@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { useLayoutRtl } from './direction';
-import { Icon } from './Icon';
+import { SvgIcon } from './SvgIcon';
 
 type Props = { title: string; fallback: string };
 
@@ -22,7 +22,11 @@ export function BackHeader({ title, fallback }: Props) {
         }
         style={styles.button}
       >
-        <Icon name={rtl ? 'next' : 'back'} color={tokens.colors.text} />
+        {/* A drawn chevron at a visible size (owner feedback 2026-11-30);
+            it points left, or right in RTL. */}
+        <View style={rtl ? undefined : styles.mirror}>
+          <SvgIcon name="chevron" size={28} color={tokens.colors.text} />
+        </View>
       </Pressable>
       <Text accessibilityRole="header" style={styles.title}>
         {title}
@@ -44,5 +48,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  mirror: { transform: [{ scaleX: -1 }] },
   title: { color: tokens.colors.text, fontSize: 14, fontWeight: '700' },
 });

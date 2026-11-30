@@ -42,7 +42,8 @@ const styles = StyleSheet.create({
   square: {
     width: 28,
     height: 28,
-    borderRadius: tokens.radius.small,
+    // Round boxes (owner feedback 2026-11-30).
+    borderRadius: 14,
     backgroundColor: tokens.colors.inactive,
     alignItems: 'center',
     justifyContent: 'center',
