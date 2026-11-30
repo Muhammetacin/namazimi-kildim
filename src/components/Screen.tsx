@@ -29,6 +29,9 @@ export function Screen({ children }: { children: ReactNode }) {
   const focused = useScreenFocused();
   const root = useRef<View>(null);
   const fit = useFit();
+  // The scroll view's own height: the content is at least this tall, so
+  // FitBox and Spacer share out a definite height on every platform.
+  const [viewport, setViewport] = useState(0);
 
   // Web: tabs and stack screens stay mounted but hidden (aria-hidden). Make
   // a hidden screen inert, so the keyboard and screen readers cannot reach
@@ -46,7 +49,11 @@ export function Screen({ children }: { children: ReactNode }) {
         <ScrollView
           // The content fills the window; it scrolls only when it cannot
           // fit (very large text, tiny windows: owner decision 2026-11-30).
-          contentContainerStyle={[styles.scroll, { padding: fit.padding }]}
+          contentContainerStyle={[
+            styles.scroll,
+            { padding: fit.padding },
+            viewport > 0 && { minHeight: viewport },
+          ]}
           // A tap on a search result selects it at once, also while the
           // keyboard is open (otherwise the first tap only closes it).
           keyboardShouldPersistTaps="handled"

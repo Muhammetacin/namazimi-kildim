@@ -60,7 +60,11 @@ export function FitBox({
     : Math.min(FALLBACK_WIDTH, maxWidth);
   return (
     <View style={[styles.box, { minHeight }]} onLayout={onLayout}>
-      {width > 0 ? children(width) : null}
+      {/* Absolute, so the child never makes the box taller than the room
+          the layout gave it (native layout would otherwise grow the box). */}
+      <View style={styles.centre} pointerEvents="box-none">
+        {width > 0 ? children(width) : null}
+      </View>
     </View>
   );
 }
@@ -78,6 +82,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+  },
+  centre: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   spacer: { flexGrow: 1 },
   list: { flexGrow: 1, flexShrink: 1, flexBasis: 0, overflow: 'hidden' },

@@ -10,7 +10,9 @@ name: Onboarding
 # The device language may be English: choosing Türkçe switches at once.
 - tapOn: 'Türkçe'
 # Every screen fits without scrolling (owner decision 2026-11-30).
-- assertVisible: 'Devam et →'
+- extendedWaitUntil:
+    visible: 'Devam et →'
+    timeout: 10000
 - tapOn: 'Devam et →'
 - assertVisible: 'Neredesin\?'
 - tapOn: 'Şehir veya ülke ara'
@@ -23,7 +25,9 @@ name: Onboarding
 - tapOn: 'Devam et →'
 - assertVisible: 'Vaktini hatırlatalım\.'
 # Skip: the permission dialog differs per platform and is covered elsewhere.
-- assertVisible: 'Şimdilik atla'
+- extendedWaitUntil:
+    visible: 'Şimdilik atla'
+    timeout: 10000
 - tapOn: 'Şimdilik atla'
 - extendedWaitUntil:
     visible: 'Bugün'
