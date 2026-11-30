@@ -279,5 +279,13 @@
       "default": "Prayer reminders (default sound)",
       "silent": "Prayer reminders (silent)"
     }
+  },
+  "pwa": {
+    "updateReady": "A new version of the app is ready.",
+    "updateAction": "Reload",
+    "install": "Install the app",
+    "installDetail": "Open it from your home screen, also offline",
+    "iosInstall": "To install, tap the Share button in Safari and choose \"Add to Home Screen\".",
+    "section": "App"
   }
 }

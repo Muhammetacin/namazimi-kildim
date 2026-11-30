@@ -51,3 +51,5 @@ panel exist only in the prototype and are not part of the app.
 | Android: exact prayer reminders with the "Alarms & reminders" access (`SCHEDULE_EXACT_ALARM`), asked from Ayarlar | 2026-11-29 | NK-053 |
 | Web/PWA: no reminders (would need a push server); the app explains this                                   | 2026-11-29 | NK-057 |
 | "Hafif ses" is a soft chime made for the app; "Varsayılan" is the system sound                              | 2026-11-29 | NK-047, NK-054 |
+| Web hosting: GitHub Pages; Android test builds published as the pre-release "android-test"          | 2026-11-30 | NK-063 |
+| App icon: the welcome dial with a check mark on the paper colour (owner approval pending)            | 2026-11-30 | NK-075 |

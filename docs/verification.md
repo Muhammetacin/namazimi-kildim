@@ -148,3 +148,23 @@ Not covered by any job:
 - Reminders after more than 3 days without opening the app (no background refresh in the MVP).
 - Reboot: expo-notifications re-registers pending alarms on boot (`RECEIVE_BOOT_COMPLETED`); not tested in CI.
 - Play Console "Exact alarm" declaration: at store release.
+
+## Epic 09 coverage and gaps
+
+| Check                                                                                          | Where                                                        |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| First visit → onboarding → clock; SVG flags (not emoji)                                        | Playwright: Chromium, Firefox, WebKit (`e2e/web.spec.ts`)    |
+| Direct URLs, reload and deep links under the base path, as on GitHub Pages (404.html fallback) | Playwright, three browsers                                   |
+| Heatmap day tap → day detail; a record survives a reload (IndexedDB)                           | Playwright, three browsers                                   |
+| Manifest fields, icon sizes, apple-touch-icon reachable                                        | Playwright, three browsers                                   |
+| Offline start after one visit, on a deep link, with the data and the offline city search       | Playwright: Chromium, WebKit (Playwright Firefox runs no SW) |
+| Update flow: new version found, "Yenile", new version active, old cache deleted                | Playwright: Chromium                                         |
+| Web shows no reminder setup but the explanation                                                | Playwright, Jest                                             |
+| Update banner and install row (prompt, iOS steps, installed: nothing)                          | Jest                                                         |
+
+Not covered by any job:
+
+- Real Safari on iOS/macOS, installing to the home screen and Safari's 7-day storage deletion: owner device test NK-076 (WebKit in Playwright is Safari's engine, not Safari).
+- Chrome's install prompt (`beforeinstallprompt` does not fire in automation) and the installed PWA window.
+- Windows browsers (flags are SVG now, so the emoji problem no longer applies).
+- The first GitHub Pages deployment needs the one-time Pages setting (see [deploy.md](deploy.md)).

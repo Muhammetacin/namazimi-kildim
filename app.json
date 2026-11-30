@@ -22,7 +22,17 @@
         "expo-notifications",
         {
           "sounds": ["./assets/sounds/chime.wav"],
-          "color": "#086347"
+          "color": "#086347",
+          "icon": "./assets/images/adaptive-monochrome.png"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#F5EEE3",
+          "resizeMode": "contain"
         }
       ]
     ],
@@ -31,11 +41,22 @@
       "bundleIdentifier": "com.namazimikildim.app"
     },
     "android": {
-      "package": "com.namazimikildim.app"
+      "package": "com.namazimikildim.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-monochrome.png",
+        "backgroundColor": "#F5EEE3"
+      }
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "light",
+    "experiments": {
+      "baseUrl": "/namazimi-kildim"
     }
   }
 }

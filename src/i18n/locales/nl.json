@@ -279,5 +279,13 @@
       "default": "Gebedsherinneringen (standaardgeluid)",
       "silent": "Gebedsherinneringen (stil)"
     }
+  },
+  "pwa": {
+    "updateReady": "Er is een nieuwe versie van de app klaar.",
+    "updateAction": "Vernieuwen",
+    "install": "App installeren",
+    "installDetail": "Open hem vanaf je beginscherm, ook offline",
+    "iosInstall": "Tik in Safari op de Deel-knop en kies \"Zet op beginscherm\" om te installeren.",
+    "section": "App"
   }
 }

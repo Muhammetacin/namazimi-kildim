@@ -279,5 +279,13 @@
       "default": "Promemoria di preghiera (suono predefinito)",
       "silent": "Promemoria di preghiera (silenzioso)"
     }
+  },
+  "pwa": {
+    "updateReady": "È pronta una nuova versione dell'app.",
+    "updateAction": "Ricarica",
+    "install": "Installa l'app",
+    "installDetail": "Aprila dalla schermata Home, anche offline",
+    "iosInstall": "Per installarla, tocca il pulsante Condividi in Safari e scegli «Aggiungi alla schermata Home».",
+    "section": "App"
   }
 }

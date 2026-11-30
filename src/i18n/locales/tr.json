@@ -279,5 +279,13 @@
       "default": "Namaz hatırlatmaları (varsayılan ses)",
       "silent": "Namaz hatırlatmaları (sessiz)"
     }
+  },
+  "pwa": {
+    "updateReady": "Uygulamanın yeni sürümü hazır.",
+    "updateAction": "Yenile",
+    "install": "Uygulamayı yükle",
+    "installDetail": "Ana ekrandan aç, internetsiz de çalışsın",
+    "iosInstall": "Yüklemek için Safari'de Paylaş düğmesine dokun ve \"Ana Ekrana Ekle\"yi seç.",
+    "section": "Uygulama"
   }
 }
