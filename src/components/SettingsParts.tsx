@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { Chevron } from './Chevron';
+import { useFit } from './fit';
 
 /** Uppercase section heading ("KONUM") with even spacing (v1.3). */
 export function SectionHeading({ children }: { children: string }) {
@@ -40,9 +41,16 @@ export function SettingRow({
   children?: ReactNode;
 }) {
   const { width } = useWindowDimensions();
+  const { compact } = useFit();
   const stacked = select && width < NARROW_WIDTH;
   return (
-    <View style={[styles.row, stacked && styles.stacked]}>
+    <View
+      style={[
+        styles.row,
+        stacked && styles.stacked,
+        stacked && compact && styles.stackedCompact,
+      ]}
+    >
       <View style={stacked ? styles.stackedText : styles.text}>
         <Text style={styles.label} numberOfLines={children ? 1 : undefined}>
           {label}
@@ -92,38 +100,6 @@ export function LinkRow({
   );
 }
 
-/** Radio line (Bildirim zamanı). */
-export function RadioRow({
-  label,
-  selected,
-  onPress,
-}: {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityLabel={label}
-      accessibilityState={{ checked: selected }}
-      aria-checked={selected}
-      onPress={onPress}
-      style={styles.row}
-    >
-      <Text style={[styles.label, styles.text]}>{label}</Text>
-      <Text
-        style={styles.radio}
-        importantForAccessibility="no"
-        accessibilityElementsHidden
-        aria-hidden
-      >
-        {selected ? '●' : '○'}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   heading: {
     marginTop: tokens.spacing.sm,
@@ -148,9 +124,10 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 10,
   },
+  // Short windows: tighter, so the screen fits without scrolling.
+  stackedCompact: { gap: 2, paddingVertical: 4 },
   stackedText: { gap: 2 },
   stackedControl: { alignSelf: 'stretch' },
   label: { color: tokens.colors.text, fontSize: 15 },
   detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  radio: { color: tokens.colors.primary, fontSize: 16, paddingHorizontal: 8 },
 });

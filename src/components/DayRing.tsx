@@ -7,7 +7,12 @@ type Props = {
   countText: string;
   label: string;
   accessibilityLabel: string;
+  /** Diameter in points (shrinks on short windows). */
+  size?: number;
 };
+
+/** Full size of the ring (v1.3). */
+export const DAY_RING_SIZE = 155;
 
 const RADIUS = 75;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -24,16 +29,18 @@ export function DayRing({
   countText,
   label,
   accessibilityLabel,
+  size = DAY_RING_SIZE,
 }: Props) {
   const dash = ringDash(count);
+  const scale = size / DAY_RING_SIZE;
   return (
     <View
       accessible
       accessibilityRole="image"
       accessibilityLabel={accessibilityLabel}
-      style={styles.wrap}
+      style={[styles.wrap, { width: size, height: size }]}
     >
-      <Svg viewBox="0 0 180 180" width={155} height={155}>
+      <Svg viewBox="0 0 180 180" width={size} height={size}>
         <Circle
           cx={90}
           cy={90}
@@ -58,23 +65,34 @@ export function DayRing({
         )}
       </Svg>
       {/* RN text, not SVG text: SVG text does not shape Arabic on Android. */}
-      <View pointerEvents="none" style={styles.centre}>
-        <Text style={styles.count}>{countText}</Text>
-        <Text style={styles.label}>{label}</Text>
+      <View
+        pointerEvents="none"
+        style={[styles.centre, { paddingTop: 10 * scale }]}
+      >
+        <Text
+          style={[
+            styles.count,
+            { fontSize: 33 * scale, lineHeight: 38 * scale },
+          ]}
+        >
+          {countText}
+        </Text>
+        <Text style={[styles.label, { fontSize: Math.max(9, 11 * scale) }]}>
+          {label}
+        </Text>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignSelf: 'center', width: 155, height: 155 },
+  wrap: { alignSelf: 'center' },
   // Same placement as the v1.3 SVG text: count around the centre, label below.
   centre: {
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 10,
   },
-  count: { color: tokens.colors.text, fontSize: 33, lineHeight: 38 },
-  label: { color: tokens.colors.muted, fontSize: 11 },
+  count: { color: tokens.colors.text },
+  label: { color: tokens.colors.muted },
 });

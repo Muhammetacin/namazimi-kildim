@@ -3,6 +3,7 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { tokens } from '../theme/tokens';
+import { useFit } from './fit';
 
 /**
  * True while the surrounding screen is the visible one. Outside a navigator
@@ -27,6 +28,10 @@ function useScreenFocused(): boolean {
 export function Screen({ children }: { children: ReactNode }) {
   const focused = useScreenFocused();
   const root = useRef<View>(null);
+  const fit = useFit();
+  // The scroll view's own height: the content is at least this tall, so
+  // FitBox and Spacer share out a definite height on every platform.
+  const [viewport, setViewport] = useState(0);
 
   // Web: tabs and stack screens stay mounted but hidden (aria-hidden). Make
   // a hidden screen inert, so the keyboard and screen readers cannot reach
@@ -42,12 +47,19 @@ export function Screen({ children }: { children: ReactNode }) {
     <SafeAreaView style={styles.safe}>
       <View ref={root} style={styles.fill}>
         <ScrollView
-          contentContainerStyle={styles.scroll}
+          onLayout={(event) => setViewport(event.nativeEvent.layout.height)}
+          // The content fills the window; it scrolls only when it cannot
+          // fit (very large text, tiny windows: owner decision 2026-11-30).
+          contentContainerStyle={[
+            styles.scroll,
+            { padding: fit.padding },
+            viewport > 0 && { minHeight: viewport },
+          ]}
           // A tap on a search result selects it at once, also while the
           // keyboard is open (otherwise the first tap only closes it).
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.content}>{children}</View>
+          <View style={[styles.content, { gap: fit.gap }]}>{children}</View>
         </ScrollView>
       </View>
     </SafeAreaView>
@@ -60,11 +72,10 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     alignItems: 'center',
-    padding: tokens.spacing.md,
   },
   content: {
+    flexGrow: 1,
     width: '100%',
     maxWidth: tokens.contentWidth,
-    gap: tokens.spacing.md,
   },
 });

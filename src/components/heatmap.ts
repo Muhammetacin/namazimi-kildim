@@ -86,10 +86,12 @@ export function periodLabel(t: TFunction, period: Period): string {
   });
 }
 
-/** Year grid: 7 rows (Mon–Sun), one column per week, 9 pt cells, 2 pt gap. */
+/**
+ * Year grid: 7 rows (Mon–Sun), one column per week. Cells are sized to the
+ * width (YearHeatmap); these are the defaults before the first layout.
+ */
 export const YEAR_CELL = 9;
 export const YEAR_GAP = 2;
-export const YEAR_STEP = YEAR_CELL + YEAR_GAP;
 
 export type YearLayout = {
   leading: number;
@@ -113,10 +115,4 @@ export function yearLayout(year: number): YearLayout {
     columns: Math.ceil((leading + dates.length) / 7),
     monthColumns,
   };
-}
-
-/** Horizontal offset that brings `date`'s month into view (v1.3). */
-export function yearScrollOffset(layout: YearLayout, date: LocalDate): number {
-  const month = Number(date.split('-')[1]);
-  return Math.max(0, layout.monthColumns[month - 1] * YEAR_STEP - YEAR_STEP);
 }

@@ -8,14 +8,23 @@ const point = (minute: number, radius: number) => {
   return [CX + radius * Math.sin(angle), CY - radius * Math.cos(angle)];
 };
 
+/** Width / height of the welcome dial, for FitBox. */
+export const WELCOME_DIAL_ASPECT = 340 / 310;
+
 /** Welcome clock of v1.3: dial with a quarter arc and a check mark. */
-export function WelcomeDial({ label }: { label: string }) {
+export function WelcomeDial({
+  label,
+  width,
+}: {
+  label: string;
+  width: number;
+}) {
   const c = tokens.colors;
   return (
     <Svg
       viewBox="0 0 340 310"
-      width="100%"
-      height={230}
+      width={width}
+      height={width / WELCOME_DIAL_ASPECT}
       accessible
       accessibilityRole="image"
       accessibilityLabel={label}

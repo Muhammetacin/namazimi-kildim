@@ -25,6 +25,7 @@ import type { AppState } from '../services/app-context';
 import { tokens } from '../theme/tokens';
 import { BackHeader } from './BackHeader';
 import { Button } from './Button';
+import { FitList, useFit } from './fit';
 import { OnboardingSteps } from './OnboardingSteps';
 import { OptionCard } from './OptionCard';
 import { SvgIcon } from './SvgIcon';
@@ -65,6 +66,7 @@ export function LocationPicker({
   onDone,
 }: Props) {
   const { t } = useTranslation();
+  const { compact } = useFit();
   const { settings } = app;
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState<CityIndex | null>(null);
@@ -161,9 +163,12 @@ export function LocationPicker({
       ) : (
         <OnboardingSteps current={1} />
       )}
-      <View style={styles.icon}>
-        <SvgIcon name="pin" size={64} color={tokens.colors.primary} />
-      </View>
+      {/* While searching, the results need the room (no scrolling). */}
+      {!compact && trimmed.length === 0 && (
+        <View style={styles.icon}>
+          <SvgIcon name="pin" size={64} color={tokens.colors.primary} />
+        </View>
+      )}
       <View style={styles.centre}>
         <Text accessibilityRole="header" style={styles.heading}>
           {t('location.heading')}
@@ -186,18 +191,20 @@ export function LocationPicker({
           style={styles.input}
         />
       </View>
-      <OptionCard
-        testID="use-device-location"
-        title={t('location.useDevice')}
-        detail={
-          gps === 'locating'
-            ? t('location.locating')
-            : t('location.useDeviceDetail')
-        }
-        icon={<SvgIcon name="pin" size={20} color={tokens.colors.primary} />}
-        disabled={gps === 'locating'}
-        onPress={useDevice}
-      />
+      {trimmed.length === 0 && (
+        <OptionCard
+          testID="use-device-location"
+          title={t('location.useDevice')}
+          detail={
+            gps === 'locating'
+              ? t('location.locating')
+              : t('location.useDeviceDetail')
+          }
+          icon={<SvgIcon name="pin" size={20} color={tokens.colors.primary} />}
+          disabled={gps === 'locating'}
+          onPress={useDevice}
+        />
+      )}
       {message && (
         <Text accessibilityRole="alert" style={styles.alert}>
           {message}
@@ -224,25 +231,28 @@ export function LocationPicker({
             onPress={() => undefined}
           />
         )}
-        {results.map((city) => {
-          const country = catalog.countryName(
-            city.countryCode,
-            settings.language,
-          );
-          return (
-            <OptionCard
-              key={`${city.name}-${city.latitude}-${city.longitude}`}
-              title={cityLabel(city, country)}
-              detail={city.region || country}
-              icon={<SvgIcon name="pin" size={18} />}
-              selected={
-                settings.location.latitude === city.latitude &&
-                settings.location.longitude === city.longitude
-              }
-              onPress={() => void choose(city)}
-            />
-          );
-        })}
+        <FitList
+          items={results}
+          renderItem={(city) => {
+            const country = catalog.countryName(
+              city.countryCode,
+              settings.language,
+            );
+            return (
+              <OptionCard
+                title={cityLabel(city, country)}
+                detail={city.region || country}
+                icon={<SvgIcon name="pin" size={18} />}
+                selected={
+                  settings.location.latitude === city.latitude &&
+                  settings.location.longitude === city.longitude
+                }
+                onPress={() => void choose(city)}
+              />
+            );
+          }}
+          more={<Text style={styles.muted}>{t('location.moreResults')}</Text>}
+        />
       </View>
       <Button
         label={
@@ -296,7 +306,8 @@ const styles = StyleSheet.create({
       ? ({ outlineStyle: 'none' } as unknown as TextStyle)
       : null),
   },
-  cards: { gap: 10 },
+  // Takes the height left over; results never scroll (FitList).
+  cards: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: 8 },
   alert: { color: tokens.colors.text, fontSize: 14 },
   link: { color: tokens.colors.primary, fontSize: 14, fontWeight: '600' },
 });

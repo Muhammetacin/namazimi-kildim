@@ -149,6 +149,8 @@
     "asrLabel": "Cálculo del Asr",
     "reminders": "Recordatorios de oración",
     "notificationPrefs": "Preferencias de notificación",
+    "on": "Activado",
+    "off": "Desactivado",
     "language": "Idioma de la app",
     "timeFormat": "Formato de hora",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Cargando ciudades…",
     "tooShort": "Escribe al menos 2 letras para buscar.",
     "noResults": "No hay resultados para «{{query}}».",
+    "moreResults": "Hay más resultados; afina la búsqueda.",
     "denied": "No se concedió el permiso de ubicación. Puedes elegir tu ciudad abajo.",
     "deniedPermanent": "El permiso de ubicación está desactivado. Actívalo en los ajustes del dispositivo o elige tu ciudad abajo.",
     "unavailable": "Los servicios de ubicación están desactivados o no disponibles en este dispositivo. Puedes elegir tu ciudad abajo.",
@@ -288,5 +291,9 @@
     "installDetail": "Ábrela desde la pantalla de inicio, también sin conexión",
     "iosInstall": "Para instalarla, toca el botón Compartir en Safari y elige «Añadir a pantalla de inicio».",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Pon el teléfono en vertical",
+    "body": "Namazımı Kıldım! funciona en vertical."
   }
 }

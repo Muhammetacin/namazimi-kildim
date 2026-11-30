@@ -149,6 +149,8 @@
     "asrLabel": "Asr-berekening",
     "reminders": "Gebedsherinneringen",
     "notificationPrefs": "Meldingsvoorkeuren",
+    "on": "Aan",
+    "off": "Uit",
     "language": "Taal van de app",
     "timeFormat": "Tijdnotatie",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Steden laden…",
     "tooShort": "Typ minstens 2 letters om te zoeken.",
     "noResults": "Geen resultaten voor “{{query}}”.",
+    "moreResults": "Meer resultaten; verfijn je zoekopdracht.",
     "denied": "Geen toestemming voor locatie. Je kunt je stad hieronder kiezen.",
     "deniedPermanent": "Locatietoestemming staat uit. Zet ze aan in de instellingen van je toestel of kies je stad hieronder.",
     "unavailable": "Locatievoorzieningen staan uit of zijn niet beschikbaar op dit toestel. Je kunt je stad hieronder kiezen.",
@@ -288,5 +291,9 @@
     "installDetail": "Open hem vanaf je beginscherm, ook offline",
     "iosInstall": "Tik in Safari op de Deel-knop en kies \"Zet op beginscherm\" om te installeren.",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Houd je telefoon rechtop",
+    "body": "Namazımı Kıldım! werkt in staande stand."
   }
 }

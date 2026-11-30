@@ -9,7 +9,8 @@ import {
   clockTime,
   kildimButtonState,
 } from '../src/components/home-text';
-import { PrayerDial } from '../src/components/PrayerDial';
+import { FitBox } from '../src/components/fit';
+import { DIAL_ASPECT, PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
 import { TIME_EVENTS, type TimeEvent } from '../src/domain/prayer-times';
@@ -65,22 +66,28 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   return (
     <Screen>
       <ScreenHeader location={city} pin />
-      <PrayerDial
-        day={day}
-        period={period}
-        now={now}
-        timeZone={settings.timeZone}
-        labels={labels}
-        dateText={formatDialDate(t, today, language)}
-        timeText={clockTime(
-          now,
-          settings.timeZone,
-          settings.timeFormat,
-          language,
+      {/* The dial takes the height left over, so the screen never scrolls. */}
+      <FitBox aspect={DIAL_ASPECT} minHeight={160}>
+        {(width) => (
+          <PrayerDial
+            width={width}
+            day={day}
+            period={period}
+            now={now}
+            timeZone={settings.timeZone}
+            labels={labels}
+            dateText={formatDialDate(t, today, language)}
+            timeText={clockTime(
+              now,
+              settings.timeZone,
+              settings.timeFormat,
+              language,
+            )}
+            compactTime={settings.timeFormat === '12h'}
+            accessibilityLabel={text?.accessibility ?? t('empty.noTimesTitle')}
+          />
         )}
-        compactTime={settings.timeFormat === '12h'}
-        accessibilityLabel={text?.accessibility ?? t('empty.noTimesTitle')}
-      />
+      </FitBox>
       {text ? (
         <View style={styles.centre}>
           <Text accessibilityRole="header" style={styles.title}>

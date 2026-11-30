@@ -5,7 +5,8 @@ Record each run below: date, device, OS, app version / build, result, findings (
 ## Checklist
 
 - [ ] All screens at 390 pt next to Final Design v1.3 (iPhone and Android): radius, type size, colour, spacing.
-- [ ] 320–430 pt phones, a tablet and ≥ 1024 px web: no horizontal overflow; 200 % text size cuts nothing.
+- [ ] 320–430 pt phones, a tablet and ≥ 1024 px web: every screen fits without scrolling (portrait); 200 % text size cuts nothing (scrolling allowed there).
+- [ ] Phone browser held sideways: "Telefonunu dik tut"; native app and installed PWA stay upright.
 - [ ] VoiceOver (iPhone) and TalkBack (Android): focus order and labels (stepper, tabs, tracking boxes, heatmap: month labels and year summary).
 - [ ] Windows browser: flags and icons.
 - [ ] Arabic: RTL layout (stepper, arrows, calendar mirrored, digits 0–9) after the restart.

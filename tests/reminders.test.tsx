@@ -8,7 +8,7 @@ import { Platform } from 'react-native';
 import Home from '../app/index';
 import OnboardingNotifications from '../app/onboarding/bildirimler';
 import SettingsNotifications from '../app/ayarlar/bildirimler';
-import Settings from '../app/ayarlar/index';
+import SettingsGeneral from '../app/ayarlar/genel';
 import {
   syncReminders,
   type NotificationPort,
@@ -191,7 +191,7 @@ describe('RemindersProvider', () => {
 
   test('a lead time and language change re-plan at once', async () => {
     const env = setup();
-    renderApp(env, <Settings />);
+    renderApp(env, <SettingsGeneral />);
     await waitFor(() => expect(ids(env)).toContain('2026-11-29|asr|start'));
     fireEvent.press(await screen.findByLabelText('Uygulama dili: Türkçe'));
     fireEvent.press(await screen.findByLabelText('English'));
@@ -205,7 +205,7 @@ describe('RemindersProvider', () => {
 
   test('turning reminders off clears them; on asks for the permission', async () => {
     const env = setup({ permission: 'undetermined' });
-    renderApp(env, <Settings />);
+    renderApp(env, <SettingsNotifications />);
     expect(
       await screen.findByLabelText(
         'Bildirim izni, Henüz verilmedi. İzin vermek için dokun.',
@@ -223,10 +223,22 @@ describe('RemindersProvider', () => {
       expect(env.fake.state.pending.length).toBeGreaterThan(0),
     );
 
-    fireEvent.press(
-      screen.getByRole('switch', { name: 'Namaz hatırlatmaları' }),
-    );
+    fireEvent.press(screen.getByRole('switch', { name: 'Namaz bildirimleri' }));
     await waitFor(() => expect(env.fake.state.pending).toEqual([]));
+  });
+
+  test('turning reminders on in Ayarlar asks for the permission', async () => {
+    const env = setup({
+      permission: 'undetermined',
+      settings: {
+        notifications: { ...DEFAULT_SETTINGS.notifications, enabled: false },
+      },
+    });
+    renderApp(env, <SettingsNotifications />);
+    fireEvent.press(
+      await screen.findByRole('switch', { name: 'Namaz bildirimleri' }),
+    );
+    await waitFor(() => expect(env.fake.state.requests).toBe(1));
   });
 
   test('onboarding step 3 shows no permission state before the question', async () => {
@@ -245,7 +257,7 @@ describe('RemindersProvider', () => {
 
   test('blocked permission points to the device settings', async () => {
     const env = setup({ permission: 'blocked' });
-    renderApp(env, <Settings />);
+    renderApp(env, <SettingsNotifications />);
     fireEvent.press(
       await screen.findByLabelText(
         'Bildirim izni, Kapalı. Cihaz ayarlarından açmak için dokun.',
@@ -258,7 +270,7 @@ describe('RemindersProvider', () => {
   test('web: explains that reminders only work in the app', async () => {
     const env = setup();
     env.fake.port.permission = async () => 'unsupported';
-    renderApp(env, <Settings />);
+    renderApp(env, <SettingsNotifications />);
     expect(
       await screen.findByText(
         'Hatırlatmalar yalnızca iOS ve Android uygulamasında çalışır; tarayıcıda bildirim gönderilmez.',
@@ -270,7 +282,7 @@ describe('RemindersProvider', () => {
     jest.replaceProperty(Platform, 'OS', 'android');
     const env = setup();
     env.fake.state.exact = 'denied';
-    renderApp(env, <Settings />);
+    renderApp(env, <SettingsNotifications />);
     const row = await screen.findByLabelText(
       'Tam zamanında hatırlatma, Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun.',
     );

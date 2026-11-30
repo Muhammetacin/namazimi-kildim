@@ -45,6 +45,7 @@ test('direct URLs, reload and deep links work (GitHub Pages fallback)', async ({
   await expect(visible(page, 'Namaz Vakitleri')).toBeVisible();
   await page.goto('ayarlar');
   await expect(visible(page, 'Ayarlar')).toBeVisible();
+  await page.goto('ayarlar/bildirimler');
   // NK-057: the web explains that reminders only work in the app.
   await expect(
     visible(

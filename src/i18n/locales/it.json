@@ -149,6 +149,8 @@
     "asrLabel": "Calcolo dell'Asr",
     "reminders": "Promemoria di preghiera",
     "notificationPrefs": "Preferenze di notifica",
+    "on": "Attivo",
+    "off": "Disattivo",
     "language": "Lingua dell'app",
     "timeFormat": "Formato orario",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Caricamento delle città…",
     "tooShort": "Scrivi almeno 2 lettere per cercare.",
     "noResults": "Nessun risultato per «{{query}}».",
+    "moreResults": "Altri risultati; affina la ricerca.",
     "denied": "Permesso di posizione non concesso. Puoi scegliere la tua città qui sotto.",
     "deniedPermanent": "Il permesso di posizione è disattivato. Attivalo nelle impostazioni del dispositivo o scegli la tua città qui sotto.",
     "unavailable": "I servizi di localizzazione sono disattivati o non disponibili su questo dispositivo. Puoi scegliere la tua città qui sotto.",
@@ -288,5 +291,9 @@
     "installDetail": "Aprila dalla schermata Home, anche offline",
     "iosInstall": "Per installarla, tocca il pulsante Condividi in Safari e scegli «Aggiungi alla schermata Home».",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Tieni il telefono in verticale",
+    "body": "Namazımı Kıldım! funziona in verticale."
   }
 }
