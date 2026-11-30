@@ -40,6 +40,11 @@ export type AppState =
       /** First-launch onboarding finished (NK-050). */
       onboarded: boolean;
       completeOnboarding(): Promise<void>;
+      /**
+       * Deletes every record and the settings, and starts onboarding again
+       * ("Tüm verileri sil", owner decision 2026-11-30).
+       */
+      resetAll(): Promise<void>;
       /** Re-reads settings saved outside `updateSettings` (GPS use case). */
       reloadSettings(): Promise<void>;
       updateSettings(change: (current: Settings) => Settings): Promise<void>;
@@ -141,6 +146,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setOnboarded(true);
   }, [services]);
 
+  const resetAll = useCallback(async () => {
+    if (!services || !records) return;
+    await services.storage.clearAll();
+    await records.reloadAll();
+    const { settings: fresh } = await services.settings.load();
+    // Like a first launch: unsaved defaults in the language on screen.
+    setSettings(
+      isLanguage(i18n.language) ? { ...fresh, language: i18n.language } : fresh,
+    );
+    setOnboarded(false);
+  }, [services, records, i18n]);
+
   const value: AppState =
     settings && schedule && records && services && onboarded !== null
       ? {
@@ -152,6 +169,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           services,
           onboarded,
           completeOnboarding,
+          resetAll,
           reloadSettings,
           updateSettings,
         }

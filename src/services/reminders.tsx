@@ -85,6 +85,8 @@ export function RemindersProvider({
   const [foreground, setForeground] = useState(0);
 
   const ready = app.status === 'ready' && app.onboarded ? app : null;
+  // One sync at a time; changes during a sync start one more afterwards.
+  const running = useRef<Promise<unknown>>(Promise.resolve());
   const today = ready ? ready.schedule.today(now) : null;
 
   const refresh = useCallback(async () => {
@@ -108,6 +110,16 @@ export function RemindersProvider({
     });
     return () => subscription.remove();
   }, [refresh]);
+
+  // Before onboarding (fresh install, or after "Tüm verileri sil") no
+  // reminder may stay scheduled.
+  const unboarded = app.status === 'ready' && !app.onboarded;
+  useEffect(() => {
+    if (!unboarded || !permission || permission === 'unsupported') return;
+    running.current = running.current
+      .then(() => port.replaceAll([]))
+      .catch(() => undefined);
+  }, [unboarded, permission, port]);
 
   const records = ready?.records;
   useEffect(
@@ -138,8 +150,6 @@ export function RemindersProvider({
     };
   }, []);
 
-  // One sync at a time; changes during a sync start one more afterwards.
-  const running = useRef<Promise<unknown>>(Promise.resolve());
   const settings = ready?.settings;
   const schedule = ready?.schedule;
   const repository = ready?.repository;

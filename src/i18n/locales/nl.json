@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Houd je telefoon rechtop",
     "body": "Namazımı Kıldım! werkt in staande stand."
+  },
+  "reset": {
+    "action": "Alle gegevens wissen",
+    "title": "Alle gegevens wissen?",
+    "body": "Al je gebedsregistraties en instellingen op dit toestel worden definitief gewist. Dit kan niet ongedaan worden gemaakt. Maak eventueel eerst een back-up via Gegevens en privacy.",
+    "wait": "Wissen ({{seconds}})",
+    "confirm": "Wissen",
+    "failed": "De gegevens konden niet worden gewist. Probeer opnieuw."
   }
 }

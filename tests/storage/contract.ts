@@ -191,6 +191,29 @@ export function storageContract(
       });
     });
 
+    test('clearAll deletes records, settings and onboarding; storage stays usable', async () => {
+      await storage.putRecord(record('2026-11-28', 'fajr'));
+      await storage.putRecord(record('2024-02-29', 'isha'));
+      await storage.writeSettings(customSettings);
+      await storage.writeOnboarding({ completed: true });
+      await storage.clearAll();
+      await expect(
+        storage.listRecords(d('2000-01-01'), d('2099-12-31')),
+      ).resolves.toEqual([]);
+      await expect(storage.earliestRecordDate()).resolves.toBeNull();
+      await expect(storage.readSettings()).resolves.toBeNull();
+      await expect(storage.readOnboarding()).resolves.toBeNull();
+      await expect(
+        storage.putRecord(record('2026-11-29', 'asr')),
+      ).resolves.toBe('created');
+      await storage.close();
+      storage = await harness.open();
+      await expect(
+        storage.listRecords(d('2000-01-01'), d('2099-12-31')),
+      ).resolves.toHaveLength(1);
+      await expect(storage.readSettings()).resolves.toBeNull();
+    });
+
     test('earliest record date', async () => {
       await expect(storage.earliestRecordDate()).resolves.toBeNull();
       await storage.putRecord(record('2026-11-28', 'isha'));

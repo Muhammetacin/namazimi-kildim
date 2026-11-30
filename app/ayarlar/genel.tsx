@@ -9,6 +9,7 @@ import { Spacer } from '../../src/components/fit';
 import { InstallApp } from '../../src/components/InstallApp';
 import { LanguageFlag } from '../../src/components/LanguageFlag';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
+import { ResetData } from '../../src/components/ResetData';
 import { Screen } from '../../src/components/Screen';
 import { Select } from '../../src/components/Select';
 import { SettingRow } from '../../src/components/SettingsParts';
@@ -17,7 +18,10 @@ import { isRtl } from '../../src/i18n';
 import { useApp } from '../../src/services/app-context';
 import { tokens } from '../../src/theme/tokens';
 
-/** Ayarlar → Genel: language, 12/24 h and installing the web app (NK-048). */
+/**
+ * Ayarlar → Genel: language, 12/24 h, installing the web app (NK-048) and
+ * "Tüm verileri sil" (2026-11-30).
+ */
 export default function SettingsGeneral() {
   const app = useApp();
   const router = useRouter();
@@ -85,6 +89,13 @@ export default function SettingsGeneral() {
       )}
       <InstallApp />
       <Spacer />
+      {/* Deletes everything after a 5-second confirmation, then onboarding. */}
+      <ResetData
+        onReset={async () => {
+          await app.resetAll();
+          router.replace('/onboarding');
+        }}
+      />
       <Button label={t('location.done')} onPress={back} />
     </Screen>
   );

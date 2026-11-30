@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Telefonunu dik tut",
     "body": "Namazımı Kıldım! dikey ekranda kullanılır."
+  },
+  "reset": {
+    "action": "Tüm verileri sil",
+    "title": "Tüm veriler silinsin mi?",
+    "body": "Bu cihazdaki tüm namaz kayıtların ve ayarların kalıcı olarak silinir. Bu işlem geri alınamaz. İstersen önce Veri ve gizlilik bölümünden yedek al.",
+    "wait": "Sil ({{seconds}})",
+    "confirm": "Sil",
+    "failed": "Veriler silinemedi. Tekrar dene."
   }
 }

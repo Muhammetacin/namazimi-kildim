@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Halte dein Telefon aufrecht",
     "body": "Namazımı Kıldım! funktioniert im Hochformat."
+  },
+  "reset": {
+    "action": "Alle Daten löschen",
+    "title": "Alle Daten löschen?",
+    "body": "Alle Gebetseinträge und Einstellungen auf diesem Gerät werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Du kannst vorher unter Daten und Datenschutz eine Sicherung erstellen.",
+    "wait": "Löschen ({{seconds}})",
+    "confirm": "Löschen",
+    "failed": "Die Daten konnten nicht gelöscht werden. Versuche es erneut."
   }
 }

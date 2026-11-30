@@ -94,6 +94,11 @@ export function createMemoryStorage(
       check(true);
       backend.preferences.set(ONBOARDING_KEY, clone(state));
     },
+    async clearAll() {
+      check(true);
+      backend.records.clear();
+      backend.preferences.clear();
+    },
     async persistence() {
       return 'best-effort';
     },

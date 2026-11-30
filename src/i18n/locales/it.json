@@ -295,5 +295,13 @@
   "orientation": {
     "title": "Tieni il telefono in verticale",
     "body": "Namazımı Kıldım! funziona in verticale."
+  },
+  "reset": {
+    "action": "Elimina tutti i dati",
+    "title": "Eliminare tutti i dati?",
+    "body": "Tutte le registrazioni delle preghiere e le impostazioni su questo dispositivo verranno eliminate definitivamente. L’operazione non può essere annullata. Puoi prima fare un backup in Dati e privacy.",
+    "wait": "Elimina ({{seconds}})",
+    "confirm": "Elimina",
+    "failed": "Impossibile eliminare i dati. Riprova."
   }
 }
