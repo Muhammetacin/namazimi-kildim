@@ -1,5 +1,5 @@
 # Privacy policy texts (NK-068), one entry per app language.
-# Privacy policy texts (NK-068). Placeholders [NAAM] / [E-MAIL] until the owner fills them in.
+# Privacy policy texts (NK-068).
 UPDATED = "2026-11-30"
 P = {
 "tr": ("Türkçe", "Gizlilik Politikası", "Son güncelleme", [
@@ -11,7 +11,7 @@ P = {
  ("Web sürümü", "Web sürümü verilerini tarayıcının yerel deposunda (IndexedDB) tutar. Sayfa GitHub Pages üzerinden sunulur; GitHub, barındırma hizmeti olarak teknik erişim kayıtları (ör. IP adresi) tutabilir. Bunun için GitHub'ın gizlilik bildirimi geçerlidir. Web sürümü bildirim göndermez."),
  ("Verilerini silmek", "Uygulamayı silmek tüm verileri siler. Web sürümünde tarayıcının site verilerini temizlemen yeterlidir."),
  ("Çocuklar", "Uygulama kişisel veri toplamaz; bu nedenle çocuklardan da veri toplanmaz."),
- ("İletişim", "Yayıncı: [NAAM]. Gizlilikle ilgili sorular için: [E-MAIL]. Bu politika değişirse yeni tarih bu sayfada gösterilir."),
+ ("İletişim", "Yayıncı: Muhammet Cin. Gizlilikle ilgili sorular için: muhammetacin@gmail.com. Bu politika değişirse yeni tarih bu sayfada gösterilir."),
 ]),
 "en": ("English", "Privacy Policy", "Last updated", [
  ("Summary", "Namazımı Kıldım! needs no account, sends no data to any server and uses no advertising or analytics. Everything you enter stays on your device."),
@@ -22,7 +22,7 @@ P = {
  ("Web version", "The web version keeps its data in your browser's local storage (IndexedDB). The page is served by GitHub Pages; as the hosting provider, GitHub may keep technical access logs (such as IP addresses), governed by GitHub's privacy statement. The web version sends no notifications."),
  ("Deleting your data", "Uninstalling the app deletes all data. On the web, clearing the site data in your browser is enough."),
  ("Children", "The app collects no personal data, so it collects none from children either."),
- ("Contact", "Publisher: [NAAM]. For privacy questions: [E-MAIL]. If this policy changes, the new date is shown on this page."),
+ ("Contact", "Publisher: Muhammet Cin. For privacy questions: muhammetacin@gmail.com. If this policy changes, the new date is shown on this page."),
 ]),
 "nl": ("Nederlands", "Privacybeleid", "Laatst bijgewerkt", [
  ("Samenvatting", "Namazımı Kıldım! vraagt geen account, stuurt geen gegevens naar een server en gebruikt geen advertenties of analyse. Alles wat je invoert blijft op je toestel."),
@@ -33,7 +33,7 @@ P = {
  ("Webversie", "De webversie bewaart haar gegevens in de lokale opslag van je browser (IndexedDB). De pagina wordt aangeboden via GitHub Pages; als hostingdienst kan GitHub technische toegangslogs bijhouden (zoals IP-adressen), volgens de privacyverklaring van GitHub. De webversie stuurt geen meldingen."),
  ("Je gegevens wissen", "De app verwijderen wist alle gegevens. Op het web volstaat het om de sitegegevens in je browser te wissen."),
  ("Kinderen", "De app verzamelt geen persoonsgegevens, dus ook niet van kinderen."),
- ("Contact", "Uitgever: [NAAM]. Voor vragen over privacy: [E-MAIL]. Als dit beleid verandert, staat de nieuwe datum op deze pagina."),
+ ("Contact", "Uitgever: Muhammet Cin. Voor vragen over privacy: muhammetacin@gmail.com. Als dit beleid verandert, staat de nieuwe datum op deze pagina."),
 ]),
 "fr": ("Français", "Politique de confidentialité", "Dernière mise à jour", [
  ("En bref", "Namazımı Kıldım! ne demande aucun compte, n'envoie aucune donnée à un serveur et n'utilise ni publicité ni outil d'analyse. Tout ce que tu saisis reste sur ton appareil."),
@@ -44,7 +44,7 @@ P = {
  ("Version web", "La version web conserve ses données dans le stockage local de ton navigateur (IndexedDB). La page est servie par GitHub Pages ; en tant qu'hébergeur, GitHub peut conserver des journaux techniques (comme les adresses IP), régis par la déclaration de confidentialité de GitHub. La version web n'envoie pas de notifications."),
  ("Supprimer tes données", "Désinstaller l'app supprime toutes les données. Sur le web, il suffit d'effacer les données du site dans ton navigateur."),
  ("Enfants", "L'app ne collecte aucune donnée personnelle, donc aucune non plus auprès des enfants."),
- ("Contact", "Éditeur : [NAAM]. Pour toute question sur la confidentialité : [E-MAIL]. Si cette politique change, la nouvelle date est indiquée sur cette page."),
+ ("Contact", "Éditeur : Muhammet Cin. Pour toute question sur la confidentialité : muhammetacin@gmail.com. Si cette politique change, la nouvelle date est indiquée sur cette page."),
 ]),
 "de": ("Deutsch", "Datenschutzerklärung", "Zuletzt aktualisiert", [
  ("Kurz gesagt", "Namazımı Kıldım! braucht kein Konto, sendet keine Daten an einen Server und nutzt weder Werbung noch Analyse. Alles, was du eingibst, bleibt auf deinem Gerät."),
@@ -55,7 +55,7 @@ P = {
  ("Webversion", "Die Webversion speichert ihre Daten im lokalen Speicher deines Browsers (IndexedDB). Die Seite wird über GitHub Pages ausgeliefert; als Hoster kann GitHub technische Zugriffsprotokolle (z. B. IP-Adressen) führen, gemäß der Datenschutzerklärung von GitHub. Die Webversion sendet keine Benachrichtigungen."),
  ("Deine Daten löschen", "Wenn du die App deinstallierst, werden alle Daten gelöscht. Im Web genügt es, die Websitedaten im Browser zu löschen."),
  ("Kinder", "Die App erhebt keine personenbezogenen Daten, also auch nicht von Kindern."),
- ("Kontakt", "Anbieter: [NAAM]. Fragen zum Datenschutz: [E-MAIL]. Ändert sich diese Erklärung, steht das neue Datum auf dieser Seite."),
+ ("Kontakt", "Anbieter: Muhammet Cin. Fragen zum Datenschutz: muhammetacin@gmail.com. Ändert sich diese Erklärung, steht das neue Datum auf dieser Seite."),
 ]),
 "ar": ("العربية", "سياسة الخصوصية", "آخر تحديث", [
  ("باختصار", "لا يطلب تطبيق Namazımı Kıldım! أي حساب، ولا يرسل أي بيانات إلى خادم، ولا يستخدم إعلانات أو أدوات تحليل. كل ما تُدخله يبقى على جهازك."),
@@ -66,7 +66,7 @@ P = {
  ("نسخة الويب", "تحفظ نسخة الويب بياناتها في التخزين المحلي لمتصفحك (IndexedDB). تُقدَّم الصفحة عبر GitHub Pages؛ وبصفتها مزوّد الاستضافة قد تحتفظ GitHub بسجلات وصول تقنية (مثل عناوين IP) وفق بيان الخصوصية الخاص بها. لا ترسل نسخة الويب إشعارات."),
  ("حذف بياناتك", "حذف التطبيق يحذف جميع البيانات. وعلى الويب يكفي مسح بيانات الموقع في المتصفح."),
  ("الأطفال", "لا يجمع التطبيق أي بيانات شخصية، وبالتالي لا يجمع بيانات من الأطفال أيضًا."),
- ("التواصل", "الناشر: [NAAM]. لأسئلة الخصوصية: [E-MAIL]. إذا تغيّرت هذه السياسة يظهر التاريخ الجديد في هذه الصفحة."),
+ ("التواصل", "الناشر: Muhammet Cin. لأسئلة الخصوصية: muhammetacin@gmail.com. إذا تغيّرت هذه السياسة يظهر التاريخ الجديد في هذه الصفحة."),
 ]),
 "it": ("Italiano", "Informativa sulla privacy", "Ultimo aggiornamento", [
  ("In breve", "Namazımı Kıldım! non richiede alcun account, non invia dati a nessun server e non usa pubblicità né strumenti di analisi. Tutto ciò che inserisci resta sul tuo dispositivo."),
@@ -77,7 +77,7 @@ P = {
  ("Versione web", "La versione web conserva i dati nella memoria locale del browser (IndexedDB). La pagina è servita da GitHub Pages; come fornitore di hosting, GitHub può conservare registri tecnici di accesso (come gli indirizzi IP), secondo l'informativa sulla privacy di GitHub. La versione web non invia notifiche."),
  ("Cancellare i dati", "Disinstallare l'app cancella tutti i dati. Sul web basta cancellare i dati del sito nel browser."),
  ("Minori", "L'app non raccoglie dati personali, quindi nemmeno dai minori."),
- ("Contatti", "Editore: [NAAM]. Per domande sulla privacy: [E-MAIL]. Se questa informativa cambia, la nuova data è indicata in questa pagina."),
+ ("Contatti", "Editore: Muhammet Cin. Per domande sulla privacy: muhammetacin@gmail.com. Se questa informativa cambia, la nuova data è indicata in questa pagina."),
 ]),
 "es": ("Español", "Política de privacidad", "Última actualización", [
  ("En resumen", "Namazımı Kıldım! no pide ninguna cuenta, no envía datos a ningún servidor y no usa publicidad ni herramientas de análisis. Todo lo que introduces se queda en tu dispositivo."),
@@ -88,6 +88,6 @@ P = {
  ("Versión web", "La versión web guarda sus datos en el almacenamiento local de tu navegador (IndexedDB). La página se sirve desde GitHub Pages; como proveedor de alojamiento, GitHub puede guardar registros técnicos de acceso (como direcciones IP), según la declaración de privacidad de GitHub. La versión web no envía notificaciones."),
  ("Borrar tus datos", "Desinstalar la app borra todos los datos. En la web basta con borrar los datos del sitio en tu navegador."),
  ("Menores", "La app no recoge datos personales, por lo que tampoco los recoge de menores."),
- ("Contacto", "Editor: [NAAM]. Para preguntas sobre privacidad: [E-MAIL]. Si esta política cambia, la nueva fecha se indica en esta página."),
+ ("Contacto", "Editor: Muhammet Cin. Para preguntas sobre privacidad: muhammetacin@gmail.com. Si esta política cambia, la nueva fecha se indica en esta página."),
 ]),
 }

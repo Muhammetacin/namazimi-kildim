@@ -56,3 +56,4 @@ panel exist only in the prototype and are not part of the app.
 | Maestro mobile flows run in CI (Android emulator, iOS simulator)                                     | 2026-11-30 | NK-066 |
 | Performance budget: web start JS ≤ 450 KB gzip, city data ≤ 2.5 MB gzip (lazy), Android cold start ≤ 2.5 s on the CI emulator | 2026-11-30 | NK-067 |
 | Privacy policy with placeholders for publisher and contact until the owner fills them in            | 2026-11-30 | NK-068 |
+| Privacy policy publisher and contact: Muhammet Cin, muhammetacin@gmail.com                         | 2026-11-30 | NK-068 |

@@ -37,7 +37,7 @@ Run: GitHub → Actions → "EAS build (TestFlight / Play)" → Run workflow (pl
 
 ## 5. Store preparation (NK-071, NK-072)
 
-Texts: [store/listing.md](store/listing.md). Privacy answers: [store/privacy-forms.md](store/privacy-forms.md). Privacy policy URL: https://muhammetacin.github.io/namazimi-kildim/privacy/ (fill in publisher and contact in `scripts/privacy_content.py`, run `python3 scripts/generate-privacy.py`).
+Texts: [store/listing.md](store/listing.md). Privacy answers: [store/privacy-forms.md](store/privacy-forms.md). Privacy policy URL: https://muhammetacin.github.io/namazimi-kildim/privacy/ (publisher and contact are in `scripts/privacy_content.py`; after a change run `python3 scripts/generate-privacy.py`).
 
 Screenshots: iPhone 6.9" (1320 × 2868) and 6.5" (1284 × 2778), Android phone (1080 × 1920 or more). Screens: Saat, Vakitler, Takip (month with data), Gün Detayı, Ayarlar, onboarding welcome. The CI smokes print screenshots of all these screens; store sizes are taken on a device or simulator of that size (NK-076).
 
@@ -49,7 +49,7 @@ Release checklist:
 
 1. All required checks green on the exact commit (quality, web-browsers, android-smoke, ios-smoke incl. Maestro).
 2. Owner device test NK-076 done and recorded in `docs/verification.md`.
-3. Publisher and contact filled in the privacy policy; store listings complete.
+3. Publisher and contact in the privacy policy (done: Muhammet Cin, muhammetacin@gmail.com); store listings complete.
 4. Owner's written release approval in the release issue.
 5. iOS: submit the TestFlight build for App Review; Android: promote the internal build to production with a staged rollout (start at 20 %).
 6. Web: `main` is already live; tag the release commit `v<version>`.
