@@ -18,7 +18,10 @@ const PORT = 8790;
 let dir: string;
 let server: ChildProcess;
 
-test.beforeAll(async () => {
+test.beforeAll(async ({ browserName }) => {
+  // beforeAll also runs for skipped projects: start only for Chromium, so
+  // parallel workers never compete for the port.
+  if (browserName !== 'chromium') return;
   dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nk-update-'));
   fs.cpSync('dist', dir, { recursive: true });
   server = spawn('node', ['scripts/serve-pages.js', dir, String(PORT)], {
@@ -29,7 +32,7 @@ test.beforeAll(async () => {
 
 test.afterAll(() => {
   server?.kill();
-  fs.rmSync(dir, { recursive: true, force: true });
+  if (dir) fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('a new version is offered and applied with Yenile', async ({ page }) => {
