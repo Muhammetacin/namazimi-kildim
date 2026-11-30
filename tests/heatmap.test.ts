@@ -6,11 +6,9 @@ import {
   leadingBlanks,
   periodLabel,
   periodOf,
-  YEAR_STEP,
   yearLayout,
-  yearScrollOffset,
 } from '../src/components/heatmap';
-import { scrollX } from '../src/components/YearHeatmap';
+import { yearCellSize } from '../src/components/YearHeatmap';
 import { localDate, weekdayIndex } from '../src/domain/local-date';
 import { tokens } from '../src/theme/tokens';
 import { testI18n } from './support/i18n';
@@ -113,27 +111,19 @@ describe('year (NK-040)', () => {
     expect(layout.dates).toContain('2028-02-29');
     expect(layout.leading).toBe(5); // 1 January 2028 is a Saturday
   });
-  test('opens scrolled to the current month', () => {
-    const layout = yearLayout(2026);
-    expect(yearScrollOffset(layout, d('2026-01-20'))).toBe(0);
-    expect(yearScrollOffset(layout, d('2026-11-29'))).toBe(
-      (layout.monthColumns[10] - 1) * YEAR_STEP,
-    );
-  });
 });
 
-describe('year scroll position in both directions', () => {
-  // content 589, viewport 300 → at most 289 can be scrolled.
-  test('LTR: from the left, clamped', () => {
-    expect(scrollX(110, 589, 300, false, false)).toBe(110);
-    expect(scrollX(500, 589, 300, false, true)).toBe(289);
+describe('whole year without scrolling (2026-11-30)', () => {
+  test('53 weeks fit a 360 pt phone and a laptop column', () => {
+    for (const width of [328, 344, 608]) {
+      const { step, gap, cell } = yearCellSize(width, 53);
+      expect(step * 53 + 6).toBeLessThanOrEqual(width);
+      expect(cell + gap).toBeCloseTo(step);
+      expect(cell).toBeGreaterThan(4);
+    }
   });
-  test('RTL native: counted from the physical left edge', () => {
-    expect(scrollX(0, 589, 300, true, false)).toBe(289);
-    expect(scrollX(110, 589, 300, true, false)).toBe(179);
-    expect(scrollX(500, 589, 300, true, false)).toBe(0);
-  });
-  test('RTL web: negative scrollLeft from the right edge', () => {
-    expect(scrollX(110, 589, 300, true, true)).toBe(-110);
+  test('cells never grow past 12 pt; small cells use a 1 pt gap', () => {
+    expect(yearCellSize(2000, 53)).toEqual({ step: 14, gap: 2, cell: 12 });
+    expect(yearCellSize(344, 53).gap).toBe(1);
   });
 });

@@ -6,7 +6,10 @@ import { LANGUAGE_OPTIONS } from './languages';
 
 type Props = { value: Language; onChange: (language: Language) => void };
 
-/** Six flag cards; the selected card has a check and an emerald border (NK-045). */
+/**
+ * Flag cards in two columns, so all languages fit without scrolling; the
+ * selected card has a check and an emerald border (NK-045).
+ */
 export function LanguageList({ value, onChange }: Props) {
   return (
     <View style={styles.list} accessibilityRole="radiogroup">
@@ -44,8 +47,10 @@ export function LanguageList({ value, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
-  list: { gap: 10 },
+  list: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   card: {
+    flexGrow: 1,
+    flexBasis: '40%',
     minHeight: tokens.touchTarget,
     flexDirection: 'row',
     alignItems: 'center',
@@ -53,16 +58,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: tokens.colors.border,
     borderRadius: tokens.radius.card,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     backgroundColor: tokens.colors.card,
   },
   selected: {
     borderColor: tokens.colors.primary,
     backgroundColor: tokens.colors.activeRow,
   },
-  left: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  name: { color: tokens.colors.text, fontSize: tokens.typography.body },
+  left: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+  name: {
+    flexShrink: 1,
+    color: tokens.colors.text,
+    fontSize: tokens.typography.body,
+  },
   check: {
     color: tokens.colors.primary,
     fontSize: tokens.typography.body,

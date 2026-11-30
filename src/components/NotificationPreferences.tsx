@@ -13,7 +13,9 @@ import { Button } from './Button';
 import { OnboardingSteps } from './OnboardingSteps';
 import { Select } from './Select';
 import { ReminderStatus } from './ReminderStatus';
-import { RadioRow, SectionHeading, SettingRow } from './SettingsParts';
+import { SectionHeading, SettingRow } from './SettingsParts';
+import { Spacer, useFit } from './fit';
+import { useReminders } from '../services/reminders';
 import { SvgIcon } from './SvgIcon';
 import { TextButton } from './TextButton';
 import { Toggle } from './Toggle';
@@ -35,6 +37,8 @@ type Props = {
  */
 export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
   const { t } = useTranslation();
+  const { compact } = useFit();
+  const reminders = useReminders();
   const prefs = app.settings.notifications;
   const update = (change: Partial<NotificationSettings>) =>
     app
@@ -51,15 +55,22 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
       ) : (
         <OnboardingSteps current={2} />
       )}
-      <View style={styles.icon}>
-        <SvgIcon name="bell" size={56} color={tokens.colors.primary} />
-      </View>
-      <View style={styles.centre}>
-        <Text accessibilityRole="header" style={styles.heading}>
-          {t('notifications.heading')}
-        </Text>
-        <Text style={styles.muted}>{t('notifications.subtitle')}</Text>
-      </View>
+      {!compact && (
+        <View style={styles.icon}>
+          <SvgIcon name="bell" size={56} color={tokens.colors.primary} />
+        </View>
+      )}
+      {/* From Ayarlar the back header already names the screen. */}
+      {!(compact && mode === 'settings') && (
+        <View style={styles.centre}>
+          <Text accessibilityRole="header" style={styles.heading}>
+            {t('notifications.heading')}
+          </Text>
+          {!compact && (
+            <Text style={styles.muted}>{t('notifications.subtitle')}</Text>
+          )}
+        </View>
+      )}
       {/* In onboarding the system asks at "Hazırım"; Android reports
           "denied" before the first question, so no status row there. */}
       {mode === 'settings' && <ReminderStatus enabled={prefs.enabled} />}
@@ -67,7 +78,12 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
         <Toggle
           label={t('notifications.enabled')}
           value={prefs.enabled}
-          onChange={(enabled) => update({ enabled })}
+          onChange={(enabled) => {
+            void update({ enabled });
+            // From Ayarlar, turning reminders on asks for the permission when
+            // still possible; onboarding asks at "Hazırım" (NK-052).
+            if (enabled && mode === 'settings') void reminders.request();
+          }}
         />
       </SettingRow>
       {prefs.enabled && (
@@ -100,17 +116,25 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
               </View>
             ))}
           </View>
-          <SectionHeading>{t('notifications.timing')}</SectionHeading>
-          <View accessibilityRole="radiogroup">
-            {NOTIFICATION_LEAD_MINUTES.map((minutes) => (
-              <RadioRow
-                key={minutes}
-                label={t(`notifications.lead.${minutes}`)}
-                selected={prefs.leadMinutes === minutes}
-                onPress={() => update({ leadMinutes: minutes })}
-              />
-            ))}
-          </View>
+          {/* A select instead of four radio rows: the screen must fit
+              without scrolling (owner decision 2026-11-30). */}
+          <SettingRow label={t('notifications.timing')} select>
+            <Select
+              label={t('notifications.timing')}
+              value={String(prefs.leadMinutes)}
+              options={NOTIFICATION_LEAD_MINUTES.map((minutes) => ({
+                value: String(minutes),
+                label: t(`notifications.lead.${minutes}`),
+              }))}
+              onChange={(value) =>
+                update({
+                  leadMinutes: Number(
+                    value,
+                  ) as NotificationSettings['leadMinutes'],
+                })
+              }
+            />
+          </SettingRow>
           <SettingRow label={t('notifications.sound')} select>
             <Select
               label={t('notifications.sound')}
@@ -134,14 +158,31 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
           </SettingRow>
         </>
       )}
-      <Button
-        label={
-          mode === 'settings' ? t('notifications.done') : t('onboarding.ready')
-        }
-        onPress={onDone}
-      />
-      {mode === 'onboarding' && onSkip && (
-        <TextButton label={t('onboarding.skip')} onPress={onSkip} />
+      <Spacer />
+      {mode === 'onboarding' && onSkip && compact ? (
+        // Short windows: "Şimdilik atla" beside "Hazırım", so both fit.
+        <View style={styles.actions}>
+          <View style={styles.skip}>
+            <TextButton label={t('onboarding.skip')} onPress={onSkip} />
+          </View>
+          <View style={styles.primary}>
+            <Button label={t('onboarding.ready')} onPress={onDone} />
+          </View>
+        </View>
+      ) : (
+        <>
+          <Button
+            label={
+              mode === 'settings'
+                ? t('notifications.done')
+                : t('onboarding.ready')
+            }
+            onPress={onDone}
+          />
+          {mode === 'onboarding' && onSkip && (
+            <TextButton label={t('onboarding.skip')} onPress={onSkip} />
+          )}
+        </>
       )}
     </>
   );
@@ -158,6 +199,9 @@ const styles = StyleSheet.create({
   },
   muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
   five: { flexDirection: 'row' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  skip: { flex: 1 },
+  primary: { flex: 2 },
   column: { flex: 1, alignItems: 'center' },
   label: { color: tokens.colors.text, fontSize: 11 },
 });

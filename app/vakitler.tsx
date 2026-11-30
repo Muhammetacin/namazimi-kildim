@@ -3,6 +3,7 @@ import { StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { DateNavigator } from '../src/components/DateNavigator';
 import { EmptyState } from '../src/components/EmptyState';
+import { useFit } from '../src/components/fit';
 import { clockTime } from '../src/components/home-text';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
@@ -33,6 +34,7 @@ export default function Times() {
 function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   const { t, i18n } = useTranslation();
   const now = useNow();
+  const { compact } = useFit();
   // An offset from today keeps "Bugün" correct when midnight passes.
   const [offset, setOffset] = useState(0);
   const { schedule, settings, records } = app;
@@ -48,7 +50,10 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   return (
     <Screen>
       <ScreenHeader location={settings.location.name} />
-      <Text accessibilityRole="header" style={styles.title}>
+      <Text
+        accessibilityRole="header"
+        style={[styles.title, compact && styles.compactTitle]}
+      >
         {t('times.title')}
       </Text>
       <DateNavigator
@@ -81,6 +86,7 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
 
 const styles = StyleSheet.create({
   title: { color: tokens.colors.text, fontSize: 25, fontWeight: '600' },
+  compactTitle: { fontSize: 20 },
   method: {
     color: tokens.colors.muted,
     fontSize: tokens.typography.small,

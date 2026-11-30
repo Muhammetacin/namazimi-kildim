@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { NARROW_WIDTH } from './SettingsParts';
+import { useFit } from './fit';
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -39,6 +40,7 @@ export function Select<T extends string>({
   const [open, setOpen] = useState(false);
   // On narrow phones the row stacks and the select takes the full width.
   const narrow = useWindowDimensions().width < NARROW_WIDTH;
+  const { compact } = useFit();
   const current = options.find((o) => o.value === value) ?? options[0];
   return (
     <>
@@ -69,7 +71,8 @@ export function Select<T extends string>({
         onRequestClose={() => setOpen(false)}
       >
         <Pressable
-          style={styles.backdrop}
+          // Short windows: less margin, so the whole list fits unscrolled.
+          style={[styles.backdrop, compact && styles.compactBackdrop]}
           onPress={() => setOpen(false)}
           accessibilityLabel={t('common.close')}
         >
@@ -138,11 +141,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: tokens.spacing.lg,
   },
+  compactBackdrop: { padding: tokens.spacing.sm },
   sheet: {
     alignSelf: 'center',
     width: '100%',
     maxWidth: 420,
-    maxHeight: '80%',
+    maxHeight: '100%',
     backgroundColor: tokens.colors.background,
     borderRadius: tokens.radius.card,
     padding: tokens.spacing.md,

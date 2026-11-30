@@ -148,6 +148,7 @@ shot track-year
 open_link ayarlar
 ui wait 'Ayarlar'
 shot settings
+open_link ayarlar/bildirimler
 ui wait 'Verildi'
 shot settings-reminders
 # Exact alarms: read by modules/exact-alarm. Set the access explicitly both
@@ -158,7 +159,7 @@ relaunch() {
   adb shell am start -W -n "$app_id/.MainActivity" > /dev/null
   sleep 3
   # Revoking the access stops the app; it restarts on Saat.
-  open_link ayarlar
+  open_link ayarlar/bildirimler
 }
 adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM deny
 relaunch
@@ -167,6 +168,7 @@ shot settings-exact-off
 adb shell appops set "$app_id" SCHEDULE_EXACT_ALARM allow
 relaunch
 ui wait 'Açık'
+open_link ayarlar
 ui wait "Sürüm $(python3 -c 'import json; print(json.load(open("app.json"))["expo"]["version"])')"
 
 # --- Hidden diagnostics screen: Intl time zones, Adhan and cities on Hermes. ---
@@ -180,8 +182,8 @@ done
 grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
 grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml
 
-# --- Arabic (NK-049): language from Ayarlar, RTL after the restart. ---
-open_link ayarlar
+# --- Arabic (NK-049): language from Ayarlar → Genel, RTL after the restart. ---
+open_link ayarlar/genel
 ui tap 'Uygulama dili: Türkçe'
 ui tap 'العربية'
 adb shell am force-stop "$app_id"

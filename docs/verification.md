@@ -188,3 +188,18 @@ Not covered by any job:
 - VoiceOver/TalkBack, visual comparison with v1.3, 200 % text: owner device test, [device-acceptance.md](device-acceptance.md).
 - TestFlight, Play beta and store submission: need the owner's accounts ([release.md](release.md)).
 - The Maestro year total does not see yesterday's record on 1 January (yesterday belongs to the previous year).
+
+## Fit without scrolling (owner decision 2026-11-30)
+
+| Check                                                                                                                                                                                                                                                                                                 | Where                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| No visible scroll container can scroll, on every screen and state (onboarding with search results, Saat, Vakitler, Takip week/month/year, Gün Detayı, Ayarlar and its five sub-screens, the language dialog) at 360×560, 375×667, 390×844, 430×932, 768×1024, 1024×768, 1280×720, 1366×768, 1920×1080 | Playwright, Chromium (`e2e/fit.spec.ts`)    |
+| The same in German (longest texts) and Arabic (RTL) at 360×560 and 1280×720                                                                                                                                                                                                                           | Playwright, Chromium                        |
+| A phone held sideways shows "Telefonunu dik tut"; a laptop window does not                                                                                                                                                                                                                            | Playwright (touch emulation), Jest          |
+| Onboarding buttons visible without scrolling on the iOS simulator and Android emulator                                                                                                                                                                                                                | Maestro (`assertVisible` instead of scroll) |
+
+Not covered by any job:
+
+- Very large system text (e.g. 200 %): scrolling is the accepted fallback; checked on a device (NK-076).
+- Rare states with an extra message (GPS denied, import confirmation) on the smallest windows.
+- Windows lower than 560 pt (e.g. a phone browser with both toolbars on an iPhone SE): checked on a device.

@@ -149,6 +149,8 @@
     "asrLabel": "İkindi hesaplaması",
     "reminders": "Namaz hatırlatmaları",
     "notificationPrefs": "Bildirim tercihleri",
+    "on": "Açık",
+    "off": "Kapalı",
     "language": "Uygulama dili",
     "timeFormat": "Saat biçimi",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Şehirler yükleniyor…",
     "tooShort": "Aramak için en az 2 harf yaz.",
     "noResults": "“{{query}}” için sonuç bulunamadı.",
+    "moreResults": "Daha fazla sonuç var; aramayı daralt.",
     "denied": "Konum izni verilmedi. Şehrini aşağıdan seçebilirsin.",
     "deniedPermanent": "Konum izni kapalı. Cihaz ayarlarından açabilir veya şehrini aşağıdan seçebilirsin.",
     "unavailable": "Konum servisleri kapalı veya bu cihazda kullanılamıyor. Şehrini aşağıdan seçebilirsin.",
@@ -288,5 +291,9 @@
     "installDetail": "Ana ekrandan aç, internetsiz de çalışsın",
     "iosInstall": "Yüklemek için Safari'de Paylaş düğmesine dokun ve \"Ana Ekrana Ekle\"yi seç.",
     "section": "Uygulama"
+  },
+  "orientation": {
+    "title": "Telefonunu dik tut",
+    "body": "Namazımı Kıldım! dikey ekranda kullanılır."
   }
 }

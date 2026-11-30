@@ -149,6 +149,8 @@
     "asrLabel": "Asr-Berechnung",
     "reminders": "Gebetserinnerungen",
     "notificationPrefs": "Benachrichtigungen anpassen",
+    "on": "An",
+    "off": "Aus",
     "language": "App-Sprache",
     "timeFormat": "Zeitformat",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Städte werden geladen…",
     "tooShort": "Gib mindestens 2 Buchstaben ein.",
     "noResults": "Keine Ergebnisse für „{{query}}“.",
+    "moreResults": "Weitere Treffer; Suche verfeinern.",
     "denied": "Die Standortberechtigung wurde nicht erteilt. Du kannst deine Stadt unten auswählen.",
     "deniedPermanent": "Die Standortberechtigung ist ausgeschaltet. Schalte sie in den Geräteeinstellungen ein oder wähle deine Stadt unten aus.",
     "unavailable": "Die Standortdienste sind aus oder auf diesem Gerät nicht verfügbar. Du kannst deine Stadt unten auswählen.",
@@ -288,5 +291,9 @@
     "installDetail": "Vom Startbildschirm öffnen, auch offline",
     "iosInstall": "Zum Installieren in Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Halte dein Telefon aufrecht",
+    "body": "Namazımı Kıldım! funktioniert im Hochformat."
   }
 }

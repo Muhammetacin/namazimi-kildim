@@ -14,7 +14,7 @@ Shared accessible UI components; follow Final Design v1.3.
 
 - `SegmentedControl`: the Hafta / Ay / Yıl switch (tabs with selected state).
 - `HeatGrid`: week and month heatmap, Monday first, day numbers, today outlined, future days inactive.
-- `YearHeatmap`: 9 pt year grid in a horizontal scroll that opens at today's month. Cells are below the 48 pt target, so month labels (open the month view) and a text summary are the accessible route.
+- `YearHeatmap`: year grid with all weeks side by side, cells sized to the width (no scrolling). Cells are below the 48 pt target, so month labels (open the month view) and a text summary are the accessible route.
 - `HeatLegend`, `DayRing` (0/5 hides the arc), `BackHeader` (‹ title for sub-screens).
 - `heatmap.ts`: pure period, colour and year-layout helpers (tested without rendering).
 
@@ -22,5 +22,11 @@ Shared accessible UI components; follow Final Design v1.3.
 
 - `OnboardingSteps` (Dil · Konum · Başla), `WelcomeDial`, `LanguageList` with `LanguageFlag` (built-in SVG flags) and `languages.ts`.
 - `LocationPicker` and `NotificationPreferences`: one component, two modes (`onboarding` with stepper; `settings` with back header and "Tamam").
-- `OptionCard` (city and "Konumumu kullan" cards), `Select` (list dialog, same on iOS, Android and web; 45 % wide, under its label on phones narrower than 360 pt), `Toggle`, `SectionHeading`, `SettingRow`, `LinkRow`, `RadioRow`, `TextButton`.
+- `OptionCard` (city and "Konumumu kullan" cards), `Select` (list dialog, same on iOS, Android and web; 45 % wide, under its label on phones narrower than 360 pt), `Toggle`, `SectionHeading`, `SettingRow`, `LinkRow`, `TextButton`.
 - `direction.ts`: `useLayoutRtl()` and `chevrons()` for arrows that follow the reading direction.
+
+## Fit without scrolling (2026-11-30)
+
+- `fit.tsx`: `useFit()` (compact spacing below 800 pt height), `FitBox` (gives a dial or ring the largest size that fits the height left over), `FitList` (shows as many items as fit, with a "more" line) and `Spacer`.
+- `Screen` fills the window; its scroll view only scrolls as a fallback (very large text).
+- `RotateNotice`: a phone browser held sideways shows "Telefonunu dik tut" (web only).

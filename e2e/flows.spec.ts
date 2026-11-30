@@ -56,7 +56,7 @@ test('a day: Kıldım, times, tracking, day detail and 12-hour clock', async ({
   await expect(page.getByLabel('29 Kasım 2026, 2/5')).toBeVisible();
   await expect(page.getByLabel('Bu ay kılınan: 2 Namaz')).toBeVisible();
 
-  await page.goto('ayarlar');
+  await page.goto('ayarlar/genel');
   await page.getByLabel('Saat biçimi: 24 saat').click();
   await page.getByRole('radio', { name: '12 saat' }).click();
   await expect(page.getByLabel('Saat biçimi: 12 saat')).toBeVisible();
@@ -109,7 +109,10 @@ test.describe('accessibility (NK-067)', () => {
       ['takip/2026-11-28', 'detay'],
       ['ayarlar', 'ayarlar'],
       ['ayarlar/konum', 'konum'],
+      ['ayarlar/vakitler', 'ayar-vakitler'],
       ['ayarlar/bildirimler', 'bildirimler'],
+      ['ayarlar/genel', 'genel'],
+      ['ayarlar/veri', 'veri'],
     ]) {
       await page.goto(route);
       await page.waitForTimeout(400);

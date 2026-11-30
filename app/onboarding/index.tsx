@@ -6,7 +6,11 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { LanguageList } from '../../src/components/LanguageList';
 import { OnboardingSteps } from '../../src/components/OnboardingSteps';
 import { Screen } from '../../src/components/Screen';
-import { WelcomeDial } from '../../src/components/WelcomeDial';
+import { FitBox } from '../../src/components/fit';
+import {
+  WELCOME_DIAL_ASPECT,
+  WelcomeDial,
+} from '../../src/components/WelcomeDial';
 import { useApp } from '../../src/services/app-context';
 import { tokens } from '../../src/theme/tokens';
 
@@ -25,7 +29,18 @@ export default function Welcome() {
   return (
     <Screen>
       <OnboardingSteps current={0} />
-      <WelcomeDial label={t('onboarding.welcome.dialLabel')} />
+      {/* The dial takes the height left over; on short windows it shrinks
+          or disappears, so the screen never scrolls. */}
+      <FitBox aspect={WELCOME_DIAL_ASPECT} maxWidth={250}>
+        {(width) =>
+          width >= 72 ? (
+            <WelcomeDial
+              width={width}
+              label={t('onboarding.welcome.dialLabel')}
+            />
+          ) : null
+        }
+      </FitBox>
       <View style={styles.centre}>
         <Text accessibilityRole="header" style={styles.title}>
           {t('app.name')}

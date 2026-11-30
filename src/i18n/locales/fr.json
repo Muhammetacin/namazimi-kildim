@@ -149,6 +149,8 @@
     "asrLabel": "Calcul de l'Asr",
     "reminders": "Rappels de prière",
     "notificationPrefs": "Préférences de notification",
+    "on": "Activé",
+    "off": "Désactivé",
     "language": "Langue de l'app",
     "timeFormat": "Format de l'heure",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Chargement des villes…",
     "tooShort": "Tape au moins 2 lettres pour rechercher.",
     "noResults": "Aucun résultat pour « {{query}} ».",
+    "moreResults": "Plus de résultats ; précisez la recherche.",
     "denied": "L'autorisation de localisation n'a pas été accordée. Tu peux choisir ta ville ci-dessous.",
     "deniedPermanent": "L'autorisation de localisation est désactivée. Active-la dans les réglages de l'appareil ou choisis ta ville ci-dessous.",
     "unavailable": "Les services de localisation sont désactivés ou indisponibles sur cet appareil. Tu peux choisir ta ville ci-dessous.",
@@ -288,5 +291,9 @@
     "installDetail": "Ouvre-la depuis l'écran d'accueil, même hors ligne",
     "iosInstall": "Pour l'installer, touche le bouton Partager dans Safari et choisis « Sur l'écran d'accueil ».",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Tenez votre téléphone droit",
+    "body": "Namazımı Kıldım! s’utilise en mode portrait."
   }
 }

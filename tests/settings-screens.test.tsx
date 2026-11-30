@@ -10,8 +10,11 @@ import OnboardingNotifications from '../app/onboarding/bildirimler';
 import Welcome from '../app/onboarding/index';
 import OnboardingLocation from '../app/onboarding/konum';
 import SettingsNotifications from '../app/ayarlar/bildirimler';
+import SettingsData from '../app/ayarlar/veri';
+import SettingsGeneral from '../app/ayarlar/genel';
 import Settings from '../app/ayarlar/index';
 import SettingsLocation from '../app/ayarlar/konum';
+import SettingsTimes from '../app/ayarlar/vakitler';
 import { EXPORT_FORMAT } from '../src/application/data-transfer';
 import type { Language } from '../src/domain/settings';
 import { createI18n } from '../src/i18n';
@@ -385,7 +388,8 @@ describe('notifications (NK-047)', () => {
     expect(screen.queryByText('Şimdilik atla')).toBeNull();
     expect(screen.queryByLabelText('3. Başla')).toBeNull();
     fireEvent.press(screen.getByLabelText('Yatsı bildirimi'));
-    fireEvent.press(screen.getByLabelText('15 dakika önce'));
+    fireEvent.press(screen.getByLabelText('Bildirim zamanı: Vakit girdiğinde'));
+    fireEvent.press(await screen.findByLabelText('15 dakika önce'));
     fireEvent.press(screen.getByLabelText('Vakit bitmeden hatırlat'));
     fireEvent.press(screen.getByLabelText('Bildirim sesi: Hafif ses'));
     fireEvent.press(await screen.findByLabelText('Sessiz'));
@@ -415,54 +419,82 @@ describe('notifications (NK-047)', () => {
 });
 
 describe('Ayarlar (NK-048, NK-051)', () => {
-  test('sections, autosave of method, asr, language and 12/24 h, real version', async () => {
-    const backend = createMemoryBackend();
-    backend.preferences.set('onboarding', { completed: true });
-    renderWith(<Settings />, backend);
-    for (const heading of [
-      'KONUM',
-      'NAMAZ VAKİTLERİ',
-      'BİLDİRİMLER',
-      'GENEL',
-      'VERİ VE GİZLİLİK',
-    ])
-      expect(await screen.findByText(heading)).toBeTruthy();
+  test('menu: one row per group with its current value; real version', async () => {
+    renderWith(<Settings />);
+    expect(
+      await screen.findByLabelText('Konum, Evergem, Belçika'),
+    ).toBeTruthy();
+    expect(
+      screen.getByLabelText('Namaz vakitleri, Diyanet · Maliki/Şafii/Hanbeli'),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Bildirimler, Açık')).toBeTruthy();
+    expect(screen.getByLabelText('Genel, Türkçe · 24 saat')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
+    ).toBeTruthy();
+    expect(screen.getByLabelText('Otomatik konum')).toBeTruthy();
     expect(screen.getByText('Sürüm 0.1.0')).toBeTruthy();
     expect(screen.queryByText(/Prototip/)).toBeNull();
+  });
 
-    fireEvent.press(screen.getByLabelText('Hesaplama yöntemi: Diyanet'));
+  test('menu rows open their screens; back returns', async () => {
+    renderWith(<Settings />);
+    fireEvent.press(await screen.findByLabelText('Konum, Evergem, Belçika'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/konum');
+    fireEvent.press(
+      screen.getByLabelText('Namaz vakitleri, Diyanet · Maliki/Şafii/Hanbeli'),
+    );
+    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/vakitler');
+    fireEvent.press(screen.getByLabelText('Bildirimler, Açık'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/bildirimler');
+    fireEvent.press(screen.getByLabelText('Genel, Türkçe · 24 saat'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/genel');
+    fireEvent.press(
+      screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
+    );
+    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/veri');
+    fireEvent.press(screen.getByLabelText('Geri'));
+    expect(mockRouter.back).toHaveBeenCalled();
+  });
+
+  test('Namaz vakitleri: method and asr are saved at once', async () => {
+    const backend = createMemoryBackend();
+    renderWith(<SettingsTimes />, backend);
+    fireEvent.press(await screen.findByLabelText('Hesaplama yöntemi: Diyanet'));
     fireEvent.press(await screen.findByLabelText('ISNA'));
     fireEvent.press(
       await screen.findByLabelText('İkindi hesaplaması: Maliki/Şafii/Hanbeli'),
     );
     fireEvent.press(await screen.findByLabelText('Hanefi'));
-    fireEvent.press(await screen.findByLabelText('Saat biçimi: 24 saat'));
-    fireEvent.press(await screen.findByLabelText('12 saat'));
     await waitFor(() =>
       expect(backend.preferences.get('settings')).toMatchObject({
         method: 'isna',
         asrSchool: 'hanafi',
+      }),
+    );
+    fireEvent.press(screen.getByText('Tamam'));
+    expect(mockRouter.back).toHaveBeenCalled();
+  });
+
+  test('Genel: 12/24 h and language are saved; onboarding stays done', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', { completed: true });
+    renderWith(<SettingsGeneral />, backend);
+    fireEvent.press(await screen.findByLabelText('Saat biçimi: 24 saat'));
+    fireEvent.press(await screen.findByLabelText('12 saat'));
+    await waitFor(() =>
+      expect(backend.preferences.get('settings')).toMatchObject({
         timeFormat: '12h',
       }),
     );
     fireEvent.press(screen.getByLabelText('Uygulama dili: Türkçe'));
     fireEvent.press(await screen.findByLabelText('Deutsch'));
-    expect(await screen.findByText('Einstellungen')).toBeTruthy();
+    expect(await screen.findByText('Allgemein')).toBeTruthy();
     expect(backend.preferences.get('onboarding')).toEqual({ completed: true });
   });
 
-  test('links to Konum and Bildirim tercihleri; back returns', async () => {
-    renderWith(<Settings />);
-    fireEvent.press(await screen.findByLabelText('Konum, Evergem, Belçika'));
-    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/konum');
-    fireEvent.press(screen.getByLabelText('Bildirim tercihleri'));
-    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/bildirimler');
-    fireEvent.press(screen.getByLabelText('Geri'));
-    expect(mockRouter.back).toHaveBeenCalled();
-  });
-
   test('labels next to selects never wrap', async () => {
-    renderWith(<Settings />);
+    renderWith(<SettingsTimes />);
     const label = await screen.findByText('Hesaplama yöntemi');
     expect(label.props.numberOfLines).toBe(1);
   });
@@ -474,7 +506,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
       prayer: 'fajr',
       recordedAt: '2026-11-28T06:30:00.000Z',
     });
-    renderWith(<Settings />, backend);
+    renderWith(<SettingsData />, backend);
     fireEvent.press(
       await screen.findByLabelText(
         'Verileri dışa aktar, Yedek dosyası (JSON) kaydet veya paylaş',
@@ -532,7 +564,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
         ],
       }),
     );
-    renderWith(<Settings />, backend);
+    renderWith(<SettingsData />, backend);
     fireEvent.press(
       await screen.findByLabelText(
         'Verileri içe aktar, Bir yedek dosyasından geri yükle',
@@ -558,7 +590,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
 
   test('import: wrong file and cancel are handled without changes', async () => {
     const backend = createMemoryBackend();
-    renderWith(<Settings />, backend);
+    renderWith(<SettingsData />, backend);
     mockFiles.pick.mockResolvedValueOnce('{"hello":1}');
     fireEvent.press(
       await screen.findByLabelText(
@@ -589,7 +621,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
   });
 
   test('privacy text: data only on this device, no account', async () => {
-    renderWith(<Settings />);
+    renderWith(<SettingsData />);
     expect(
       await screen.findByText(
         /Üyelik gerekmez; verilerin yalnızca bu cihazda saklanır/,

@@ -9,6 +9,7 @@ import {
 } from '../domain/prayer-times';
 import { formatLongDate } from '../i18n/format';
 import { tokens } from '../theme/tokens';
+import { useFit } from './fit';
 import { SvgIcon } from './SvgIcon';
 import { TrackingSquare } from './TrackingSquare';
 
@@ -25,6 +26,8 @@ type Props = {
 };
 
 export const TIME_ROW_HEIGHT = 64;
+/** Row height on short windows (fit without scrolling, 2026-11-30). */
+const COMPACT_ROW_HEIGHT = tokens.touchTarget;
 const META_LINE = 14;
 
 /**
@@ -44,6 +47,8 @@ export function TimesList({
   date,
 }: Props) {
   const { t } = useTranslation();
+  // Lower rows on short windows, so the six rows fit without scrolling.
+  const { compact } = useFit();
   const dateText = formatLongDate(t, date);
   const row = (event: TimeEvent) => {
     const prayer = isPrayerId(event) ? event : null;
@@ -58,15 +63,22 @@ export function TimesList({
         onPress={toggle}
         disabled={!toggle}
         accessible={false}
-        style={[styles.row, isActive && styles.activeRow]}
+        style={[
+          styles.row,
+          compact && styles.compactRow,
+          isActive && styles.activeRow,
+        ]}
       >
         <SvgIcon name={event === 'isha' ? 'moon' : 'sun'} />
         <View style={styles.labels}>
-          <View testID="balance-line" style={styles.balance} />
+          <View
+            testID="balance-line"
+            style={[styles.balance, compact && styles.compactMeta]}
+          />
           <Text style={styles.name}>{name}</Text>
           <Text
             testID="current-line"
-            style={styles.meta}
+            style={[styles.meta, compact && styles.compactMeta]}
             numberOfLines={1}
             importantForAccessibility={isActive ? 'auto' : 'no'}
             accessibilityElementsHidden={!isActive}
@@ -90,7 +102,11 @@ export function TimesList({
       </Pressable>
     );
   };
-  return <View style={styles.list}>{TIME_EVENTS.map(row)}</View>;
+  return (
+    <View style={[styles.list, compact && styles.compactList]}>
+      {TIME_EVENTS.map(row)}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -107,6 +123,9 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colors.card,
     minHeight: TIME_ROW_HEIGHT,
   },
+  compactRow: { minHeight: COMPACT_ROW_HEIGHT, paddingVertical: 1 },
+  compactList: { gap: 4 },
+  compactMeta: { height: 11, lineHeight: 11, fontSize: 10 },
   activeRow: {
     backgroundColor: tokens.colors.activeRow,
     borderColor: tokens.colors.activeRowBorder,

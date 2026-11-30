@@ -30,7 +30,12 @@ type Props = {
   compactTime: boolean;
   /** Text equivalent, e.g. "Öğle Namazı, vaktin bitmesine 1 sa 41 dk". */
   accessibilityLabel: string;
+  /** Fixed width (from FitBox); otherwise the full available width. */
+  width?: number;
 };
+
+/** Width / height of the dial, for FitBox. */
+export const DIAL_ASPECT = DIAL.width / DIAL.height;
 
 const TICKS = ticks();
 const c = tokens.colors;
@@ -72,6 +77,7 @@ export function PrayerDial(props: Props) {
       accessible
       accessibilityRole="image"
       accessibilityLabel={props.accessibilityLabel}
+      style={props.width ? { width: props.width } : styles.full}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       <Svg
@@ -218,4 +224,5 @@ function DialText({
 
 const styles = StyleSheet.create({
   layer: { ...StyleSheet.absoluteFillObject, direction: 'ltr' },
+  full: { width: '100%' },
 });

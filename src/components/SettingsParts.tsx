@@ -92,38 +92,6 @@ export function LinkRow({
   );
 }
 
-/** Radio line (Bildirim zamanı). */
-export function RadioRow({
-  label,
-  selected,
-  onPress,
-}: {
-  label: string;
-  selected: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityLabel={label}
-      accessibilityState={{ checked: selected }}
-      aria-checked={selected}
-      onPress={onPress}
-      style={styles.row}
-    >
-      <Text style={[styles.label, styles.text]}>{label}</Text>
-      <Text
-        style={styles.radio}
-        importantForAccessibility="no"
-        accessibilityElementsHidden
-        aria-hidden
-      >
-        {selected ? '●' : '○'}
-      </Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   heading: {
     marginTop: tokens.spacing.sm,
@@ -152,5 +120,4 @@ const styles = StyleSheet.create({
   stackedControl: { alignSelf: 'stretch' },
   label: { color: tokens.colors.text, fontSize: 15 },
   detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  radio: { color: tokens.colors.primary, fontSize: 16, paddingHorizontal: 8 },
 });

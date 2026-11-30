@@ -52,7 +52,7 @@ function TrackingScreen({
   const now = useNow();
   const today = app.schedule.today(now);
   // Six month rows must leave the totals visible on short phones.
-  const monthCell = useWindowDimensions().height < 760 ? 30 : 40;
+  const monthCell = useWindowDimensions().height < 760 ? 28 : 40;
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
   const period = periodOf(view.kind, view.anchor ?? today);

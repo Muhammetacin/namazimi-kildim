@@ -5,8 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../src/components/BackHeader';
 import { DailyTracker } from '../../src/components/DailyTracker';
 import { DateNavigator } from '../../src/components/DateNavigator';
-import { DayRing } from '../../src/components/DayRing';
+import { DAY_RING_SIZE, DayRing } from '../../src/components/DayRing';
 import { EmptyState } from '../../src/components/EmptyState';
+import { FitBox, useFit } from '../../src/components/fit';
 import { clockTime } from '../../src/components/home-text';
 import { Screen } from '../../src/components/Screen';
 import { TrackingSquare } from '../../src/components/TrackingSquare';
@@ -51,6 +52,7 @@ function DetailScreen({
   param: string | undefined;
 }) {
   const { t, i18n } = useTranslation();
+  const { compact } = useFit();
   const now = useNow();
   const today = app.schedule.today(now);
   const opened = parseLocalDate(param);
@@ -101,19 +103,28 @@ function DetailScreen({
         canNext={canNext}
         onStep={(d) => setDate(addDays(date, d))}
       />
-      <DayRing
-        count={count}
-        countText={t('detail.ringCount', { count })}
-        label={t('detail.ringLabel')}
-        accessibilityLabel={t('detail.ringAccessible', { count })}
-      />
-      <DailyTracker
-        date={date}
-        recorded={records.prayers}
-        onToggle={toggle}
-        showCount={false}
-        accessibilityHidden
-      />
+      {/* The ring takes the height left over (no scrolling). */}
+      <FitBox aspect={1} maxWidth={DAY_RING_SIZE} minHeight={72}>
+        {(size) => (
+          <DayRing
+            size={size}
+            count={count}
+            countText={t('detail.ringCount', { count })}
+            label={t('detail.ringLabel')}
+            accessibilityLabel={t('detail.ringAccessible', { count })}
+          />
+        )}
+      </FitBox>
+      {/* Short windows: the list below has the same squares. */}
+      {!compact && (
+        <DailyTracker
+          date={date}
+          recorded={records.prayers}
+          onToggle={toggle}
+          showCount={false}
+          accessibilityHidden
+        />
+      )}
       <View>
         {PRAYERS.map((prayer) => {
           const at = day[prayer];

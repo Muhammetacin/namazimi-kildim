@@ -149,6 +149,8 @@
     "asrLabel": "Asr calculation",
     "reminders": "Prayer reminders",
     "notificationPrefs": "Notification preferences",
+    "on": "On",
+    "off": "Off",
     "language": "App language",
     "timeFormat": "Time format",
     "formats": {
@@ -225,6 +227,7 @@
     "loadingCities": "Loading cities…",
     "tooShort": "Type at least 2 letters to search.",
     "noResults": "No results for “{{query}}”.",
+    "moreResults": "More results; refine your search.",
     "denied": "Location permission was not granted. You can choose your city below.",
     "deniedPermanent": "Location permission is off. You can turn it on in the device settings or choose your city below.",
     "unavailable": "Location services are off or not available on this device. You can choose your city below.",
@@ -288,5 +291,9 @@
     "installDetail": "Open it from your home screen, also offline",
     "iosInstall": "To install, tap the Share button in Safari and choose \"Add to Home Screen\".",
     "section": "App"
+  },
+  "orientation": {
+    "title": "Hold your phone upright",
+    "body": "Namazımı Kıldım! works in portrait."
   }
 }
