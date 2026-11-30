@@ -88,7 +88,10 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
       </SettingRow>
       {prefs.enabled && (
         <>
-          <SectionHeading>{t('notifications.which')}</SectionHeading>
+          {/* Short windows: the five named boxes speak for themselves. */}
+          {!compact && (
+            <SectionHeading>{t('notifications.which')}</SectionHeading>
+          )}
           <View style={styles.five}>
             {PRAYERS.map((prayer) => (
               <View key={prayer} style={styles.column}>

@@ -53,8 +53,10 @@ def locate(label: str, attempts: int = 14, tap: bool = True):
     width, height = size()
     for attempt in range(attempts):
         point = find(dump(), label)
-        # A tap needs the node clear of the bottom edge; a check only needs it.
-        if point and (not tap or point[1] < height * 0.9):
+        # A tap needs the node clear of the system navigation bar at the
+        # bottom edge; a check only needs it. Screens fit without scrolling
+        # (2026-11-30), so primary buttons sit low on the screen.
+        if point and (not tap or point[1] < height * 0.95):
             if not tap:
                 return point
             # Tap only on a settled layout (keyboard or scroll animations).

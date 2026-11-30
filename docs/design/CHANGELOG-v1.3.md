@@ -57,7 +57,7 @@ panel exist only in the prototype and are not part of the app.
 | Performance budget: web start JS ≤ 450 KB gzip, city data ≤ 2.5 MB gzip (lazy), Android cold start ≤ 2.5 s on the CI emulator | 2026-11-30 | NK-067 |
 | Privacy policy with placeholders for publisher and contact until the owner fills them in            | 2026-11-30 | NK-068 |
 | Privacy policy publisher and contact: Muhammet Cin, muhammetacin@gmail.com                         | 2026-11-30 | NK-068 |
-| Every screen fits the window without scrolling: phones in portrait from 360 × 560, tablets, laptops (narrow column; dials and rings scale with the height). Scrolling remains only as a fallback for very large system text | 2026-11-30 | NK-067 |
+| Every screen fits the window without scrolling: phones in portrait from 320 × 568, tablets, laptops (narrow column; dials and rings scale with the height). Scrolling remains only as a fallback for very large system text | 2026-11-30 | NK-067 |
 | Ayarlar is a short menu (Konum, Otomatik konum, Namaz vakitleri, Bildirimler, Genel, Veri ve gizlilik); each group is its own screen | 2026-11-30 | NK-048 |
 | Bildirim zamanı is a select instead of four radio rows; the language cards are two columns | 2026-11-30 | NK-045, NK-047 |
 | City search shows as many results as fit, with "refine your search" when more exist | 2026-11-30 | NK-046 |

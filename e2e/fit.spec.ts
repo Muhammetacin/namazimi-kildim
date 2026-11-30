@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 /**
  * Every screen fits the window without scrolling (owner decision
- * 2026-11-30): phones in portrait from 360 × 560, tablets and laptops.
+ * 2026-11-30): phones in portrait from 320 × 568, tablets and laptops.
  * Phones in landscape get the "turn your phone" notice instead.
  * Chromium only: layout is the same in every engine, and this walks many
  * window sizes. FIT_SHOTS=dir saves a screenshot of every screen.
@@ -10,6 +10,7 @@ import { expect, test, type Page } from '@playwright/test';
 const NOW = new Date('2026-11-29T12:00:00Z');
 
 const SIZES: [number, number][] = [
+  [320, 568],
   [360, 560],
   [375, 667],
   [390, 844],
@@ -26,6 +27,7 @@ const LANGUAGE_SIZES: [string, string, [number, number][]][] = [
     'de',
     'Deutsch',
     [
+      [320, 568],
       [360, 560],
       [1280, 720],
     ],
@@ -34,6 +36,7 @@ const LANGUAGE_SIZES: [string, string, [number, number][]][] = [
     'ar',
     'العربية',
     [
+      [320, 568],
       [360, 560],
       [1280, 720],
     ],
