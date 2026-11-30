@@ -1,0 +1,48 @@
+name: Android test APK
+# Every change on main builds the Android app and publishes it as the
+# pre-release "android-test", so it can be installed on a phone directly.
+# Test build only: signed with the default debug key (store signing: Epic 10).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec expo prebuild --platform android --no-install
+      - name: Build Android release
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Publish as pre-release "android-test"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=namazimi-kildim-test.apk
+          cp android/app/build/outputs/apk/release/app-release.apk "$apk"
+          version=$(node -p "require('./app.json').expo.version")
+          notes="Test build ${version} from ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d)). Install on Android: download the APK on the phone, open it and allow installing from this source. Not for the Play Store."
+          if gh release view android-test > /dev/null 2>&1; then
+            gh release upload android-test "$apk" --clobber
+            gh release edit android-test --notes "$notes" --prerelease
+          else
+            gh release create android-test "$apk" --prerelease --target "$GITHUB_SHA" \
+              --title "Android test build" --notes "$notes"
+          fi

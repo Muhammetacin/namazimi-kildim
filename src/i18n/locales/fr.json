@@ -279,5 +279,13 @@
       "default": "Rappels de prière (son par défaut)",
       "silent": "Rappels de prière (silencieux)"
     }
+  },
+  "pwa": {
+    "updateReady": "Une nouvelle version de l'app est prête.",
+    "updateAction": "Recharger",
+    "install": "Installer l'app",
+    "installDetail": "Ouvre-la depuis l'écran d'accueil, même hors ligne",
+    "iosInstall": "Pour l'installer, touche le bouton Partager dans Safari et choisis « Sur l'écran d'accueil ».",
+    "section": "App"
   }
 }

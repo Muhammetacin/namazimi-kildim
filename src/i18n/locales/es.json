@@ -279,5 +279,13 @@
       "default": "Recordatorios de oración (sonido predeterminado)",
       "silent": "Recordatorios de oración (silencio)"
     }
+  },
+  "pwa": {
+    "updateReady": "Hay una nueva versión de la app lista.",
+    "updateAction": "Recargar",
+    "install": "Instalar la app",
+    "installDetail": "Ábrela desde la pantalla de inicio, también sin conexión",
+    "iosInstall": "Para instalarla, toca el botón Compartir en Safari y elige «Añadir a pantalla de inicio».",
+    "section": "App"
   }
 }

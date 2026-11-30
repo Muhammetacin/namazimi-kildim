@@ -279,5 +279,13 @@
       "default": "Gebetserinnerungen (Standardton)",
       "silent": "Gebetserinnerungen (lautlos)"
     }
+  },
+  "pwa": {
+    "updateReady": "Eine neue Version der App ist bereit.",
+    "updateAction": "Neu laden",
+    "install": "App installieren",
+    "installDetail": "Vom Startbildschirm öffnen, auch offline",
+    "iosInstall": "Zum Installieren in Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.",
+    "section": "App"
   }
 }

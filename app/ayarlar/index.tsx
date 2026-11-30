@@ -14,6 +14,7 @@ import { applyDeviceLocation } from '../../src/application/location';
 import { BackHeader } from '../../src/components/BackHeader';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
+import { InstallApp } from '../../src/components/InstallApp';
 import { LanguageFlag } from '../../src/components/LanguageFlag';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
 import { ReminderStatus } from '../../src/components/ReminderStatus';
@@ -267,6 +268,8 @@ function SettingsBody({ app }: { app: Ready }) {
           }
         />
       </SettingRow>
+
+      <InstallApp />
 
       <SectionHeading>{t('settings.sections.data')}</SectionHeading>
       <Text style={styles.muted}>{t('settings.privacy')}</Text>
