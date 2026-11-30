@@ -47,6 +47,7 @@ export function Screen({ children }: { children: ReactNode }) {
     <SafeAreaView style={styles.safe}>
       <View ref={root} style={styles.fill}>
         <ScrollView
+          onLayout={(event) => setViewport(event.nativeEvent.layout.height)}
           // The content fills the window; it scrolls only when it cannot
           // fit (very large text, tiny windows: owner decision 2026-11-30).
           contentContainerStyle={[
