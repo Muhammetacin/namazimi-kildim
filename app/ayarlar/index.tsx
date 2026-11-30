@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   createExport,
@@ -43,6 +43,7 @@ import { cityCatalog, deviceLocation } from '../../src/services/cities';
 import { useClock } from '../../src/services/clock';
 import { appVersion } from '../../src/services/app-version';
 import { fileTransfer } from '../../src/services/file-transfer';
+import { privacyPolicyUrl } from '../../src/services/links';
 import { useReminders } from '../../src/services/reminders';
 import { tokens } from '../../src/theme/tokens';
 
@@ -273,6 +274,12 @@ function SettingsBody({ app }: { app: Ready }) {
 
       <SectionHeading>{t('settings.sections.data')}</SectionHeading>
       <Text style={styles.muted}>{t('settings.privacy')}</Text>
+      <LinkRow
+        label={t('settings.privacyPolicy')}
+        onPress={() =>
+          void Linking.openURL(privacyPolicyUrl(settings.language))
+        }
+      />
       <LinkRow
         label={t('settings.export')}
         detail={t('settings.exportDetail')}

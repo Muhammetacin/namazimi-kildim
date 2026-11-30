@@ -10,10 +10,12 @@ async function finishOnboarding(page: Page) {
   await visible(page, 'Devam et →').click();
   await page.getByLabel('Şehir veya ülke ara').fill('Gent');
   await page
-    .getByLabel(/^Gent, Belçika, /)
+    .getByRole('radio', { name: /^Gent, Belçika/ })
     .first()
     .click();
-  await expect(page.getByLabel('Gent, Belçika, Seçili konum')).toBeVisible();
+  await expect(
+    page.getByRole('radio', { name: /Gent, Belçika.*Seçili konum/ }),
+  ).toBeVisible();
   await visible(page, 'Devam et →').click();
   await visible(page, 'Hazırım →').click();
   await expect(visible(page, 'Bugün')).toBeVisible();
@@ -97,4 +99,20 @@ test('manifest and icons for installation (NK-059)', async ({
     .locator('link[rel="apple-touch-icon"]')
     .getAttribute('href');
   expect((await request.get(touch!)).ok()).toBe(true);
+});
+
+test('privacy policy: public page in eight languages (NK-068)', async ({
+  page,
+}) => {
+  await page.goto('privacy/');
+  await expect(
+    page.getByRole('heading', { name: 'Gizlilik Politikası' }),
+  ).toBeVisible();
+  for (const lang of ['tr', 'en', 'nl', 'fr', 'de', 'ar', 'it', 'es'])
+    await expect(page.locator(`section#${lang}[lang="${lang}"]`)).toHaveCount(
+      1,
+    );
+  await expect(page.locator('section#ar')).toHaveAttribute('dir', 'rtl');
+  // Not the app shell.
+  await expect(page.locator('#root')).toHaveCount(0);
 });

@@ -172,7 +172,8 @@
       "newerVersion": "Diese Sicherung stammt aus einer neueren Version der App. Aktualisiere zuerst die App.",
       "failed": "Der Import konnte nicht abgeschlossen werden. Bereits hinzugefügte Einträge bleiben erhalten; du kannst es erneut versuchen."
     },
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "privacyPolicy": "Datenschutzerklärung"
   },
   "onboarding": {
     "steps": {

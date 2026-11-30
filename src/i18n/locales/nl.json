@@ -172,7 +172,8 @@
       "newerVersion": "Deze back-up komt van een nieuwere versie van de app. Werk de app eerst bij.",
       "failed": "Het importeren kon niet worden voltooid. Al toegevoegde registraties blijven bewaard; je kunt het opnieuw proberen."
     },
-    "version": "Versie {{version}}"
+    "version": "Versie {{version}}",
+    "privacyPolicy": "Privacybeleid"
   },
   "onboarding": {
     "steps": {

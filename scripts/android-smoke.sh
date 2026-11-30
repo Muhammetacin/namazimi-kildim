@@ -61,6 +61,19 @@ alarms=$(adb shell dumpsys alarm | grep -c "$app_id" || true)
 echo "Pending alarms for the app: $alarms"
 [[ "$alarms" -ge 1 ]]
 
+# --- Cold start budget (NK-067): ≤ 2.5 s on the CI emulator, median of 3. ---
+starts=()
+for run in 1 2 3; do
+  adb shell am force-stop "$app_id"
+  sleep 1
+  total=$(adb shell am start -W -n "$app_id/.MainActivity" | tr -d '\r' | awk -F': ' '/TotalTime/ {print $2}')
+  starts+=("$total")
+  sleep 3
+done
+median=$(printf '%s\n' "${starts[@]}" | sort -n | sed -n 2p)
+echo "Cold start (ms): ${starts[*]}; median $median"
+[[ "$median" -le 2500 ]]
+
 # --- Onboarding is not shown again after a restart (NK-050). ---
 adb shell am force-stop "$app_id"
 adb shell am start -W -n "$app_id/.MainActivity" > /dev/null

@@ -38,7 +38,12 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.namazimikildim.app"
+      "bundleIdentifier": "com.namazimikildim.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.namazimikildim.app",
@@ -46,7 +51,14 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/adaptive-monochrome.png",
         "backgroundColor": "#F5EEE3"
-      }
+      },
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -57,6 +69,16 @@
     "userInterfaceStyle": "light",
     "experiments": {
       "baseUrl": "/namazimi-kildim"
+    },
+    "locales": {
+      "tr": "./locales/ios/tr.json",
+      "en": "./locales/ios/en.json",
+      "nl": "./locales/ios/nl.json",
+      "fr": "./locales/ios/fr.json",
+      "de": "./locales/ios/de.json",
+      "ar": "./locales/ios/ar.json",
+      "it": "./locales/ios/it.json",
+      "es": "./locales/ios/es.json"
     }
   }
 }

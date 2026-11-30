@@ -60,6 +60,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build:web
+      - run: pnpm check:budget
       - name: Verify native JS bundles
         run: pnpm exec expo export --platform all
   web-browsers:
@@ -109,6 +110,8 @@ jobs:
       - name: Build Android release
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
+      - name: Install Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -121,13 +124,15 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: bash scripts/android-smoke.sh
+          script: bash scripts/android-smoke.sh && bash scripts/maestro.sh android
       - name: Upload Android screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: android-screenshots
-          path: /tmp/*-android.png
+          path: |
+            /tmp/*-android.png
+            /tmp/maestro/
           if-no-files-found: ignore
   ios-smoke:
     needs: quality
@@ -148,10 +153,16 @@ jobs:
         run: pod install
       - name: iOS simulator build and startup
         run: bash scripts/ios-smoke.sh
+      - name: Install Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - name: Maestro flows (iOS)
+        run: bash scripts/maestro.sh ios
       - name: Upload iOS screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-screenshots
-          path: /tmp/*-ios.png
+          path: |
+            /tmp/*-ios.png
+            /tmp/maestro/
           if-no-files-found: ignore

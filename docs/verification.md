@@ -168,3 +168,23 @@ Not covered by any job:
 - Chrome's install prompt (`beforeinstallprompt` does not fire in automation) and the installed PWA window.
 - Windows browsers (flags are SVG now, so the emoji problem no longer applies).
 - The first GitHub Pages deployment needs the one-time Pages setting (see [deploy.md](deploy.md)).
+
+## Epic 10 coverage and gaps
+
+| Check                                                                                                                         | Where                                             |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| E2E with a fixed clock: onboarding, Kıldım, times, tracking, day detail edit, totals, 12-hour clock, no future records        | Playwright, three browsers (`e2e/flows.spec.ts`)  |
+| axe: no serious or critical WCAG 2.1 A/AA findings on welcome, Saat, Vakitler, Takip, Gün Detayı, Ayarlar, Konum, Bildirimler | Playwright, Chromium                              |
+| Hidden screens are inert on the web (no keyboard focus behind the visible screen)                                             | axe (aria-hidden-focus)                           |
+| Contrast of text colours (muted 4.56:1 on paper)                                                                              | Jest (`tests/palette.test.ts`)                    |
+| Performance budget: start JS ≤ 450 KB gzip, city data ≤ 2.5 MB gzip                                                           | CI `quality` (`pnpm check:budget`)                |
+| Android cold start ≤ 2.5 s (median of 3, `am start -W` TotalTime: until the first frame)                                      | Android smoke                                     |
+| Maestro: onboarding, record yesterday, kept after restart, year total — Android and iOS                                       | CI (`maestro/*.yaml`, screenshots in the job log) |
+| Privacy policy page in eight languages, online and offline, not replaced by the app                                           | Playwright                                        |
+| iOS permission texts in eight languages                                                                                       | `locales/ios`, prebuild                           |
+
+Not covered by any job:
+
+- VoiceOver/TalkBack, visual comparison with v1.3, 200 % text: owner device test, [device-acceptance.md](device-acceptance.md).
+- TestFlight, Play beta and store submission: need the owner's accounts ([release.md](release.md)).
+- The Maestro year total does not see yesterday's record on 1 January (yesterday belongs to the previous year).

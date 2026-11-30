@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "Namazımı Kıldım!",
+  "NSLocationWhenInUseUsageDescription": "Namaz vakitlerini bulunduğun yere göre hesaplamak için konumun bir kez kullanılır. Konumun kaydedilmez ve paylaşılmaz."
+}

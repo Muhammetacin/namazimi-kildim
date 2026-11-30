@@ -172,7 +172,8 @@
       "newerVersion": "This backup is from a newer version of the app. Please update the app first.",
       "failed": "The import could not be completed. Records already added are kept; you can try again."
     },
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "privacyPolicy": "Privacy policy"
   },
   "onboarding": {
     "steps": {

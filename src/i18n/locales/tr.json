@@ -172,7 +172,8 @@
       "newerVersion": "Bu yedek uygulamanın daha yeni bir sürümünden. Önce uygulamayı güncelle.",
       "failed": "İçe aktarma tamamlanamadı. Eklenen kayıtlar korunur; tekrar deneyebilirsin."
     },
-    "version": "Sürüm {{version}}"
+    "version": "Sürüm {{version}}",
+    "privacyPolicy": "Gizlilik politikası"
   },
   "onboarding": {
     "steps": {

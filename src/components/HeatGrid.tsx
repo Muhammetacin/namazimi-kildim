@@ -93,6 +93,8 @@ export function HeatGrid({
                   count,
                 })}
                 accessibilityState={{ disabled: future, selected: isToday }}
+                aria-disabled={future}
+                aria-current={isToday ? 'date' : undefined}
                 disabled={future}
                 onPress={() => onSelect(date)}
                 style={[

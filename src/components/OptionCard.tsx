@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
-import { chevrons, useLayoutRtl } from './direction';
+import { Chevron } from './Chevron';
 
 type Props = {
   title: string;
@@ -25,15 +25,20 @@ export function OptionCard({
   testID,
 }: Props) {
   const radio = selected !== undefined;
-  const arrow = chevrons(useLayoutRtl()).forward;
   return (
     <Pressable
       testID={testID}
       accessibilityRole={radio ? 'radio' : 'button'}
-      accessibilityLabel={`${title}, ${detail}`}
+      // Native: one combined label; web: the name comes from the visible
+      // text (axe: label-content-name-mismatch).
+      accessibilityLabel={
+        Platform.OS === 'web' ? undefined : `${title}, ${detail}`
+      }
       accessibilityState={
         radio ? { checked: selected, disabled } : { disabled }
       }
+      aria-checked={radio ? selected : undefined}
+      aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={[
@@ -53,7 +58,7 @@ export function OptionCard({
           {selected && <View style={styles.dot} />}
         </View>
       ) : (
-        <Text style={styles.arrow}>{arrow}</Text>
+        <Chevron />
       )}
     </Pressable>
   );
@@ -84,7 +89,6 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: 2 },
   title: { color: tokens.colors.text, fontSize: 15, fontWeight: '600' },
   detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  arrow: { color: tokens.colors.muted, fontSize: 22 },
   radio: {
     width: 22,
     height: 22,

@@ -20,6 +20,7 @@ export function LanguageList({ value, onChange }: Props) {
             accessibilityLabel={option.name}
             accessibilityLanguage={option.language}
             accessibilityState={{ checked: selected }}
+            aria-checked={selected}
             onPress={() => onChange(option.language)}
             style={[styles.card, selected && styles.selected]}
           >
@@ -27,7 +28,14 @@ export function LanguageList({ value, onChange }: Props) {
               <LanguageFlag countryCode={option.flag} label="" />
               <Text style={styles.name}>{option.name}</Text>
             </View>
-            <Text style={styles.check}>{selected ? '✓' : ''}</Text>
+            <Text
+              style={styles.check}
+              importantForAccessibility="no"
+              accessibilityElementsHidden
+              aria-hidden
+            >
+              {selected ? '✓' : ''}
+            </Text>
           </Pressable>
         );
       })}

@@ -172,7 +172,8 @@
       "newerVersion": "Questo backup proviene da una versione più recente dell'app. Aggiorna prima l'app.",
       "failed": "Impossibile completare l'importazione. Le registrazioni già aggiunte restano salvate; puoi riprovare."
     },
-    "version": "Versione {{version}}"
+    "version": "Versione {{version}}",
+    "privacyPolicy": "Informativa sulla privacy"
   },
   "onboarding": {
     "steps": {
