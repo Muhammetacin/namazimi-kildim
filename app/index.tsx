@@ -66,6 +66,20 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   return (
     <Screen>
       <ScreenHeader location={city} pin />
+      {/* Active prayer above the dial (owner feedback 2026-11-30). */}
+      {text ? (
+        <View style={styles.centre}>
+          <Text accessibilityRole="header" style={styles.title}>
+            {text.title}
+          </Text>
+          <Text style={styles.muted}>{text.detail}</Text>
+        </View>
+      ) : (
+        <EmptyState
+          title={t('empty.noTimesTitle')}
+          body={t('empty.noTimesBody')}
+        />
+      )}
       {/* The dial takes the height left over, so the screen never scrolls. */}
       <FitBox aspect={DIAL_ASPECT} minHeight={160}>
         {(width) => (
@@ -88,19 +102,6 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           />
         )}
       </FitBox>
-      {text ? (
-        <View style={styles.centre}>
-          <Text accessibilityRole="header" style={styles.title}>
-            {text.title}
-          </Text>
-          <Text style={styles.muted}>{text.detail}</Text>
-        </View>
-      ) : (
-        <EmptyState
-          title={t('empty.noTimesTitle')}
-          body={t('empty.noTimesBody')}
-        />
-      )}
       <DailyTracker
         date={today}
         recorded={todayRecords.prayers}

@@ -64,3 +64,6 @@ panel exist only in the prototype and are not part of the app.
 | Year heatmap shows the whole year in the width (cells sized to the window) instead of a horizontal scroll | 2026-11-30 | NK-040 |
 | Short windows (< 800 pt high): tighter spacing, lower time rows, smaller titles; icons above headings and the welcome dial may disappear | 2026-11-30 | NK-067 |
 | Portrait only: native apps and the installed PWA are locked; a phone browser held sideways shows "Telefonunu dik tut" | 2026-11-30 | NK-067 |
+| Saat: the active prayer ("Yatsı Namazı" and its line) stands above the dial | 2026-11-30 | NK-033 |
+| Prayer check boxes are round (Saat, Vakitler, Gün Detayı, Bildirimler) | 2026-11-30 | NK-034 |
+| Back button of sub-screens: a 28 pt drawn chevron instead of the small "‹" | 2026-11-30 | NK-048 |
