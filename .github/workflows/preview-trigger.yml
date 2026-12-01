@@ -1,0 +1,16 @@
+name: Web preview trigger
+# A push to an epic-* branch republishes GitHub Pages from main, which builds
+# the newest epic branch into /preview/ (pages.yml).
+on:
+  push:
+    branches: ['epic-*']
+permissions:
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -R "$GITHUB_REPOSITORY"

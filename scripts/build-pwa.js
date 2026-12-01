@@ -15,6 +15,9 @@ const path = require('node:path');
 const dist = path.resolve(process.argv[2] ?? 'dist');
 const app = require('../app.json').expo;
 const base = `${(app.experiments?.baseUrl ?? '').replace(/\/$/, '')}/`;
+// EXPO_PUBLIC_APP_VARIANT=preview: the test build of an epic branch,
+// served under <base>preview/ next to the released app (2026-12-01).
+const preview = process.env.EXPO_PUBLIC_APP_VARIANT === 'preview';
 const THEME = '#086347';
 const BACKGROUND = '#F5EEE3';
 
@@ -83,7 +86,17 @@ index = index
 if (!index.includes('rel="manifest"'))
   throw new Error('index.html: no </head>');
 fs.writeFileSync(indexPath, index);
-fs.writeFileSync(path.join(dist, '404.html'), index);
+// GitHub Pages only uses the top-level 404.html: an unknown address under
+// the preview goes to the preview instead of opening the released app.
+const toPreview = preview
+  ? ''
+  : `<script>if (location.pathname.indexOf(${JSON.stringify(
+      `${base}preview/`,
+    )}) === 0) location.replace(${JSON.stringify(`${base}preview/`)});</script>\n    `;
+fs.writeFileSync(
+  path.join(dist, '404.html'),
+  index.replace('<head>', `<head>\n    ${toPreview}`),
+);
 
 // Precache everything except the source maps, metadata and the SW itself.
 const files = walk(dist)
@@ -103,8 +116,16 @@ const list = JSON.stringify(
 const sw = template
   .replace("'__VERSION__'", JSON.stringify(version))
   .replace("'__BASE__'", JSON.stringify(base))
+  .replace("'__SKIP__'", JSON.stringify(preview ? '' : `${base}preview/`))
+  .replace("'__PREFIX__'", JSON.stringify(preview ? 'nkp-' : 'nk-'))
   .replace('= __FILES__.map', `= ${list}.map`);
-for (const placeholder of ["'__VERSION__'", "'__BASE__'", '= __FILES__.map'])
+for (const placeholder of [
+  "'__VERSION__'",
+  "'__BASE__'",
+  "'__SKIP__'",
+  "'__PREFIX__'",
+  '= __FILES__.map',
+])
   if (sw.includes(placeholder)) throw new Error(`sw.js: ${placeholder} left`);
 fs.writeFileSync(path.join(dist, 'sw.js'), sw);
 fs.writeFileSync(

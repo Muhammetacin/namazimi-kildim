@@ -1,15 +1,17 @@
 name: Android test APK
 # Every change on main builds the Android app and publishes it as the
 # pre-release "android-test", so it can be installed on a phone directly.
+# An epic-* branch builds the preview app instead (own app id and name,
+# installs next to the released app): pre-release "android-preview".
 # Test build only: signed with the default debug key (store signing: Epic 10).
 on:
   push:
-    branches: [main]
+    branches: [main, 'epic-*']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: android-apk
+  group: android-apk-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   apk:
@@ -27,22 +29,32 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: pnpm install --frozen-lockfile
+      - name: Preview variant (epic branch)
+        if: startsWith(github.ref_name, 'epic-')
+        run: |
+          node scripts/preview-variant.js
+          echo "EXPO_PUBLIC_APP_VARIANT=preview" >> "$GITHUB_ENV"
       - run: pnpm exec expo prebuild --platform android --no-install
       - name: Build Android release
         working-directory: android
         run: ./gradlew assembleRelease --no-daemon
-      - name: Publish as pre-release "android-test"
+      - name: Publish as pre-release "android-test" (or "android-preview")
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          tag=android-test
           apk=namazimi-kildim-test.apk
+          case "$GITHUB_REF_NAME" in epic-*)
+            tag=android-preview
+            apk=namazimi-kildim-preview.apk ;;
+          esac
           cp android/app/build/outputs/apk/release/app-release.apk "$apk"
           version=$(node -p "require('./app.json').expo.version")
-          notes="Test build ${version} from ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d)). Install on Android: download the APK on the phone, open it and allow installing from this source. Not for the Play Store."
-          if gh release view android-test > /dev/null 2>&1; then
-            gh release upload android-test "$apk" --clobber
-            gh release edit android-test --notes "$notes" --prerelease
+          notes="Test build ${version} from ${GITHUB_REF_NAME} ${GITHUB_SHA::7} ($(date -u +%Y-%m-%d)). Install on Android: download the APK on the phone, open it and allow installing from this source. Not for the Play Store."
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" "$apk" --clobber
+            gh release edit "$tag" --notes "$notes" --prerelease --target "$GITHUB_SHA"
           else
-            gh release create android-test "$apk" --prerelease --target "$GITHUB_SHA" \
-              --title "Android test build" --notes "$notes"
+            gh release create "$tag" "$apk" --prerelease --target "$GITHUB_SHA" \
+              --title "Android ${tag#android-} build" --notes "$notes"
           fi
