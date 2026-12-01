@@ -116,3 +116,15 @@ export function yearLayout(year: number): YearLayout {
     monthColumns,
   };
 }
+
+/**
+ * Anchor of the period `delta` steps away (previous: -1, next: +1): a week,
+ * a calendar month or a calendar year.
+ */
+export function stepPeriod(period: Period, delta: -1 | 1): LocalDate {
+  const [year, month] = period.from.split('-').map(Number);
+  if (period.kind === 'week') return addDays(period.from, 7 * delta);
+  if (period.kind === 'year') return formatLocalDate(year + delta, 1, 1);
+  const index = year * 12 + (month - 1) + delta;
+  return formatLocalDate(Math.floor(index / 12), (index % 12) + 1, 1);
+}

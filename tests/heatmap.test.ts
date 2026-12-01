@@ -7,6 +7,7 @@ import {
   periodLabel,
   periodOf,
   yearLayout,
+  stepPeriod,
 } from '../src/components/heatmap';
 import { yearCellSize } from '../src/components/YearHeatmap';
 import { localDate, weekdayIndex } from '../src/domain/local-date';
@@ -125,5 +126,25 @@ describe('whole year without scrolling (2026-11-30)', () => {
   test('cells never grow past 12 pt; small cells use a 1 pt gap', () => {
     expect(yearCellSize(2000, 53)).toEqual({ step: 14, gap: 2, cell: 12 });
     expect(yearCellSize(344, 53).gap).toBe(1);
+  });
+});
+
+describe('previous and next period (2026-12-01)', () => {
+  const d = (value: string) => localDate(value);
+  test('weeks step by seven days across months and years', () => {
+    const week = periodOf('week', d('2026-12-31'));
+    expect(stepPeriod(week, 1)).toBe('2027-01-04');
+    expect(stepPeriod(week, -1)).toBe('2026-12-21');
+  });
+  test('months wrap around the year; years step by one', () => {
+    expect(stepPeriod(periodOf('month', d('2026-12-15')), 1)).toBe(
+      '2027-01-01',
+    );
+    expect(stepPeriod(periodOf('month', d('2026-01-15')), -1)).toBe(
+      '2025-12-01',
+    );
+    expect(stepPeriod(periodOf('year', d('2026-06-01')), -1)).toBe(
+      '2025-01-01',
+    );
   });
 });

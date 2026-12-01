@@ -23,7 +23,7 @@ Shared accessible UI components; follow Final Design v1.3.
 - `OnboardingSteps` (Dil · Konum · Başla), `WelcomeDial`, `LanguageList` with `LanguageFlag` (built-in SVG flags) and `languages.ts`.
 - `LocationPicker` and `NotificationPreferences`: one component, two modes (`onboarding` with stepper; `settings` with back header and "Tamam").
 - `OptionCard` (city and "Konumumu kullan" cards), `Select` (list dialog, same on iOS, Android and web; 45 % wide, under its label on phones narrower than 360 pt), `Toggle`, `SectionHeading`, `SettingRow`, `LinkRow`, `TextButton`.
-- `direction.ts`: `useLayoutRtl()` and `chevrons()` for arrows that follow the reading direction.
+- `direction.ts`: `useLayoutRtl()`; `ArrowButton` draws ‹ › as chevrons that follow the reading direction (DateNavigator, Takip period navigation).
 
 ## Fit without scrolling (2026-11-30)
 

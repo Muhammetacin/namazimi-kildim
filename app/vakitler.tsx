@@ -74,12 +74,15 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           records.toggle(date, prayer).catch(() => undefined)
         }
       />
-      <Text style={styles.method}>
-        {t('times.methodLine', {
-          method: methodLabel(t, settings.method),
-          asr: asrSchoolLabel(t, settings.asrSchool),
-        })}
-      </Text>
+      {/* Short windows: the method is in Ayarlar → Namaz vakitleri. */}
+      {!compact && (
+        <Text style={styles.method}>
+          {t('times.methodLine', {
+            method: methodLabel(t, settings.method),
+            asr: asrSchoolLabel(t, settings.asrSchool),
+          })}
+        </Text>
+      )}
     </Screen>
   );
 }

@@ -549,10 +549,10 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     expect(backend.preferences.size).toBe(0);
   });
 
-  test('labels next to selects never wrap', async () => {
+  test('labels next to selects take at most two lines', async () => {
     renderWith(<SettingsTimes />);
     const label = await screen.findByText('Hesaplama yöntemi');
-    expect(label.props.numberOfLines).toBe(1);
+    expect(label.props.numberOfLines).toBe(2);
   });
 
   test('export: versioned JSON with settings and records, through the share sheet', async () => {

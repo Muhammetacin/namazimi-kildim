@@ -121,7 +121,17 @@
     "legendLow": "0",
     "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} prayers recorded, {{complete}} days with all five prayers. Tap a month name to see its days.",
-    "openMonth": "Open {{month}}"
+    "openMonth": "Open {{month}}",
+    "previous": {
+      "week": "Previous week",
+      "month": "Previous month",
+      "year": "Previous year"
+    },
+    "next": {
+      "week": "Next week",
+      "month": "Next month",
+      "year": "Next year"
+    }
   },
   "settings": {
     "title": "Settings",
