@@ -19,4 +19,10 @@ while IFS= read -r file; do
 done < <(find /tmp/maestro "$OLDPWD/maestro" "$HOME/.maestro" -name 'maestro-*.png' \
   ! -name "*-android.png" ! -name "*-ios.png" 2>/dev/null)
 bash "$OLDPWD/scripts/print-png.sh" /tmp/maestro/*-"$platform".png
+# On failure show why (driver, device or flow): the end of Maestro's own log.
+# A fresh emulator/simulator holds no user data.
+if [[ "$status" != 0 ]]; then
+  log=$(find "$HOME/.maestro/tests" -name maestro.log 2>/dev/null | sort | tail -1)
+  [[ -n "$log" ]] && tail -n 60 "$log"
+fi
 exit "$status"
