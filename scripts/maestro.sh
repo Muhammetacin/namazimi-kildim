@@ -7,6 +7,13 @@ platform=$1
 export PATH="$HOME/.maestro/bin:$PATH"
 export MAESTRO_CLI_NO_ANALYTICS=1
 mkdir -p /tmp/maestro
+# The emulator can drop off adb for a moment after the long smoke test
+# ("device offline" in Maestro's log): reconnect and wait until it is up.
+if [[ "$platform" == android ]]; then
+  adb reconnect offline > /dev/null 2>&1 || true
+  timeout 120 adb wait-for-device
+  timeout 120 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+fi
 cd /tmp/maestro
 status=0
 maestro test --format junit --output "/tmp/maestro/report-$platform.xml" \
