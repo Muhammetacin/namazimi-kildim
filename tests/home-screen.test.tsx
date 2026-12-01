@@ -270,3 +270,34 @@ describe('kerahat (NK-078, NK-079)', () => {
     expect(home().queryByRole('button', { name: /^Kerahat vakti/ })).toBeNull();
   });
 });
+
+describe('abdest (NK-080 – NK-082)', () => {
+  test('"Abdest al" opens the window; "Abdestimi aldım" counts today; Geri al undoes', async () => {
+    const { home, backend } = app('2026-11-28T12:00:00Z');
+    await ready();
+    fireEvent.press(home().getByRole('button', { name: 'Abdest al' }));
+    expect(await screen.findByText('Abdest alıyorum')).toBeTruthy();
+    expect(screen.getByText(/Rabbi yessir ve lâ tuassir/)).toBeTruthy();
+    expect(screen.getByText('1/10 · Niyet ve besmele')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Sonraki adım'));
+    expect(screen.getByText('2/10 · Eller')).toBeTruthy();
+
+    fireEvent.press(screen.getByRole('button', { name: 'Abdestimi aldım' }));
+    expect(await home().findByText('Abdest kaydedildi · bugün 1')).toBeTruthy();
+    await waitFor(() =>
+      expect(backend.preferences.get('abdest')).toEqual({ '2026-11-28': 1 }),
+    );
+
+    fireEvent.press(home().getByText('Geri al'));
+    await waitFor(() => expect(backend.preferences.get('abdest')).toEqual({}));
+    expect(home().getByRole('button', { name: 'Abdest al' })).toBeTruthy();
+  });
+
+  test('closing the window saves nothing', async () => {
+    const { home, backend } = app('2026-11-28T12:00:00Z');
+    await ready();
+    fireEvent.press(home().getByRole('button', { name: 'Abdest al' }));
+    fireEvent.press(await screen.findByLabelText('Kapat'));
+    expect(backend.preferences.get('abdest')).toBeUndefined();
+  });
+});

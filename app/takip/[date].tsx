@@ -153,7 +153,12 @@ function DetailScreen({
           );
         })}
       </View>
-      <Text style={[styles.muted, styles.centre]}>{t('detail.hint')}</Text>
+      <Text style={styles.abdest}>
+        {t('abdest.day', { count: app.abdest[date ?? today] ?? 0 })}
+      </Text>
+      {!compact && (
+        <Text style={[styles.muted, styles.centre]}>{t('detail.hint')}</Text>
+      )}
     </Screen>
   );
 }
@@ -167,6 +172,12 @@ const styles = StyleSheet.create({
     borderBottomColor: tokens.colors.rowBorder,
   },
   name: { flex: 1, color: tokens.colors.text, fontSize: 15 },
+  abdest: {
+    color: tokens.colors.onWater,
+    fontSize: 14,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
 });

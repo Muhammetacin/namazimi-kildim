@@ -318,5 +318,67 @@
     "label": "Tempo di kerahat",
     "tooltip": "Ora è un tempo di kerahat (preghiera sconsigliata). Termina alle {{time}}.",
     "dial": "Tempi di kerahat: {{list}}"
+  },
+  "abdest": {
+    "take": "Fare l’abluzione",
+    "title": "Faccio l’abluzione",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Mio Signore, rendi facile e non difficile; mio Signore, completa nel bene.",
+    "done": "Ho fatto l’abluzione",
+    "close": "Chiudi",
+    "step": "{{n}}/{{total}}",
+    "previous": "Passo precedente",
+    "next": "Passo successivo",
+    "saved": "Abluzione salvata · oggi {{count}}",
+    "undo": "Annulla",
+    "steps": {
+      "intention": {
+        "title": "Intenzione e basmala",
+        "text": "Formulare l’intenzione e dire la basmala."
+      },
+      "hands": {
+        "title": "Mani",
+        "text": "Lavare le mani fino ai polsi tre volte, anche tra le dita."
+      },
+      "mouth": {
+        "title": "Bocca",
+        "text": "Sciacquare la bocca tre volte con l’acqua della mano destra."
+      },
+      "nose": {
+        "title": "Naso",
+        "text": "Aspirare l’acqua nel naso tre volte con la destra; pulire con la sinistra."
+      },
+      "face": {
+        "title": "Viso",
+        "text": "Lavare il viso tre volte, dall’attaccatura dei capelli al mento e fino alle orecchie."
+      },
+      "arms": {
+        "title": "Braccia",
+        "text": "Lavare il braccio destro, poi il sinistro, gomito compreso, tre volte."
+      },
+      "head": {
+        "title": "Testa",
+        "text": "Passare la mano bagnata su almeno un quarto della testa."
+      },
+      "ears": {
+        "title": "Orecchie",
+        "text": "Passare gli indici dentro le orecchie e i pollici dietro."
+      },
+      "neck": {
+        "title": "Collo",
+        "text": "Passare il dorso di tre dita sul collo."
+      },
+      "feet": {
+        "title": "Piedi",
+        "text": "Lavare il piede destro, poi il sinistro, caviglia compresa, tre volte, anche tra le dita."
+      }
+    },
+    "period": {
+      "week": "Abluzioni questa settimana: {{count}}",
+      "month": "Abluzioni questo mese: {{count}}",
+      "year": "Abluzioni quest’anno: {{count}}"
+    },
+    "day": "Abluzioni fatte: {{count}}"
   }
 }

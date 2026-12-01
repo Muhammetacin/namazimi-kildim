@@ -318,5 +318,67 @@
     "label": "Kerahat-Zeit",
     "tooltip": "Jetzt ist Kerahat-Zeit (Gebet unerwünscht). Sie endet um {{time}}.",
     "dial": "Kerahat-Zeiten: {{list}}"
+  },
+  "abdest": {
+    "take": "Abdest nehmen",
+    "title": "Ich nehme Abdest",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Mein Herr, mach es leicht, nicht schwer; mein Herr, vollende es zum Guten.",
+    "done": "Ich habe Abdest genommen",
+    "close": "Schließen",
+    "step": "{{n}}/{{total}}",
+    "previous": "Vorheriger Schritt",
+    "next": "Nächster Schritt",
+    "saved": "Abdest gespeichert · heute {{count}}",
+    "undo": "Rückgängig",
+    "steps": {
+      "intention": {
+        "title": "Absicht und Basmala",
+        "text": "Die Absicht fassen und die Basmala sprechen."
+      },
+      "hands": {
+        "title": "Hände",
+        "text": "Die Hände bis zu den Handgelenken dreimal waschen, auch zwischen den Fingern."
+      },
+      "mouth": {
+        "title": "Mund",
+        "text": "Den Mund dreimal mit Wasser aus der rechten Hand spülen."
+      },
+      "nose": {
+        "title": "Nase",
+        "text": "Dreimal Wasser mit der rechten Hand in die Nase ziehen; mit der linken reinigen."
+      },
+      "face": {
+        "title": "Gesicht",
+        "text": "Das Gesicht dreimal waschen, vom Haaransatz bis unter das Kinn und bis zu den Ohren."
+      },
+      "arms": {
+        "title": "Arme",
+        "text": "Den rechten, dann den linken Arm mit dem Ellbogen dreimal waschen."
+      },
+      "head": {
+        "title": "Kopf",
+        "text": "Mit nasser Hand über mindestens ein Viertel des Kopfes streichen."
+      },
+      "ears": {
+        "title": "Ohren",
+        "text": "Mit den Zeigefingern in die Ohren, mit den Daumen dahinter streichen."
+      },
+      "neck": {
+        "title": "Nacken",
+        "text": "Mit dem Rücken von drei Fingern über den Nacken streichen."
+      },
+      "feet": {
+        "title": "Füße",
+        "text": "Den rechten, dann den linken Fuß mit dem Knöchel dreimal waschen, auch zwischen den Zehen."
+      }
+    },
+    "period": {
+      "week": "Abdest diese Woche: {{count}}",
+      "month": "Abdest diesen Monat: {{count}}",
+      "year": "Abdest dieses Jahr: {{count}}"
+    },
+    "day": "Abdest genommen: {{count}}"
   }
 }

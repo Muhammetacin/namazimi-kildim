@@ -1,6 +1,7 @@
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { AbdestAction } from '../src/components/AbdestAction';
 import { Button } from '../src/components/Button';
 import { DailyTracker } from '../src/components/DailyTracker';
 import { EmptyState } from '../src/components/EmptyState';
@@ -109,7 +110,12 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
         />
       )}
       {/* The dial takes the height left over, so the screen never scrolls. */}
-      <FitBox aspect={DIAL_ASPECT} minHeight={160} grow={3} align="top">
+      <FitBox
+        aspect={DIAL_ASPECT}
+        minHeight={compact ? 112 : 160}
+        grow={3}
+        align="top"
+      >
         {(width) => (
           <PrayerDial
             width={width}
@@ -142,6 +148,12 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       {/* Room around Kıldım and above the tab bar, so the button has the
           focus (owner feedback 2026-11-30); the dial gives up the height. */}
       <View style={compact ? styles.actionCompact : styles.action}>
+        {/* Turquoise "Abdest al" above Kıldım (NK-080). */}
+        <AbdestAction
+          today={today}
+          count={app.abdest[today] ?? 0}
+          onAdd={app.addAbdest}
+        />
         <Button
           label={button.label}
           disabled={button.disabled}
@@ -160,11 +172,13 @@ const styles = StyleSheet.create({
   action: {
     flexGrow: 1,
     justifyContent: 'center',
+    gap: tokens.spacing.sm,
     paddingVertical: tokens.spacing.lg,
   },
   actionCompact: {
     flexGrow: 1,
     justifyContent: 'center',
+    gap: tokens.spacing.sm,
     paddingVertical: tokens.spacing.sm,
   },
   centre: { alignItems: 'center', gap: 5 },

@@ -318,5 +318,67 @@
     "label": "Kerahat time",
     "tooltip": "It is now a kerahat time (prayer is disliked). It ends at {{time}}.",
     "dial": "Kerahat times: {{list}}"
+  },
+  "abdest": {
+    "take": "Take abdest",
+    "title": "Taking abdest",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "My Lord, make it easy, not hard; my Lord, complete it with good.",
+    "done": "I took abdest",
+    "close": "Close",
+    "step": "{{n}}/{{total}}",
+    "previous": "Previous step",
+    "next": "Next step",
+    "saved": "Abdest saved · today {{count}}",
+    "undo": "Undo",
+    "steps": {
+      "intention": {
+        "title": "Intention and basmala",
+        "text": "Make the intention and say the basmala."
+      },
+      "hands": {
+        "title": "Hands",
+        "text": "Wash the hands up to the wrists three times, between the fingers too."
+      },
+      "mouth": {
+        "title": "Mouth",
+        "text": "Rinse the mouth three times with water from the right hand."
+      },
+      "nose": {
+        "title": "Nose",
+        "text": "Draw water into the nose three times with the right hand; clean it with the left."
+      },
+      "face": {
+        "title": "Face",
+        "text": "Wash the face three times, from the hairline to below the chin and to the ears."
+      },
+      "arms": {
+        "title": "Arms",
+        "text": "Wash the right, then the left arm, with the elbow, three times."
+      },
+      "head": {
+        "title": "Head",
+        "text": "Wipe at least a quarter of the head with a wet hand."
+      },
+      "ears": {
+        "title": "Ears",
+        "text": "Wipe inside the ears with the index fingers and behind them with the thumbs."
+      },
+      "neck": {
+        "title": "Neck",
+        "text": "Wipe the neck with the backs of three fingers."
+      },
+      "feet": {
+        "title": "Feet",
+        "text": "Wash the right, then the left foot, with the ankle, three times, between the toes too."
+      }
+    },
+    "period": {
+      "week": "Abdest this week: {{count}}",
+      "month": "Abdest this month: {{count}}",
+      "year": "Abdest this year: {{count}}"
+    },
+    "day": "Abdest taken: {{count}}"
   }
 }

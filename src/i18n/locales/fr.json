@@ -318,5 +318,67 @@
     "label": "Temps de kerahat",
     "tooltip": "C’est maintenant un temps de kerahat (prière déconseillée). Il se termine à {{time}}.",
     "dial": "Temps de kerahat : {{list}}"
+  },
+  "abdest": {
+    "take": "Faire les ablutions",
+    "title": "Je fais mes ablutions",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Seigneur, facilite et ne rends pas difficile ; Seigneur, achève dans le bien.",
+    "done": "J’ai fait mes ablutions",
+    "close": "Fermer",
+    "step": "{{n}}/{{total}}",
+    "previous": "Étape précédente",
+    "next": "Étape suivante",
+    "saved": "Ablutions enregistrées · aujourd’hui {{count}}",
+    "undo": "Annuler",
+    "steps": {
+      "intention": {
+        "title": "Intention et basmala",
+        "text": "Formuler l’intention et dire la basmala."
+      },
+      "hands": {
+        "title": "Mains",
+        "text": "Laver les mains jusqu’aux poignets trois fois, entre les doigts aussi."
+      },
+      "mouth": {
+        "title": "Bouche",
+        "text": "Rincer la bouche trois fois avec l’eau de la main droite."
+      },
+      "nose": {
+        "title": "Nez",
+        "text": "Aspirer l’eau par le nez trois fois avec la main droite ; nettoyer avec la gauche."
+      },
+      "face": {
+        "title": "Visage",
+        "text": "Laver le visage trois fois, de la racine des cheveux au menton et jusqu’aux oreilles."
+      },
+      "arms": {
+        "title": "Bras",
+        "text": "Laver le bras droit puis le gauche, coude compris, trois fois."
+      },
+      "head": {
+        "title": "Tête",
+        "text": "Passer la main mouillée sur au moins un quart de la tête."
+      },
+      "ears": {
+        "title": "Oreilles",
+        "text": "Passer les index dans les oreilles et les pouces derrière."
+      },
+      "neck": {
+        "title": "Nuque",
+        "text": "Passer le dos de trois doigts sur la nuque."
+      },
+      "feet": {
+        "title": "Pieds",
+        "text": "Laver le pied droit puis le gauche, cheville comprise, trois fois, entre les orteils aussi."
+      }
+    },
+    "period": {
+      "week": "Ablutions cette semaine : {{count}}",
+      "month": "Ablutions ce mois : {{count}}",
+      "year": "Ablutions cette année : {{count}}"
+    },
+    "day": "Ablutions faites : {{count}}"
   }
 }
