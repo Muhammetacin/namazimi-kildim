@@ -10,8 +10,23 @@ import {
 import { formatLongDate } from '../i18n/format';
 import { tokens } from '../theme/tokens';
 import { useFit } from './fit';
+
 import { SvgIcon } from './SvgIcon';
 import { TrackingSquare } from './TrackingSquare';
+import type { SvgIconName } from './SvgIcon';
+
+/**
+ * One icon per time (owner choice 2026-12-01): the sun's path through the
+ * day, then the moon.
+ */
+const TIME_ICONS: Record<TimeEvent, SvgIconName> = {
+  fajr: 'sun',
+  sunrise: 'sun',
+  dhuhr: 'sunHigh',
+  asr: 'haze',
+  maghrib: 'sunset',
+  isha: 'moon',
+};
 
 type Props = {
   day: DayPrayerTimes;
@@ -69,7 +84,7 @@ export function TimesList({
           isActive && styles.activeRow,
         ]}
       >
-        <SvgIcon name={event === 'isha' ? 'moon' : 'sun'} />
+        <SvgIcon name={TIME_ICONS[event]} />
         <View style={styles.labels}>
           <View
             testID="balance-line"
