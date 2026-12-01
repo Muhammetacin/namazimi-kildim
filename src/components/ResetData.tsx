@@ -96,13 +96,19 @@ export function ResetData({ onReset }: ResetProps) {
 }
 
 const styles = StyleSheet.create({
+  // Red outline button (owner decision 2026-12-01).
   action: {
     minHeight: tokens.touchTarget,
+    alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: tokens.spacing.md,
+    borderRadius: tokens.radius.small,
+    borderWidth: 1.5,
+    borderColor: tokens.colors.danger,
   },
   actionLabel: {
     color: tokens.colors.danger,
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '600',
   },
   backdrop: {

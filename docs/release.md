@@ -25,7 +25,7 @@ Everything that needs the owner's accounts is listed here in order. Secrets neve
 | `preview`     | internal (registered devices) | APK                               | quick device tests |
 | `production`  | App Store build → TestFlight  | AAB → Play internal track (draft) | beta and release   |
 
-Version numbers: `app.json` `version` is the user-facing version (0.1.0); build numbers are managed remotely by EAS (`appVersionSource: remote`, `autoIncrement`).
+Version numbers: `app.json` `version` is the user-facing version (1.0.0 since 2026-12-01); build numbers are managed remotely by EAS (`appVersionSource: remote`, `autoIncrement`).
 
 Run: GitHub → Actions → "EAS build (TestFlight / Play)" → Run workflow (platform, profile, submit). Without `EXPO_TOKEN` the workflow stops with an explanation.
 

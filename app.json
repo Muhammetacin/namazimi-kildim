@@ -3,7 +3,7 @@
     "name": "Namazımı Kıldım!",
     "slug": "namazimi-kildim",
     "scheme": "namazimikildim",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
