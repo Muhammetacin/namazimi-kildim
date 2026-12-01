@@ -30,6 +30,7 @@ test('empty export: schema, version, defaults and no records', async () => {
     exportedAt: '2026-11-29T12:00:00.000Z',
     settings: DEFAULT_SETTINGS,
     records: [],
+    abdest: {},
   });
   expect(exportFileName(localDate('2026-11-29'))).toBe(
     'namazimi-kildim-2026-11-29.json',
@@ -105,6 +106,34 @@ test('invalid settings fields fall back to defaults; invalid records are counted
     ok: true,
     settings: DEFAULT_SETTINGS,
     records: [],
+    abdest: {},
     invalid: 2,
   });
+});
+
+test('abdest counts: exported, merged on import, future days skipped', async () => {
+  const file = await createExport({
+    ...repos(),
+    abdest: { '2026-11-28': 2 },
+    now,
+  });
+  expect(file.abdest).toEqual({ '2026-11-28': 2 });
+  const parsed = parseImport(
+    serializeExport({ ...file, abdest: { '2026-11-28': 2, '2026-12-25': 1 } }),
+  );
+  if (!parsed.ok) throw new Error('not ok');
+  const merged: unknown[] = [];
+  await importData(
+    {
+      ...repos(),
+      saveSettings: async () => undefined,
+      mergeAbdest: async (counts) => void merged.push(counts),
+    },
+    parsed,
+    localDate('2026-11-29'),
+  );
+  expect(merged).toEqual([{ '2026-11-28': 2 }]);
+  // A 1.0.0 file has no abdest field: nothing to merge.
+  const old = parseImport(JSON.stringify({ ...file, abdest: undefined }));
+  expect(old.ok && old.abdest).toEqual({});
 });

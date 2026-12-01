@@ -1,3 +1,4 @@
+import { decodeAbdestCounts, type AbdestCounts } from '../domain/abdest';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
 import {
   compareRecords,
@@ -10,7 +11,8 @@ import type { SettingsRepository } from './settings-repository';
 
 /**
  * Local backup file (NK-051). Versioned so a later app can still read it.
- * It contains only what the user entered: settings and prayer records.
+ * It contains only what the user entered: settings, prayer records and the
+ * abdest count per day (optional: files from version 1.0.0 have none).
  */
 export const EXPORT_FORMAT = 'namazimi-kildim-export';
 export const EXPORT_VERSION = 1;
@@ -21,6 +23,7 @@ export type ExportFile = {
   readonly exportedAt: string;
   readonly settings: Settings;
   readonly records: readonly PrayerRecord[];
+  readonly abdest?: AbdestCounts;
 };
 
 const FIRST = '1900-01-01' as LocalDate;
@@ -29,6 +32,7 @@ const LAST = '9999-12-31' as LocalDate;
 export async function createExport(deps: {
   settings: SettingsRepository;
   records: PrayerRecordRepository;
+  abdest?: AbdestCounts;
   now: () => Date;
 }): Promise<ExportFile> {
   const [settings, records] = await Promise.all([
@@ -41,6 +45,7 @@ export async function createExport(deps: {
     exportedAt: deps.now().toISOString(),
     settings,
     records: [...records].sort(compareRecords),
+    abdest: deps.abdest ?? {},
   };
 }
 
@@ -57,6 +62,7 @@ export type ParsedImport =
       ok: true;
       settings: Settings;
       records: PrayerRecord[];
+      abdest: AbdestCounts;
       /** Entries that were not valid records; they are not imported. */
       invalid: number;
     }
@@ -97,6 +103,7 @@ export function parseImport(text: string): ParsedImport {
     ok: true,
     settings: decodeSettings(file.settings).value,
     records,
+    abdest: decodeAbdestCounts(file.abdest),
     invalid,
   };
 }
@@ -120,6 +127,8 @@ export async function importData(
     records: PrayerRecordRepository;
     /** Stores the restored settings (the app context applies them at once). */
     saveSettings: (settings: Settings) => Promise<void>;
+    /** Merges the abdest counts (a day never goes down). */
+    mergeAbdest?: (counts: AbdestCounts) => Promise<void>;
   },
   parsed: Extract<ParsedImport, { ok: true }>,
   today: LocalDate,
@@ -137,6 +146,13 @@ export async function importData(
     else existing += 1;
   }
   await deps.saveSettings(parsed.settings);
+  const pastAbdest = Object.fromEntries(
+    Object.entries(parsed.abdest).filter(
+      ([date]) => compareLocalDates(date as LocalDate, today) <= 0,
+    ),
+  );
+  if (deps.mergeAbdest && Object.keys(pastAbdest).length > 0)
+    await deps.mergeAbdest(pastAbdest);
   return { added, existing, skipped };
 }
 

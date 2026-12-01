@@ -191,6 +191,19 @@ export function storageContract(
       });
     });
 
+    test('abdest counts: round trip, empty when never written, gone after clearAll', async () => {
+      await expect(storage.readAbdest()).resolves.toBeNull();
+      await storage.writeAbdest({ '2026-12-01': 3, '2024-02-29': 1 });
+      await storage.close();
+      storage = await harness.open();
+      await expect(storage.readAbdest()).resolves.toEqual({
+        '2026-12-01': 3,
+        '2024-02-29': 1,
+      });
+      await storage.clearAll();
+      await expect(storage.readAbdest()).resolves.toBeNull();
+    });
+
     test('clearAll deletes records, settings and onboarding; storage stays usable', async () => {
       await storage.putRecord(record('2026-11-28', 'fajr'));
       await storage.putRecord(record('2024-02-29', 'isha'));

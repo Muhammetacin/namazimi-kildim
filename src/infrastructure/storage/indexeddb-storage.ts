@@ -11,6 +11,7 @@ import {
   type PrayerRecord,
 } from '../../domain/prayer-record';
 import {
+  ABDEST_KEY,
   ONBOARDING_KEY,
   PREFERENCES_TABLE,
   RECORDS_TABLE,
@@ -304,6 +305,8 @@ export async function openIndexedDbStorage(
     writeSettings: (settings) => writePreference(SETTINGS_KEY, settings),
     readOnboarding: () => readPreference(ONBOARDING_KEY),
     writeOnboarding: (state) => writePreference(ONBOARDING_KEY, state),
+    readAbdest: () => readPreference(ABDEST_KEY),
+    writeAbdest: (counts) => writePreference(ABDEST_KEY, counts),
     clearAll: () =>
       transact<void>([RECORDS_TABLE, PREFERENCES_TABLE], 'readwrite', (tx) => {
         tx.objectStore(RECORDS_TABLE).clear();

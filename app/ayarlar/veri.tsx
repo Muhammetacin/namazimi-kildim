@@ -60,6 +60,7 @@ function DataBody({ app }: { app: Ready }) {
       const file = await createExport({
         settings: app.services.settings,
         records: app.repository,
+        abdest: app.abdest,
         now: clock,
       });
       await fileTransfer.share(
@@ -99,6 +100,7 @@ function DataBody({ app }: { app: Ready }) {
         {
           records: app.repository,
           saveSettings: (next) => app.updateSettings(() => next),
+          mergeAbdest: app.mergeAbdest,
         },
         pending,
         app.schedule.today(clock()),

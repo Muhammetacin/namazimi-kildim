@@ -11,6 +11,7 @@ import {
 import { parseLocalDate } from '../../domain/local-date';
 import { PRAYERS } from '../../domain/prayer';
 import {
+  ABDEST_KEY,
   ONBOARDING_KEY,
   PREFERENCES_TABLE,
   RECORDS_TABLE,
@@ -215,6 +216,8 @@ export async function openSqliteStorage(
     writeSettings: (settings) => writePreference(SETTINGS_KEY, settings),
     readOnboarding: () => readPreference(ONBOARDING_KEY),
     writeOnboarding: (state) => writePreference(ONBOARDING_KEY, state),
+    readAbdest: () => readPreference(ABDEST_KEY),
+    writeAbdest: (counts) => writePreference(ABDEST_KEY, counts),
     clearAll: () =>
       guard(() =>
         // One transaction: everything is gone, or nothing is.
