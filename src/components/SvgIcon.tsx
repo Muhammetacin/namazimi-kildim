@@ -12,6 +12,33 @@ const shapes = {
     circles: [[12, 12, 4]],
   },
   moon: { paths: ['M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'], circles: [] },
+  // Prayer icons chosen by the owner on 2026-12-01.
+  // Öğle: bright sun at its highest point (twelve rays).
+  sunHigh: {
+    paths: [
+      'M12 6V2.5M15 6.8l1.25-2.16M17.2 9l2.16-1.25M18 12h3.5M17.2 15l2.16 1.25M15 17.2l1.25 2.16M12 18v3.5M9 17.2l-1.25 2.16M6.8 15l-2.16 1.25M6 12H2.5M6.8 9 4.64 7.75M9 6.8 7.75 4.64',
+    ],
+    circles: [[12, 12, 3.5]],
+  },
+  // İkindi: lower sun behind afternoon haze.
+  haze: {
+    paths: [
+      'M12 3v2M5.6 5.6 7 7M18.4 5.6 17 7M3 11h2M19 11h2',
+      'M8 14a4 4 0 0 1 8 0',
+      'M4 17h16M7 20h10',
+    ],
+    circles: [],
+  },
+  // Akşam: the sun going down below the horizon.
+  sunset: {
+    paths: [
+      'M7 16a5 5 0 0 1 10 0',
+      'M3 16h18M8 20h8',
+      'M12 3v6m-2.5-2.5L12 9l2.5-2.5',
+      'M4.5 10.5l1.5 1M19.5 10.5l-1.5 1',
+    ],
+    circles: [],
+  },
   bell: { paths: ['M5 17h14l-2-4V8a5 5 0 0 0-10 0v5ZM10 20h4'], circles: [] },
   search: { paths: ['m20 20-3.5-3.5'], circles: [[11, 11, 7]] },
   chevron: { paths: ['m9 5 7 7-7 7'], circles: [] },

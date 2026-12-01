@@ -72,3 +72,4 @@ panel exist only in the prototype and are not part of the app.
 | Takip: ‹ period › to browse earlier weeks, months and years (the future stays closed) | 2026-12-01 | NK-038, NK-039, NK-040 |
 | Tab bar: taller (64 pt, 62 on short windows) so labels are never cut; a line between the tabs | 2026-12-01 | NK-032 |
 | QA: arrows of date and period navigation are drawn chevrons; setting labels and select values may take two lines; city results measure each card; option labels follow the list direction | 2026-12-01 | NK-067 |
+| Vakitler icons (owner choice): Öğle a bright sun at its highest point, İkindi a sun behind haze, Akşam the sun going down; Sabah and Güneş keep the sun, Yatsı the moon | 2026-12-01 | NK-036 |
