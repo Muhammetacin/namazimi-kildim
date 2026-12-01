@@ -313,5 +313,10 @@
     "wait": "Sil ({{seconds}})",
     "confirm": "Sil",
     "failed": "Veriler silinemedi. Tekrar dene."
+  },
+  "kerahat": {
+    "label": "Kerahat vakti",
+    "tooltip": "Şu an kerahat vakti. {{time}} itibarıyla biter.",
+    "dial": "Kerahat vakitleri: {{list}}"
   }
 }

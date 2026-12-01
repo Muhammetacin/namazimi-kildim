@@ -313,5 +313,10 @@
     "wait": "Delete ({{seconds}})",
     "confirm": "Delete",
     "failed": "The data could not be deleted. Try again."
+  },
+  "kerahat": {
+    "label": "Kerahat time",
+    "tooltip": "It is now a kerahat time (prayer is disliked). It ends at {{time}}.",
+    "dial": "Kerahat times: {{list}}"
   }
 }

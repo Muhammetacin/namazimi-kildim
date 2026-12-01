@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 import type { ActivePeriod } from '../domain/active-period';
+import { kerahatWindows } from '../domain/kerahat';
 import {
   TIME_EVENTS,
   type DayPrayerTimes,
@@ -34,6 +35,9 @@ type Props = {
   width?: number;
 };
 
+/** Kerahat arcs run just outside the ring, inside the labels. */
+const KERAHAT_RADIUS = DIAL.ring + 7;
+
 /** Width / height of the dial, for FitBox. */
 export const DIAL_ASPECT = DIAL.width / DIAL.height;
 
@@ -54,6 +58,7 @@ export function PrayerDial(props: Props) {
   const { day, period, now, timeZone } = props;
   const nowMinute = localMinutes(now, timeZone);
   const span = activeSpan(period, timeZone);
+  const kerahat = kerahatWindows(day);
   const placed = placeLabels(
     TIME_EVENTS.flatMap((event) => {
       const at = day[event];
@@ -109,6 +114,23 @@ export function PrayerDial(props: Props) {
             y2={tick.to.y}
             stroke={c.dialTick}
             strokeWidth={tick.major ? 1.3 : 0.6}
+          />
+        ))}
+        {/* Kerahat times as red arcs just outside the ring, always shown
+            (owner decision 2026-12-01, NK-078). */}
+        {kerahat.map((window) => (
+          <Path
+            key={`kerahat-${window.kind}`}
+            testID={`kerahat-${window.kind}`}
+            d={arcPath(
+              localMinutes(window.start, timeZone),
+              localMinutes(window.end, timeZone),
+              KERAHAT_RADIUS,
+            )}
+            stroke={c.danger}
+            strokeWidth={3}
+            fill="none"
+            strokeLinecap="round"
           />
         ))}
         {span && (

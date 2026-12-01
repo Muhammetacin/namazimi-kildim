@@ -313,5 +313,10 @@
     "wait": "Elimina ({{seconds}})",
     "confirm": "Elimina",
     "failed": "Impossibile eliminare i dati. Riprova."
+  },
+  "kerahat": {
+    "label": "Tempo di kerahat",
+    "tooltip": "Ora è un tempo di kerahat (preghiera sconsigliata). Termina alle {{time}}.",
+    "dial": "Tempi di kerahat: {{list}}"
   }
 }

@@ -313,5 +313,10 @@
     "wait": "Löschen ({{seconds}})",
     "confirm": "Löschen",
     "failed": "Die Daten konnten nicht gelöscht werden. Versuche es erneut."
+  },
+  "kerahat": {
+    "label": "Kerahat-Zeit",
+    "tooltip": "Jetzt ist Kerahat-Zeit (Gebet unerwünscht). Sie endet um {{time}}.",
+    "dial": "Kerahat-Zeiten: {{list}}"
   }
 }

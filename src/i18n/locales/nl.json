@@ -313,5 +313,10 @@
     "wait": "Wissen ({{seconds}})",
     "confirm": "Wissen",
     "failed": "De gegevens konden niet worden gewist. Probeer opnieuw."
+  },
+  "kerahat": {
+    "label": "Kerahat-tijd",
+    "tooltip": "Het is nu een kerahat-tijd (het gebed wordt afgeraden). Die eindigt om {{time}}.",
+    "dial": "Kerahat-tijden: {{list}}"
   }
 }

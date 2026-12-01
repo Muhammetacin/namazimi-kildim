@@ -313,5 +313,10 @@
     "wait": "Borrar ({{seconds}})",
     "confirm": "Borrar",
     "failed": "No se pudieron borrar los datos. Inténtalo de nuevo."
+  },
+  "kerahat": {
+    "label": "Tiempo de kerahat",
+    "tooltip": "Ahora es un tiempo de kerahat (oración desaconsejada). Termina a las {{time}}.",
+    "dial": "Tiempos de kerahat: {{list}}"
   }
 }

@@ -232,3 +232,41 @@ test('rows have equal height; the current line never shifts the layout', async (
     current.filter((c) => c.props.children === 'Şu anki vakit'),
   ).toHaveLength(1);
 });
+
+describe('kerahat (NK-078, NK-079)', () => {
+  // Evergem, 2026-11-28: Akşam (Maghrib) at 16:52 Brussels.
+  const maghrib = schedule.day(localDate('2026-11-28')).maghrib!;
+  const minutesBefore = (m: number) =>
+    new Date(maghrib.getTime() - m * 60_000).toISOString();
+
+  test('the dial always shows the three red arcs and names them', async () => {
+    const { home } = app('2026-11-28T12:00:00Z');
+    await ready();
+    for (const kind of ['sunrise', 'zeval', 'sunset'])
+      expect(home().getByTestId(`kerahat-${kind}`)).toBeTruthy();
+    expect(
+      home().getByLabelText(/Kerahat vakitleri: .+–.+, .+–.+, .+–.+$/),
+    ).toBeTruthy();
+    // Outside a kerahat time: no "!".
+    expect(home().queryByRole('button', { name: /^Kerahat vakti/ })).toBeNull();
+  });
+
+  test('inside the 45 minutes before Akşam: "!" with a tooltip on tap', async () => {
+    const { home } = app(minutesBefore(20));
+    await ready();
+    const badge = home().getByRole('button', { name: /^Kerahat vakti\./ });
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+    fireEvent.press(badge);
+    expect(
+      home().getByText(/^Şu an kerahat vakti\. 16:5\d itibarıyla biter\.$/),
+    ).toBeTruthy();
+    fireEvent.press(badge);
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+  });
+
+  test('46 minutes before Akşam there is no kerahat yet', async () => {
+    const { home } = app(minutesBefore(46));
+    await ready();
+    expect(home().queryByRole('button', { name: /^Kerahat vakti/ })).toBeNull();
+  });
+});
