@@ -60,3 +60,11 @@ Release checklist:
 - **Android:** halt the staged rollout in the Play Console; fix and ship a new build with a higher version code (Play does not allow downgrades).
 - **iOS:** remove the version from sale or stop the phased release in App Store Connect; ship a fixed build (App Store does not allow downgrades; expedited review can be requested).
 - **Data:** all data is local and the storage schema is versioned (`docs/storage.md`); a release must never change the schema without a migration test. Users can export a backup at any time.
+
+## Preview of an epic branch (2026-12-01)
+
+While an epic is built on its `epic-*` branch, main stays the released version. The newest epic branch is published next to it:
+
+- Web: https://muhammetacin.github.io/namazimi-kildim/preview/ (rebuilt on every push to the branch, via `preview-trigger.yml` → `pages.yml` on main). It keeps its data in its own IndexedDB database (`namazimi-kildim-preview`) and its own service-worker caches (`nkp-`), so trying it never touches the real records.
+- Android: pre-release `android-preview` with app id `com.namazimikildim.app.preview` and the name "Namazımı Kıldım! (test)"; it installs next to the released app.
+- `scripts/preview-variant.js` makes these changes in CI only; nothing is committed.

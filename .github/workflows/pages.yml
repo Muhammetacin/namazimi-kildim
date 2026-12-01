@@ -1,7 +1,12 @@
 name: Web (GitHub Pages)
 # NK-063: every change on main is published at
 # https://muhammetacin.github.io/namazimi-kildim/ (no secrets involved).
+# The newest epic-* branch is published next to it as a preview at
+# https://muhammetacin.github.io/namazimi-kildim/preview/ with its own data
+# (2026-12-01), so a new version can be tried before it reaches main.
 # One-time setting: Settings → Pages → Source: "GitHub Actions".
+# A push to an epic branch starts this workflow on main (preview-trigger.yml),
+# because the github-pages environment deploys from main only.
 on:
   push:
     branches: [main]
@@ -16,12 +21,14 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
@@ -29,6 +36,31 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:web
+      # The preview: the newest epic-* branch (none: no preview).
+      - name: Choose the preview branch
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=$(gh api "repos/$GITHUB_REPOSITORY/branches?per_page=100" \
+            -q '.[].name | select(startswith("epic-"))' | sort -V | tail -1)
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "Preview branch: ${branch:-none}"
+      - uses: actions/checkout@v5
+        if: steps.preview.outputs.branch != ''
+        with:
+          ref: ${{ steps.preview.outputs.branch }}
+          path: preview-src
+      - name: Build the preview
+        if: steps.preview.outputs.branch != ''
+        working-directory: preview-src
+        env:
+          EXPO_PUBLIC_APP_VARIANT: preview
+        run: |
+          pnpm install --frozen-lockfile
+          node scripts/preview-variant.js
+          pnpm build:web
+          cp -r dist ../dist/preview
       # Pages serves files starting with "_" only without Jekyll.
       - run: touch dist/.nojekyll
       - uses: actions/configure-pages@v5

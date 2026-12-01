@@ -3,7 +3,11 @@
 const VERSION = '__VERSION__';
 /* global __FILES__ -- replaced by scripts/build-pwa.js */
 const BASE = '__BASE__';
-const CACHE = `nk-${VERSION}`;
+// The preview of an epic branch lives under BASE + 'preview/' with its own
+// service worker and caches: this one leaves those requests alone.
+const SKIP = '__SKIP__';
+const PREFIX = '__PREFIX__';
+const CACHE = `${PREFIX}${VERSION}`;
 // '' is the app shell (index.html at the base path).
 const FILES = __FILES__.map((file) => BASE + file);
 
@@ -19,7 +23,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('nk-') && key !== CACHE)
+            .filter((key) => key.startsWith(PREFIX) && key !== CACHE)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -37,6 +41,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE))
     return;
+  if (SKIP && url.pathname.startsWith(SKIP)) return;
   // Every page of the app is the same shell: offline deep links work and the
   // shell always matches the cached scripts of this version.
   if (request.mode === 'navigate') {
