@@ -434,7 +434,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
       screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
     ).toBeTruthy();
     expect(screen.getByLabelText('Otomatik konum')).toBeTruthy();
-    expect(screen.getByText('Sürüm 0.1.0')).toBeTruthy();
+    expect(screen.getByText('Sürüm 1.0.0')).toBeTruthy();
     expect(screen.queryByText(/Prototip/)).toBeNull();
   });
 

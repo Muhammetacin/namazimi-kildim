@@ -73,3 +73,6 @@ panel exist only in the prototype and are not part of the app.
 | Tab bar: taller (64 pt, 62 on short windows) so labels are never cut; a line between the tabs | 2026-12-01 | NK-032 |
 | QA: arrows of date and period navigation are drawn chevrons; setting labels and select values may take two lines; city results measure each card; option labels follow the list direction | 2026-12-01 | NK-067 |
 | Vakitler icons (owner choice): Öğle a bright sun at its highest point, İkindi a sun behind haze, Akşam the sun going down; Sabah and Güneş keep the sun, Yatsı the moon | 2026-12-01 | NK-036 |
+| Onboarding step 3: "Şimdilik atla" above the green "Hazırım", stacked on every screen; on narrow phones Bildirim zamanı and Bildirim sesi side by side | 2026-12-01 | NK-047 |
+| "Tüm verileri sil" is a red outline button | 2026-12-01 | NK-048 |
+| Version 1.0.0 | 2026-12-01 | NK-073 |

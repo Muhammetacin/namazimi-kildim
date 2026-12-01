@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { PRAYERS } from '../domain/prayer';
 import {
@@ -13,7 +13,7 @@ import { Button } from './Button';
 import { OnboardingSteps } from './OnboardingSteps';
 import { Select } from './Select';
 import { ReminderStatus } from './ReminderStatus';
-import { SectionHeading, SettingRow } from './SettingsParts';
+import { NARROW_WIDTH, SectionHeading, SettingRow } from './SettingsParts';
 import { Spacer, useFit } from './fit';
 import { useReminders } from '../services/reminders';
 import { SvgIcon } from './SvgIcon';
@@ -38,6 +38,7 @@ type Props = {
 export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
   const { t } = useTranslation();
   const { compact } = useFit();
+  const narrow = useWindowDimensions().width < NARROW_WIDTH;
   const reminders = useReminders();
   const prefs = app.settings.notifications;
   const update = (change: Partial<NotificationSettings>) =>
@@ -119,36 +120,44 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
               </View>
             ))}
           </View>
-          {/* A select instead of four radio rows: the screen must fit
-              without scrolling (owner decision 2026-11-30). */}
-          <SettingRow label={t('notifications.timing')} select>
-            <Select
-              label={t('notifications.timing')}
-              value={String(prefs.leadMinutes)}
-              options={NOTIFICATION_LEAD_MINUTES.map((minutes) => ({
-                value: String(minutes),
-                label: t(`notifications.lead.${minutes}`),
-              }))}
-              onChange={(value) =>
-                update({
-                  leadMinutes: Number(
-                    value,
-                  ) as NotificationSettings['leadMinutes'],
-                })
-              }
-            />
-          </SettingRow>
-          <SettingRow label={t('notifications.sound')} select>
-            <Select
-              label={t('notifications.sound')}
-              value={prefs.sound}
-              options={NOTIFICATION_SOUNDS.map((sound) => ({
-                value: sound,
-                label: t(`notifications.sounds.${sound}`),
-              }))}
-              onChange={(sound) => update({ sound })}
-            />
-          </SettingRow>
+          {/* Narrow phones: timing and sound side by side, each label above
+              its select, so the screen fits (2026-12-01). */}
+          <View style={narrow ? styles.pair : undefined}>
+            {/* A select instead of four radio rows: the screen must fit
+                without scrolling (owner decision 2026-11-30). */}
+            <View style={narrow ? styles.half : undefined}>
+              <SettingRow label={t('notifications.timing')} select>
+                <Select
+                  label={t('notifications.timing')}
+                  value={String(prefs.leadMinutes)}
+                  options={NOTIFICATION_LEAD_MINUTES.map((minutes) => ({
+                    value: String(minutes),
+                    label: t(`notifications.lead.${minutes}`),
+                  }))}
+                  onChange={(value) =>
+                    update({
+                      leadMinutes: Number(
+                        value,
+                      ) as NotificationSettings['leadMinutes'],
+                    })
+                  }
+                />
+              </SettingRow>
+            </View>
+            <View style={narrow ? styles.half : undefined}>
+              <SettingRow label={t('notifications.sound')} select>
+                <Select
+                  label={t('notifications.sound')}
+                  value={prefs.sound}
+                  options={NOTIFICATION_SOUNDS.map((sound) => ({
+                    value: sound,
+                    label: t(`notifications.sounds.${sound}`),
+                  }))}
+                  onChange={(sound) => update({ sound })}
+                />
+              </SettingRow>
+            </View>
+          </View>
           <SettingRow
             label={t('notifications.endReminder')}
             detail={t('notifications.endReminderDetail')}
@@ -162,34 +171,19 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
         </>
       )}
       <Spacer />
-      {mode === 'onboarding' && onSkip && compact ? (
-        // Short windows: "Şimdilik atla" beside "Hazırım", so both fit.
-        <View style={styles.actions}>
-          <View style={styles.skip}>
-            <TextButton label={t('onboarding.skip')} onPress={onSkip} />
-          </View>
-          <View style={styles.primary}>
-            <Button label={t('onboarding.ready')} onPress={onDone} />
-          </View>
-        </View>
-      ) : (
+      {mode === 'onboarding' ? (
+        // "Şimdilik atla" above the green "Hazırım", stacked on every
+        // screen (owner decision 2026-12-01).
         <>
-          {/* From Ayarlar on short windows the back arrow is enough: the
-              Android permission rows need the room. */}
-          {!(compact && mode === 'settings') && (
-            <Button
-              label={
-                mode === 'settings'
-                  ? t('notifications.done')
-                  : t('onboarding.ready')
-              }
-              onPress={onDone}
-            />
-          )}
-          {mode === 'onboarding' && onSkip && (
+          {onSkip && (
             <TextButton label={t('onboarding.skip')} onPress={onSkip} />
           )}
+          <Button label={t('onboarding.ready')} onPress={onDone} />
         </>
+      ) : (
+        // From Ayarlar on short windows the back arrow is enough: the
+        // Android permission rows need the room.
+        !compact && <Button label={t('notifications.done')} onPress={onDone} />
       )}
     </>
   );
@@ -206,9 +200,8 @@ const styles = StyleSheet.create({
   },
   muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
   five: { flexDirection: 'row' },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  skip: { flex: 1 },
-  primary: { flex: 2 },
+  pair: { flexDirection: 'row', gap: tokens.spacing.sm },
+  half: { flex: 1 },
   column: { flex: 1, alignItems: 'center' },
   label: { color: tokens.colors.text, fontSize: 11 },
 });

@@ -254,14 +254,14 @@
     "enabled": "Gebetsbenachrichtigungen",
     "which": "Welche Gebete?",
     "prayer": "Benachrichtigung für {{prayer}}",
-    "timing": "Zeitpunkt der Benachrichtigung",
+    "timing": "Zeitpunkt",
     "lead": {
       "0": "Zu Beginn der Zeit",
       "5": "5 Minuten vorher",
       "15": "15 Minuten vorher",
       "30": "30 Minuten vorher"
     },
-    "sound": "Benachrichtigungston",
+    "sound": "Hinweiston",
     "sounds": {
       "soft": "Leiser Ton",
       "default": "Standard",
