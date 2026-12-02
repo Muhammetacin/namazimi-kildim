@@ -1,30 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { LocalDate } from '../domain/local-date';
-import { tokens } from '../theme/tokens';
 import { AbdestModal } from './AbdestModal';
 import { Button } from './Button';
-import { TextButton } from './TextButton';
 
-/** Seconds the "saved · Geri al" line stays before the button returns. */
-export const ABDEST_UNDO_SECONDS = 6;
+/** Seconds the button shows "✓ Abdest aldım" after saving (owner, 2026-12-02). */
+export const ABDEST_TAKEN_SECONDS = 60;
 
 /**
- * Light emerald "Abdest al" above Kıldım (owner decision 2026-12-01). It opens
- * the abdest window; "Abdestimi aldım" there adds one to today's count, and
- * for a few seconds the button's place shows the count with "Geri al".
+ * Light emerald "Abdest al" above Kıldım (owner decisions 2026-12-01/02).
+ * It opens the abdest window; "Abdestimi aldım" there adds one to today's
+ * count, and for a minute the button itself reads "✓ Abdest aldım".
+ * Tapping it then opens the window again, for a next abdest.
  */
 type Props = {
   today: LocalDate;
-  count: number;
   onAdd(date: LocalDate, delta: number): Promise<void>;
 };
 
-export function AbdestAction({ today, count, onAdd }: Props) {
+export function AbdestAction({ today, onAdd }: Props) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const [saved, setSaved] = useState<LocalDate | null>(null);
+  const [taken, setTaken] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
     () => () => {
@@ -37,34 +34,21 @@ export function AbdestAction({ today, count, onAdd }: Props) {
   function done() {
     setOpen(false);
     onAdd(today, 1).catch(ignore);
-    setSaved(today);
+    setTaken(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(
-      () => setSaved(null),
-      ABDEST_UNDO_SECONDS * 1000,
+      () => setTaken(false),
+      ABDEST_TAKEN_SECONDS * 1000,
     );
   }
 
   return (
     <>
-      {saved ? (
-        <View style={styles.saved} accessibilityLiveRegion="polite">
-          <Text style={styles.savedText}>{t('abdest.saved', { count })}</Text>
-          <TextButton
-            label={t('abdest.undo')}
-            onPress={() => {
-              onAdd(saved, -1).catch(ignore);
-              setSaved(null);
-            }}
-          />
-        </View>
-      ) : (
-        <Button
-          tone="secondary"
-          label={t('abdest.take')}
-          onPress={() => setOpen(true)}
-        />
-      )}
+      <Button
+        tone="secondary"
+        label={taken ? t('abdest.taken') : t('abdest.take')}
+        onPress={() => setOpen(true)}
+      />
       <AbdestModal
         visible={open}
         onClose={() => setOpen(false)}
@@ -73,17 +57,3 @@ export function AbdestAction({ today, count, onAdd }: Props) {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  saved: {
-    minHeight: tokens.touchTarget,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingStart: tokens.spacing.md,
-    borderRadius: tokens.radius.small,
-    borderWidth: 1.5,
-    borderColor: tokens.colors.emerald,
-  },
-  savedText: { color: tokens.colors.emerald, fontSize: 15, fontWeight: '600' },
-});

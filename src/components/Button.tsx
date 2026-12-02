@@ -51,11 +51,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   danger: { backgroundColor: tokens.colors.danger },
-  secondary: {
-    backgroundColor: tokens.colors.emeraldSoft,
-    borderWidth: 1.5,
-    borderColor: tokens.colors.emerald,
-  },
+  secondary: { backgroundColor: tokens.colors.emeraldSoft },
   secondaryLabel: { color: tokens.colors.emerald },
   disabled: { backgroundColor: tokens.colors.inactive },
   pressed: { opacity: 0.85 },

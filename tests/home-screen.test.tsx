@@ -284,14 +284,13 @@ describe('abdest (NK-080 – NK-082)', () => {
     expect(screen.getByText('2/8 · Eller')).toBeTruthy();
 
     fireEvent.press(screen.getByRole('button', { name: 'Abdestimi aldım' }));
-    expect(await home().findByText('Abdest kaydedildi · bugün 1')).toBeTruthy();
+    // For a minute the button itself says it was taken (owner, 2026-12-02).
+    expect(
+      await home().findByRole('button', { name: '✓ Abdest aldım' }),
+    ).toBeTruthy();
     await waitFor(() =>
       expect(backend.preferences.get('abdest')).toEqual({ '2026-11-28': 1 }),
     );
-
-    fireEvent.press(home().getByText('Geri al'));
-    await waitFor(() => expect(backend.preferences.get('abdest')).toEqual({}));
-    expect(home().getByRole('button', { name: 'Abdest al' })).toBeTruthy();
   });
 
   test('closing the window saves nothing', async () => {

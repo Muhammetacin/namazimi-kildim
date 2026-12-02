@@ -330,8 +330,6 @@
     "step": "{{n}}/{{total}}",
     "previous": "Passo precedente",
     "next": "Passo successivo",
-    "saved": "Abluzione salvata · oggi {{count}}",
-    "undo": "Annulla",
     "steps": {
       "intention": {
         "title": "Intenzione e basmala",
@@ -372,6 +370,7 @@
       "year": "Abluzioni quest'anno"
     },
     "day": "Abluzioni fatte: {{count}}",
-    "unit": "Volte"
+    "unit": "Volte",
+    "taken": "✓ Abluzione fatta"
   }
 }

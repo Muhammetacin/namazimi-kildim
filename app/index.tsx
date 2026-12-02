@@ -148,12 +148,8 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       {/* Room around Kıldım and above the tab bar, so the button has the
           focus (owner feedback 2026-11-30); the dial gives up the height. */}
       <View style={compact ? styles.actionCompact : styles.action}>
-        {/* Turquoise "Abdest al" above Kıldım (NK-080). */}
-        <AbdestAction
-          today={today}
-          count={app.abdest[today] ?? 0}
-          onAdd={app.addAbdest}
-        />
+        {/* Light emerald "Abdest al" above Kıldım (NK-080). */}
+        <AbdestAction today={today} onAdd={app.addAbdest} />
         <Button
           label={button.label}
           disabled={button.disabled}

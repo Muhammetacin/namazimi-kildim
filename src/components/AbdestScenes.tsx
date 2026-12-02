@@ -30,10 +30,25 @@ const PANELS: Record<AbdestStep, number> = {
   feet: require('../../assets/abdest/step-8.png'),
 };
 
-/** One panel, scaled to fill the space it gets without cropping. */
-export function AbdestScene({ step }: { step: AbdestStep }) {
+/**
+ * Width : height of the panel frame (owner question 2026-12-02): portrait
+ * 3 : 4, so drawings made at 1200 × 1600 px fill it without white bars.
+ */
+export const ABDEST_PANEL_ASPECT = 3 / 4;
+
+/** One panel in a 3 : 4 frame of the given width, scaled without cropping. */
+export function AbdestScene({
+  step,
+  width,
+}: {
+  step: AbdestStep;
+  width: number;
+}) {
   return (
-    <View style={styles.frame} testID={`abdest-scene-${step}`}>
+    <View
+      style={[styles.frame, { width, height: width / ABDEST_PANEL_ASPECT }]}
+      testID={`abdest-scene-${step}`}
+    >
       <Image
         source={PANELS[step]}
         resizeMode="contain"
@@ -45,17 +60,12 @@ export function AbdestScene({ step }: { step: AbdestStep }) {
 }
 
 const styles = StyleSheet.create({
-  // A white comic page filling all the room; the panel sits in its middle,
-  // so on a tall phone the window still reads as one full-screen scene.
   frame: {
-    flex: 1,
-    minHeight: 120,
     backgroundColor: tokens.colors.white,
     borderWidth: 2,
     borderColor: tokens.colors.text,
     borderRadius: tokens.radius.small,
     overflow: 'hidden',
-    justifyContent: 'center',
   },
   image: { width: '100%', height: '100%' },
 });

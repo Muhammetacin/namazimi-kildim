@@ -330,8 +330,6 @@
     "step": "{{n}}/{{total}}",
     "previous": "Previous step",
     "next": "Next step",
-    "saved": "Abdest saved · today {{count}}",
-    "undo": "Undo",
     "steps": {
       "intention": {
         "title": "Intention and basmala",
@@ -372,6 +370,7 @@
       "year": "Abdest this year"
     },
     "day": "Abdest taken: {{count}}",
-    "unit": "Times"
+    "unit": "Times",
+    "taken": "✓ Abdest taken"
   }
 }

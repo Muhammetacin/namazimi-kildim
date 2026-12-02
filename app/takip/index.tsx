@@ -143,31 +143,34 @@ function TrackingScreen({
         />
       )}
       <HeatLegend />
-      {!compact && <View style={styles.line} />}
-      <View style={styles.row}>
-        <Stat
-          compact={compact}
-          label={t(`tracking.prayed.${view.kind}`)}
-          value={stats.prayed}
-          unit={t('tracking.prayedUnit')}
-        />
-        <Stat
-          compact={compact}
-          label={t(`tracking.complete.${view.kind}`)}
-          value={stats.completeDays}
-          unit={t('tracking.completeUnit')}
-        />
-      </View>
-      {/* Abdest count of the period (NK-085): same style as the prayer
-          count, under it on the start side (owner decision 2026-12-02). */}
-      <View style={styles.row}>
-        <Stat
-          compact={compact}
-          label={t(`abdest.period.${view.kind}`)}
-          value={sumAbdest(app.abdest, period.from, period.to)}
-          unit={t('abdest.unit')}
-        />
-        <View style={styles.stat} />
+      {/* The counts in one tile, two columns with a thin line between them
+          like the tab bar (owner feedback 2026-12-02): prayers with the
+          abdest count under them, and complete days. */}
+      <View style={[styles.tile, compact && styles.tileCompact]}>
+        <View style={[styles.column, compact && styles.columnCompact]}>
+          <Stat
+            compact={compact}
+            label={t(`tracking.prayed.${view.kind}`)}
+            value={stats.prayed}
+            unit={t('tracking.prayedUnit')}
+          />
+          {/* Abdest count of the period (NK-085), same style. */}
+          <Stat
+            compact={compact}
+            label={t(`abdest.period.${view.kind}`)}
+            value={sumAbdest(app.abdest, period.from, period.to)}
+            unit={t('abdest.unit')}
+          />
+        </View>
+        <View style={styles.divider} />
+        <View style={[styles.column, compact && styles.columnCompact]}>
+          <Stat
+            compact={compact}
+            label={t(`tracking.complete.${view.kind}`)}
+            value={stats.completeDays}
+            unit={t('tracking.completeUnit')}
+          />
+        </View>
       </View>
       {!compact && (
         <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
@@ -221,9 +224,27 @@ const styles = StyleSheet.create({
   bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
-  line: { height: 1, backgroundColor: tokens.colors.rowBorder },
+  tile: {
+    flexDirection: 'row',
+    backgroundColor: tokens.colors.card,
+    borderWidth: 1,
+    borderColor: tokens.colors.rowBorder,
+    borderRadius: tokens.radius.small,
+    paddingVertical: tokens.spacing.sm,
+  },
+  column: {
+    flex: 1,
+    gap: tokens.spacing.sm,
+    paddingHorizontal: tokens.spacing.md,
+  },
+  divider: { width: 1, backgroundColor: tokens.colors.rowBorder },
+  tileCompact: { paddingVertical: tokens.spacing.xs },
+  columnCompact: {
+    gap: tokens.spacing.xs,
+    paddingHorizontal: tokens.spacing.sm,
+  },
   // Start-aligned children, so numbers follow the reading direction (RTL).
-  stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
+  stat: { gap: 2, alignItems: 'flex-start' },
   number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
   compactNumber: { fontSize: 22 },
   inline: {

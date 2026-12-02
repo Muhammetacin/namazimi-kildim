@@ -3,10 +3,10 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
-import { ABDEST_STEPS, AbdestScene } from './AbdestScenes';
+import { ABDEST_PANEL_ASPECT, ABDEST_STEPS, AbdestScene } from './AbdestScenes';
 import { ArrowButton } from './ArrowButton';
 import { Button } from './Button';
-import { useFit } from './fit';
+import { FitBox, useFit } from './fit';
 import { SvgIcon } from './SvgIcon';
 
 /**
@@ -64,7 +64,9 @@ export function AbdestModal({
             )}
           </View>
           {/* The panel takes all height left over (no scrolling). */}
-          <AbdestScene step={step} />
+          <FitBox aspect={ABDEST_PANEL_ASPECT} minHeight={120}>
+            {(width) => <AbdestScene step={step} width={width} />}
+          </FitBox>
           <View style={styles.stepRow}>
             <ArrowButton
               direction="previous"

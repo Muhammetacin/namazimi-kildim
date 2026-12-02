@@ -330,8 +330,6 @@
     "step": "{{n}}/{{total}}",
     "previous": "Önceki adım",
     "next": "Sonraki adım",
-    "saved": "Abdest kaydedildi · bugün {{count}}",
-    "undo": "Geri al",
     "steps": {
       "intention": {
         "title": "Niyet ve besmele",
@@ -372,6 +370,7 @@
       "year": "Bu yıl alınan"
     },
     "day": "Alınan abdest: {{count}}",
-    "unit": "Abdest"
+    "unit": "Abdest",
+    "taken": "✓ Abdest aldım"
   }
 }
