@@ -2,9 +2,9 @@ import { Image, StyleSheet, View } from 'react-native';
 import { tokens } from '../theme/tokens';
 
 /**
- * The abdest steps in the order of the owner's comic page (2026-12-02):
- * eight panels cut from that one drawing. The captions come from the
- * translations, so the panels themselves carry no step text.
+ * The abdest steps in the order of the owner's drawing (2026-12-02, second
+ * version): eight 3 : 4 panels. The captions come from the translations,
+ * so the panels themselves carry no step text.
  */
 export const ABDEST_STEPS = [
   'intention',
@@ -36,7 +36,7 @@ const PANELS: Record<AbdestStep, number> = {
  */
 export const ABDEST_PANEL_ASPECT = 3 / 4;
 
-/** One panel in a 3 : 4 frame of the given width, scaled without cropping. */
+/** One panel in a 3 : 4 frame of the given width, filled edge to edge (3 : 4 drawings). */
 export function AbdestScene({
   step,
   width,
@@ -51,7 +51,7 @@ export function AbdestScene({
     >
       <Image
         source={PANELS[step]}
-        resizeMode="contain"
+        resizeMode="cover"
         style={styles.image}
         accessibilityIgnoresInvertColors
       />
