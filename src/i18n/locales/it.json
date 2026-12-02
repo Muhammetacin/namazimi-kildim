@@ -358,16 +358,8 @@
         "text": "Lavare il braccio destro, poi il sinistro, gomito compreso, tre volte."
       },
       "head": {
-        "title": "Testa",
-        "text": "Passare la mano bagnata su almeno un quarto della testa."
-      },
-      "ears": {
-        "title": "Orecchie",
-        "text": "Passare gli indici dentro le orecchie e i pollici dietro."
-      },
-      "neck": {
-        "title": "Collo",
-        "text": "Passare il dorso di tre dita sul collo."
+        "title": "Testa e orecchie",
+        "text": "Passare la mano bagnata su almeno un quarto della testa, poi sulle orecchie."
       },
       "feet": {
         "title": "Piedi",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Abluzioni questa settimana: {{count}}",
-      "month": "Abluzioni questo mese: {{count}}",
-      "year": "Abluzioni quest’anno: {{count}}"
+      "week": "Abluzioni questa settimana",
+      "month": "Abluzioni questo mese",
+      "year": "Abluzioni quest'anno"
     },
-    "day": "Abluzioni fatte: {{count}}"
+    "day": "Abluzioni fatte: {{count}}",
+    "unit": "Volte"
   }
 }

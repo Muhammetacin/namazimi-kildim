@@ -158,11 +158,15 @@ describe('Takip screen', () => {
       '2025-12-31': 9,
     });
     renderApp(<Tracking />, backend);
-    expect(await screen.findByText('Bu ay alınan abdest: 5')).toBeTruthy();
+    expect(await screen.findByLabelText('Bu ay alınan: 5 Abdest')).toBeTruthy();
     fireEvent.press(screen.getByRole('tab', { name: 'Yıl' }));
-    expect(await screen.findByText('Bu yıl alınan abdest: 9')).toBeTruthy();
+    expect(
+      await screen.findByLabelText('Bu yıl alınan: 9 Abdest'),
+    ).toBeTruthy();
     fireEvent.press(screen.getByRole('tab', { name: 'Hafta' }));
-    expect(await screen.findByText('Bu hafta alınan abdest: 5')).toBeTruthy();
+    expect(
+      await screen.findByLabelText('Bu hafta alınan: 5 Abdest'),
+    ).toBeTruthy();
   });
 
   test('‹ › browse months, weeks and years; the future stays closed', async () => {

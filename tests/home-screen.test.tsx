@@ -278,9 +278,10 @@ describe('abdest (NK-080 – NK-082)', () => {
     fireEvent.press(home().getByRole('button', { name: 'Abdest al' }));
     expect(await screen.findByText('Abdest alıyorum')).toBeTruthy();
     expect(screen.getByText(/Rabbi yessir ve lâ tuassir/)).toBeTruthy();
-    expect(screen.getByText('1/10 · Niyet ve besmele')).toBeTruthy();
+    expect(screen.getByText('1/8 · Niyet ve besmele')).toBeTruthy();
+    expect(screen.getByTestId('abdest-scene-intention')).toBeTruthy();
     fireEvent.press(screen.getByLabelText('Sonraki adım'));
-    expect(screen.getByText('2/10 · Eller')).toBeTruthy();
+    expect(screen.getByText('2/8 · Eller')).toBeTruthy();
 
     fireEvent.press(screen.getByRole('button', { name: 'Abdestimi aldım' }));
     expect(await home().findByText('Abdest kaydedildi · bugün 1')).toBeTruthy();

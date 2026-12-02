@@ -358,16 +358,8 @@
         "text": "Was de rechter-, dan de linkerarm, met de elleboog, drie keer."
       },
       "head": {
-        "title": "Hoofd",
-        "text": "Strijk met een natte hand over minstens een kwart van het hoofd."
-      },
-      "ears": {
-        "title": "Oren",
-        "text": "Strijk met de wijsvingers in de oren en met de duimen erachter."
-      },
-      "neck": {
-        "title": "Nek",
-        "text": "Strijk met de rug van drie vingers over de nek."
+        "title": "Hoofd en oren",
+        "text": "Strijk met een natte hand over minstens een kwart van het hoofd, daarna over de oren."
       },
       "feet": {
         "title": "Voeten",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Abdest deze week: {{count}}",
-      "month": "Abdest deze maand: {{count}}",
-      "year": "Abdest dit jaar: {{count}}"
+      "week": "Abdest deze week",
+      "month": "Abdest deze maand",
+      "year": "Abdest dit jaar"
     },
-    "day": "Abdest genomen: {{count}}"
+    "day": "Abdest genomen: {{count}}",
+    "unit": "Keer"
   }
 }

@@ -60,7 +60,8 @@ function TrackingScreen({
   const now = useNow();
   const today = app.schedule.today(now);
   // Six month rows must leave the totals visible on short phones.
-  const monthCell = useWindowDimensions().height < 760 ? 24 : 40;
+  const height = useWindowDimensions().height;
+  const monthCell = height < 600 ? 22 : height < 760 ? 24 : 40;
   const { compact } = useFit();
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
@@ -157,12 +158,17 @@ function TrackingScreen({
           unit={t('tracking.completeUnit')}
         />
       </View>
-      {/* Abdest count of the period (NK-085): one number, not per prayer. */}
-      <Text style={styles.abdest}>
-        {t(`abdest.period.${view.kind}`, {
-          count: sumAbdest(app.abdest, period.from, period.to),
-        })}
-      </Text>
+      {/* Abdest count of the period (NK-085): same style as the prayer
+          count, under it on the start side (owner decision 2026-12-02). */}
+      <View style={styles.row}>
+        <Stat
+          compact={compact}
+          label={t(`abdest.period.${view.kind}`)}
+          value={sumAbdest(app.abdest, period.from, period.to)}
+          unit={t('abdest.unit')}
+        />
+        <View style={styles.stat} />
+      </View>
       {!compact && (
         <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
       )}
@@ -188,10 +194,18 @@ function Stat({
       accessibilityLabel={`${label}: ${value} ${unit}`}
     >
       <Text style={styles.muted}>{label}</Text>
-      <Text style={[styles.number, compact && styles.compactNumber]}>
-        {value}
-      </Text>
-      <Text style={styles.muted}>{unit}</Text>
+      {compact ? (
+        // Short phones: number and unit on one line, so the abdest row fits.
+        <View style={styles.inline}>
+          <Text style={[styles.number, styles.compactNumber]}>{value}</Text>
+          <Text style={styles.muted}>{unit}</Text>
+        </View>
+      ) : (
+        <>
+          <Text style={styles.number}>{value}</Text>
+          <Text style={styles.muted}>{unit}</Text>
+        </>
+      )}
     </View>
   );
 }
@@ -207,16 +221,14 @@ const styles = StyleSheet.create({
   bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
-  abdest: {
-    color: tokens.colors.onWater,
-    fontSize: 13,
-    lineHeight: 16,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
   line: { height: 1, backgroundColor: tokens.colors.rowBorder },
   // Start-aligned children, so numbers follow the reading direction (RTL).
   stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
   number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
   compactNumber: { fontSize: 22 },
+  inline: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: tokens.spacing.xs,
+  },
 });

@@ -358,16 +358,8 @@
         "text": "Lavar el brazo derecho y luego el izquierdo, con el codo, tres veces."
       },
       "head": {
-        "title": "Cabeza",
-        "text": "Pasar la mano mojada por al menos un cuarto de la cabeza."
-      },
-      "ears": {
-        "title": "Orejas",
-        "text": "Pasar los índices por dentro de las orejas y los pulgares por detrás."
-      },
-      "neck": {
-        "title": "Nuca",
-        "text": "Pasar el dorso de tres dedos por la nuca."
+        "title": "Cabeza y orejas",
+        "text": "Pasar la mano mojada por al menos un cuarto de la cabeza y luego por las orejas."
       },
       "feet": {
         "title": "Pies",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Abluciones esta semana: {{count}}",
-      "month": "Abluciones este mes: {{count}}",
-      "year": "Abluciones este año: {{count}}"
+      "week": "Abluciones esta semana",
+      "month": "Abluciones este mes",
+      "year": "Abluciones este año"
     },
-    "day": "Abluciones hechas: {{count}}"
+    "day": "Abluciones hechas: {{count}}",
+    "unit": "Veces"
   }
 }

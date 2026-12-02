@@ -358,16 +358,8 @@
         "text": "Wash the right, then the left arm, with the elbow, three times."
       },
       "head": {
-        "title": "Head",
-        "text": "Wipe at least a quarter of the head with a wet hand."
-      },
-      "ears": {
-        "title": "Ears",
-        "text": "Wipe inside the ears with the index fingers and behind them with the thumbs."
-      },
-      "neck": {
-        "title": "Neck",
-        "text": "Wipe the neck with the backs of three fingers."
+        "title": "Head and ears",
+        "text": "Wipe at least a quarter of the head with a wet hand, then the ears."
       },
       "feet": {
         "title": "Feet",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Abdest this week: {{count}}",
-      "month": "Abdest this month: {{count}}",
-      "year": "Abdest this year: {{count}}"
+      "week": "Abdest this week",
+      "month": "Abdest this month",
+      "year": "Abdest this year"
     },
-    "day": "Abdest taken: {{count}}"
+    "day": "Abdest taken: {{count}}",
+    "unit": "Times"
   }
 }

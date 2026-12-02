@@ -10,9 +10,9 @@ export const palette = {
   stepBorder: '#B9AB96',
   stepLine: '#CDBEAA',
   white: '#FFFFFF',
-  /** Abdest (water): eye-catching turquoise with dark teal text (2026-12-01). */
-  water: '#3FD6DC',
-  onWater: '#053B3F',
+  /** Secondary action (Abdest al, 2026-12-02): light emerald with emerald text. */
+  emeraldSoft: '#DDF3E9',
+  emerald: '#0B7A55',
   /** Destructive action ("Tüm verileri sil", 2026-11-30). */
   danger: '#B3261E',
   /** Final Design v1.3 card tone (NK-034). */

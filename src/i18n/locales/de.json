@@ -358,16 +358,8 @@
         "text": "Den rechten, dann den linken Arm mit dem Ellbogen dreimal waschen."
       },
       "head": {
-        "title": "Kopf",
-        "text": "Mit nasser Hand über mindestens ein Viertel des Kopfes streichen."
-      },
-      "ears": {
-        "title": "Ohren",
-        "text": "Mit den Zeigefingern in die Ohren, mit den Daumen dahinter streichen."
-      },
-      "neck": {
-        "title": "Nacken",
-        "text": "Mit dem Rücken von drei Fingern über den Nacken streichen."
+        "title": "Kopf und Ohren",
+        "text": "Mit nasser Hand über mindestens ein Viertel des Kopfes streichen, dann über die Ohren."
       },
       "feet": {
         "title": "Füße",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Abdest diese Woche: {{count}}",
-      "month": "Abdest diesen Monat: {{count}}",
-      "year": "Abdest dieses Jahr: {{count}}"
+      "week": "Abdest diese Woche",
+      "month": "Abdest diesen Monat",
+      "year": "Abdest dieses Jahr"
     },
-    "day": "Abdest genommen: {{count}}"
+    "day": "Abdest genommen: {{count}}",
+    "unit": "Mal"
   }
 }

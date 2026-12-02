@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   },
   name: { flex: 1, color: tokens.colors.text, fontSize: 15 },
   abdest: {
-    color: tokens.colors.onWater,
+    color: tokens.colors.emerald,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',

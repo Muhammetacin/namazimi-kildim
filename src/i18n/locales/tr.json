@@ -358,16 +358,8 @@
         "text": "Önce sağ, sonra sol kol dirsekle birlikte üç kez yıkanır."
       },
       "head": {
-        "title": "Baş",
-        "text": "Islak elle başın en az dörtte biri meshedilir."
-      },
-      "ears": {
-        "title": "Kulaklar",
-        "text": "Şehadet parmaklarıyla kulak içi, başparmaklarla kulak arkası meshedilir."
-      },
-      "neck": {
-        "title": "Boyun",
-        "text": "Üç parmağın dışıyla boyun meshedilir."
+        "title": "Baş ve kulaklar",
+        "text": "Islak elle başın en az dörtte biri, sonra kulaklar meshedilir."
       },
       "feet": {
         "title": "Ayaklar",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Bu hafta alınan abdest: {{count}}",
-      "month": "Bu ay alınan abdest: {{count}}",
-      "year": "Bu yıl alınan abdest: {{count}}"
+      "week": "Bu hafta alınan",
+      "month": "Bu ay alınan",
+      "year": "Bu yıl alınan"
     },
-    "day": "Alınan abdest: {{count}}"
+    "day": "Alınan abdest: {{count}}",
+    "unit": "Abdest"
   }
 }

@@ -358,16 +358,8 @@
         "text": "Laver le bras droit puis le gauche, coude compris, trois fois."
       },
       "head": {
-        "title": "Tête",
-        "text": "Passer la main mouillée sur au moins un quart de la tête."
-      },
-      "ears": {
-        "title": "Oreilles",
-        "text": "Passer les index dans les oreilles et les pouces derrière."
-      },
-      "neck": {
-        "title": "Nuque",
-        "text": "Passer le dos de trois doigts sur la nuque."
+        "title": "Tête et oreilles",
+        "text": "Passer la main mouillée sur au moins un quart de la tête, puis sur les oreilles."
       },
       "feet": {
         "title": "Pieds",
@@ -375,10 +367,11 @@
       }
     },
     "period": {
-      "week": "Ablutions cette semaine : {{count}}",
-      "month": "Ablutions ce mois : {{count}}",
-      "year": "Ablutions cette année : {{count}}"
+      "week": "Ablutions cette semaine",
+      "month": "Ablutions ce mois-ci",
+      "year": "Ablutions cette année"
     },
-    "day": "Ablutions faites : {{count}}"
+    "day": "Ablutions faites : {{count}}",
+    "unit": "Fois"
   }
 }

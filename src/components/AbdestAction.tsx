@@ -11,7 +11,7 @@ import { TextButton } from './TextButton';
 export const ABDEST_UNDO_SECONDS = 6;
 
 /**
- * Turquoise "Abdest al" above Kıldım (owner decision 2026-12-01). It opens
+ * Light emerald "Abdest al" above Kıldım (owner decision 2026-12-01). It opens
  * the abdest window; "Abdestimi aldım" there adds one to today's count, and
  * for a few seconds the button's place shows the count with "Geri al".
  */
@@ -60,7 +60,7 @@ export function AbdestAction({ today, count, onAdd }: Props) {
         </View>
       ) : (
         <Button
-          tone="water"
+          tone="secondary"
           label={t('abdest.take')}
           onPress={() => setOpen(true)}
         />
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     paddingStart: tokens.spacing.md,
     borderRadius: tokens.radius.small,
     borderWidth: 1.5,
-    borderColor: tokens.colors.water,
+    borderColor: tokens.colors.emerald,
   },
-  savedText: { color: tokens.colors.onWater, fontSize: 15, fontWeight: '600' },
+  savedText: { color: tokens.colors.emerald, fontSize: 15, fontWeight: '600' },
 });

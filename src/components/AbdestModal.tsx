@@ -6,7 +6,7 @@ import { tokens } from '../theme/tokens';
 import { ABDEST_STEPS, AbdestScene } from './AbdestScenes';
 import { ArrowButton } from './ArrowButton';
 import { Button } from './Button';
-import { FitBox, useFit } from './fit';
+import { useFit } from './fit';
 import { SvgIcon } from './SvgIcon';
 
 /**
@@ -63,10 +63,8 @@ export function AbdestModal({
               <Text style={styles.meaning}>{t('abdest.duaMeaning')}</Text>
             )}
           </View>
-          {/* The panel takes the height left over (no scrolling). */}
-          <FitBox aspect={1} maxWidth={420} minHeight={120}>
-            {(size) => <AbdestScene step={step} size={size} />}
-          </FitBox>
+          {/* The panel takes all height left over (no scrolling). */}
+          <AbdestScene step={step} />
           <View style={styles.stepRow}>
             <ArrowButton
               direction="previous"
@@ -94,7 +92,7 @@ export function AbdestModal({
               onPress={() => setIndex((i) => Math.min(last, i + 1))}
             />
           </View>
-          <Button tone="water" label={t('abdest.done')} onPress={onDone} />
+          <Button tone="secondary" label={t('abdest.done')} onPress={onDone} />
         </View>
       </SafeAreaView>
     </Modal>
@@ -106,8 +104,6 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     width: '100%',
-    maxWidth: tokens.contentWidth,
-    alignSelf: 'center',
     padding: tokens.spacing.md,
   },
   top: { flexDirection: 'row', justifyContent: 'flex-end' },
@@ -138,7 +134,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   meaning: { color: tokens.colors.muted, fontSize: 13, textAlign: 'center' },
-  stepRow: { flexDirection: 'row', alignItems: 'center' },
+  stepRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: tokens.contentWidth,
+    alignSelf: 'center',
+  },
   stepText: { flex: 1, alignItems: 'center', gap: 2 },
   stepTitle: { color: tokens.colors.text, fontSize: 16, fontWeight: '700' },
   stepBody: {
