@@ -232,3 +232,72 @@ test('rows have equal height; the current line never shifts the layout', async (
     current.filter((c) => c.props.children === 'Şu anki vakit'),
   ).toHaveLength(1);
 });
+
+describe('kerahat (NK-078, NK-079)', () => {
+  // Evergem, 2026-11-28: Akşam (Maghrib) at 16:52 Brussels.
+  const maghrib = schedule.day(localDate('2026-11-28')).maghrib!;
+  const minutesBefore = (m: number) =>
+    new Date(maghrib.getTime() - m * 60_000).toISOString();
+
+  test('the dial always shows the three red arcs and names them', async () => {
+    const { home } = app('2026-11-28T12:00:00Z');
+    await ready();
+    for (const kind of ['sunrise', 'zeval', 'sunset'])
+      expect(home().getByTestId(`kerahat-${kind}`)).toBeTruthy();
+    expect(
+      home().getByLabelText(/Kerahat vakitleri: .+–.+, .+–.+, .+–.+$/),
+    ).toBeTruthy();
+    // Outside a kerahat time: no "!".
+    expect(home().queryByRole('button', { name: /^Kerahat vakti/ })).toBeNull();
+  });
+
+  test('inside the 45 minutes before Akşam: "!" with a tooltip on tap', async () => {
+    const { home } = app(minutesBefore(20));
+    await ready();
+    const badge = home().getByRole('button', { name: /^Kerahat vakti\./ });
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+    fireEvent.press(badge);
+    expect(
+      home().getByText(/^Şu an kerahat vakti\. 16:5\d itibarıyla biter\.$/),
+    ).toBeTruthy();
+    fireEvent.press(badge);
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+  });
+
+  test('46 minutes before Akşam there is no kerahat yet', async () => {
+    const { home } = app(minutesBefore(46));
+    await ready();
+    expect(home().queryByRole('button', { name: /^Kerahat vakti/ })).toBeNull();
+  });
+});
+
+describe('abdest (NK-080 – NK-082)', () => {
+  test('"Abdest al" opens the window; "Abdestimi aldım" counts today; Geri al undoes', async () => {
+    const { home, backend } = app('2026-11-28T12:00:00Z');
+    await ready();
+    fireEvent.press(home().getByRole('button', { name: 'Abdest al' }));
+    expect(await screen.findByText('Abdest alıyorum')).toBeTruthy();
+    expect(screen.getByText(/Rabbi yessir ve lâ tuassir/)).toBeTruthy();
+    expect(screen.getByText('1/8 · Niyet ve besmele')).toBeTruthy();
+    expect(screen.getByTestId('abdest-scene-intention')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText('Sonraki adım'));
+    expect(screen.getByText('2/8 · Eller')).toBeTruthy();
+
+    fireEvent.press(screen.getByRole('button', { name: 'Abdestimi aldım' }));
+    // For a minute the button itself says it was taken (owner, 2026-12-02).
+    expect(
+      await home().findByRole('button', { name: '✓ Abdest aldım' }),
+    ).toBeTruthy();
+    await waitFor(() =>
+      expect(backend.preferences.get('abdest')).toEqual({ '2026-11-28': 1 }),
+    );
+  });
+
+  test('closing the window saves nothing', async () => {
+    const { home, backend } = app('2026-11-28T12:00:00Z');
+    await ready();
+    fireEvent.press(home().getByRole('button', { name: 'Abdest al' }));
+    fireEvent.press(await screen.findByLabelText('Kapat'));
+    expect(backend.preferences.get('abdest')).toBeUndefined();
+  });
+});

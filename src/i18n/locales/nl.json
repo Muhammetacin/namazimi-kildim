@@ -313,5 +313,64 @@
     "wait": "Wissen ({{seconds}})",
     "confirm": "Wissen",
     "failed": "De gegevens konden niet worden gewist. Probeer opnieuw."
+  },
+  "kerahat": {
+    "label": "Kerahat-tijd",
+    "tooltip": "Het is nu een kerahat-tijd (het gebed wordt afgeraden). Die eindigt om {{time}}.",
+    "dial": "Kerahat-tijden: {{list}}"
+  },
+  "abdest": {
+    "take": "Abdest nemen",
+    "title": "Ik neem abdest",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Mijn Heer, maak het makkelijk, niet moeilijk; mijn Heer, voltooi het met het goede.",
+    "done": "Ik heb abdest genomen",
+    "close": "Sluiten",
+    "step": "{{n}}/{{total}}",
+    "previous": "Vorige stap",
+    "next": "Volgende stap",
+    "steps": {
+      "intention": {
+        "title": "Intentie en basmala",
+        "text": "Maak de intentie en zeg de basmala."
+      },
+      "hands": {
+        "title": "Handen",
+        "text": "Was de handen tot de polsen drie keer, ook tussen de vingers."
+      },
+      "mouth": {
+        "title": "Mond",
+        "text": "Spoel de mond drie keer met water uit de rechterhand."
+      },
+      "nose": {
+        "title": "Neus",
+        "text": "Snuif drie keer water op met de rechterhand; reinig met de linker."
+      },
+      "face": {
+        "title": "Gezicht",
+        "text": "Was het gezicht drie keer, van de haargrens tot onder de kin en tot de oren."
+      },
+      "arms": {
+        "title": "Armen",
+        "text": "Was de rechter-, dan de linkerarm, met de elleboog, drie keer."
+      },
+      "head": {
+        "title": "Hoofd en oren",
+        "text": "Strijk met een natte hand over minstens een kwart van het hoofd, daarna over de oren."
+      },
+      "feet": {
+        "title": "Voeten",
+        "text": "Was de rechter-, dan de linkervoet, met de enkel, drie keer, ook tussen de tenen."
+      }
+    },
+    "period": {
+      "week": "Abdest deze week",
+      "month": "Abdest deze maand",
+      "year": "Abdest dit jaar"
+    },
+    "day": "Abdest genomen: {{count}}",
+    "unit": "Keer",
+    "taken": "✓ Abdest genomen"
   }
 }

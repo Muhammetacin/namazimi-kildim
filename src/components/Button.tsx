@@ -5,8 +5,8 @@ type Props = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  /** `danger`: red, for a destructive action. */
-  tone?: 'primary' | 'danger';
+  /** `danger`: red, destructive; `secondary`: light emerald (Abdest al). */
+  tone?: 'primary' | 'danger' | 'secondary';
 };
 
 export function Button({
@@ -15,10 +15,15 @@ export function Button({
   disabled = false,
   tone = 'primary',
 }: Props) {
-  const labelStyle = [styles.label, disabled && styles.disabledLabel];
+  const labelStyle = [
+    styles.label,
+    tone === 'secondary' && styles.secondaryLabel,
+    disabled && styles.disabledLabel,
+  ];
   const buttonStyle = [
     styles.button,
     tone === 'danger' && styles.danger,
+    tone === 'secondary' && styles.secondary,
     disabled && styles.disabled,
   ];
 
@@ -46,6 +51,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   danger: { backgroundColor: tokens.colors.danger },
+  secondary: { backgroundColor: tokens.colors.emeraldSoft },
+  secondaryLabel: { color: tokens.colors.emerald },
   disabled: { backgroundColor: tokens.colors.inactive },
   pressed: { opacity: 0.85 },
   label: {

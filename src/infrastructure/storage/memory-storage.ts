@@ -9,7 +9,7 @@ import {
   decodePrayerRecord,
   type PrayerRecord,
 } from '../../domain/prayer-record';
-import { ONBOARDING_KEY, SETTINGS_KEY } from './schema';
+import { ABDEST_KEY, ONBOARDING_KEY, SETTINGS_KEY } from './schema';
 
 /** Shared state so a reopened memory storage sees earlier writes. */
 export type MemoryBackend = {
@@ -93,6 +93,15 @@ export function createMemoryStorage(
     async writeOnboarding(state) {
       check(true);
       backend.preferences.set(ONBOARDING_KEY, clone(state));
+    },
+    async readAbdest() {
+      check(false);
+      const value = backend.preferences.get(ABDEST_KEY);
+      return value === undefined ? null : clone(value);
+    },
+    async writeAbdest(counts) {
+      check(true);
+      backend.preferences.set(ABDEST_KEY, clone(counts));
     },
     async clearAll() {
       check(true);

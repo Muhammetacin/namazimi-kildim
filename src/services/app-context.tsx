@@ -16,6 +16,12 @@ import {
 } from '../application/prayer-schedule';
 import type { PrayerRecordRepository } from '../application/prayer-record-repository';
 import { createPrayerTracking } from '../application/prayer-tracking';
+import {
+  addAbdest,
+  decodeAbdestCounts,
+  mergeAbdest,
+  type AbdestCounts,
+} from '../domain/abdest';
 import type { LocalDate } from '../domain/local-date';
 import { countByDate } from '../domain/statistics';
 import type { Settings } from '../domain/settings';
@@ -45,6 +51,12 @@ export type AppState =
        * ("Tüm verileri sil", owner decision 2026-11-30).
        */
       resetAll(): Promise<void>;
+      /** Abdest count per day (NK-082). */
+      abdest: AbdestCounts;
+      /** Adds `delta` (1, or -1 to undo) to the abdest count of `date`. */
+      addAbdest(date: LocalDate, delta: number): Promise<void>;
+      /** Merges imported abdest counts (backup, NK-051). */
+      mergeAbdest(counts: AbdestCounts): Promise<void>;
       /** Re-reads settings saved outside `updateSettings` (GPS use case). */
       reloadSettings(): Promise<void>;
       updateSettings(change: (current: Settings) => Settings): Promise<void>;
@@ -63,6 +75,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
+  const [abdest, setAbdest] = useState<AbdestCounts | null>(null);
+  const abdestRef = useRef<AbdestCounts>({});
   const settingsRef = useRef<Settings | null>(null);
   settingsRef.current = settings;
 
@@ -74,6 +88,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     services.onboarding.get().then(
       (state) => active && setOnboarded(state.completed),
       () => active && setOnboarded(false),
+    );
+    services.storage.readAbdest().then(
+      (value) => {
+        if (!active) return;
+        abdestRef.current = decodeAbdestCounts(value);
+        setAbdest(abdestRef.current);
+      },
+      () => active && setAbdest({}),
     );
     services.settings.load().then(
       ({ settings: loaded, stored }) => {
@@ -146,6 +168,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setOnboarded(true);
   }, [services]);
 
+  // One change at a time, like the settings: quick taps never lose a count.
+  const abdestQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const writeAbdest = useCallback(
+    (change: (current: AbdestCounts) => AbdestCounts) => {
+      const run = abdestQueue.current.then(async () => {
+        if (!services) return;
+        const next = change(abdestRef.current);
+        await services.storage.writeAbdest(next);
+        abdestRef.current = next;
+        setAbdest(next);
+      });
+      abdestQueue.current = run.catch(() => undefined);
+      return run;
+    },
+    [services],
+  );
+  const changeAbdest = useCallback(
+    (date: LocalDate, delta: number) =>
+      writeAbdest((current) => addAbdest(current, date, delta)),
+    [writeAbdest],
+  );
+  const importAbdest = useCallback(
+    (counts: AbdestCounts) =>
+      writeAbdest((current) => mergeAbdest(current, counts)),
+    [writeAbdest],
+  );
+
   const resetAll = useCallback(async () => {
     if (!services || !records) return;
     await services.storage.clearAll();
@@ -155,11 +204,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings(
       isLanguage(i18n.language) ? { ...fresh, language: i18n.language } : fresh,
     );
+    abdestRef.current = {};
+    setAbdest({});
     setOnboarded(false);
   }, [services, records, i18n]);
 
   const value: AppState =
-    settings && schedule && records && services && onboarded !== null
+    settings &&
+    schedule &&
+    records &&
+    services &&
+    onboarded !== null &&
+    abdest !== null
       ? {
           status: 'ready',
           settings,
@@ -170,6 +226,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
           onboarded,
           completeOnboarding,
           resetAll,
+          abdest,
+          addAbdest: changeAbdest,
+          mergeAbdest: importAbdest,
           reloadSettings,
           updateSettings,
         }

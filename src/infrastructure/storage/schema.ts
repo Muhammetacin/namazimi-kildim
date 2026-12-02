@@ -9,6 +9,7 @@ export const RECORDS_TABLE = 'prayer_records';
 export const PREFERENCES_TABLE = 'preferences';
 export const SETTINGS_KEY = 'settings';
 export const ONBOARDING_KEY = 'onboarding';
+export const ABDEST_KEY = 'abdest';
 
 export type VersionedMigration = { readonly version: number };
 

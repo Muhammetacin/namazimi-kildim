@@ -1,6 +1,7 @@
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { AbdestAction } from '../src/components/AbdestAction';
 import { Button } from '../src/components/Button';
 import { DailyTracker } from '../src/components/DailyTracker';
 import { EmptyState } from '../src/components/EmptyState';
@@ -10,9 +11,11 @@ import {
   kildimButtonState,
 } from '../src/components/home-text';
 import { FitBox, useFit } from '../src/components/fit';
+import { KerahatBadge } from '../src/components/KerahatBadge';
 import { DIAL_ASPECT, PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
+import { activeKerahat, kerahatWindows } from '../src/domain/kerahat';
 import { TIME_EVENTS, type TimeEvent } from '../src/domain/prayer-times';
 import { formatDialDate } from '../src/i18n/format';
 import {
@@ -49,6 +52,15 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   const today = schedule.today(now);
   const day = schedule.day(today);
   const period = schedule.active(now);
+  const kerahat = activeKerahat(now, [day]);
+  const kerahatText = t('kerahat.dial', {
+    list: kerahatWindows(day)
+      .map(
+        (window) =>
+          `${clockTime(window.start, settings.timeZone, settings.timeFormat, language)}–${clockTime(window.end, settings.timeZone, settings.timeFormat, language)}`,
+      )
+      .join(', '),
+  });
   const todayRecords = useDayRecords(records, today);
   const activeDate = period.kind === 'prayer' ? period.date : today;
   const activeRecords = useDayRecords(records, activeDate);
@@ -69,11 +81,27 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       <ScreenHeader location={city} pin />
       {/* Active prayer above the dial (owner feedback 2026-11-30). */}
       {text ? (
-        <View style={styles.centre}>
-          <Text accessibilityRole="header" style={styles.title}>
-            {text.title}
-          </Text>
-          <Text style={styles.muted}>{text.detail}</Text>
+        <View style={styles.titleRow}>
+          <View style={styles.side} />
+          <View style={[styles.centre, styles.titleText]}>
+            <Text accessibilityRole="header" style={styles.title}>
+              {text.title}
+            </Text>
+            <Text style={styles.muted}>{text.detail}</Text>
+          </View>
+          {/* Red "!" while a kerahat time lasts (NK-079). */}
+          <View style={styles.side}>
+            {kerahat && (
+              <KerahatBadge
+                endsAt={clockTime(
+                  kerahat.end,
+                  settings.timeZone,
+                  settings.timeFormat,
+                  language,
+                )}
+              />
+            )}
+          </View>
         </View>
       ) : (
         <EmptyState
@@ -82,7 +110,12 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
         />
       )}
       {/* The dial takes the height left over, so the screen never scrolls. */}
-      <FitBox aspect={DIAL_ASPECT} minHeight={160} grow={3} align="top">
+      <FitBox
+        aspect={DIAL_ASPECT}
+        minHeight={compact ? 112 : 160}
+        grow={3}
+        align="top"
+      >
         {(width) => (
           <PrayerDial
             width={width}
@@ -99,7 +132,11 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
               language,
             )}
             compactTime={settings.timeFormat === '12h'}
-            accessibilityLabel={text?.accessibility ?? t('empty.noTimesTitle')}
+            accessibilityLabel={
+              text
+                ? `${text.accessibility}. ${kerahatText}`
+                : t('empty.noTimesTitle')
+            }
           />
         )}
       </FitBox>
@@ -111,6 +148,8 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       {/* Room around Kıldım and above the tab bar, so the button has the
           focus (owner feedback 2026-11-30); the dial gives up the height. */}
       <View style={compact ? styles.actionCompact : styles.action}>
+        {/* Light emerald "Abdest al" above Kıldım (NK-080). */}
+        <AbdestAction today={today} onAdd={app.addAbdest} />
         <Button
           label={button.label}
           disabled={button.disabled}
@@ -129,14 +168,20 @@ const styles = StyleSheet.create({
   action: {
     flexGrow: 1,
     justifyContent: 'center',
+    gap: tokens.spacing.sm,
     paddingVertical: tokens.spacing.lg,
   },
   actionCompact: {
     flexGrow: 1,
     justifyContent: 'center',
+    gap: tokens.spacing.sm,
     paddingVertical: tokens.spacing.sm,
   },
   centre: { alignItems: 'center', gap: 5 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', zIndex: 10 },
+  titleText: { flex: 1 },
+  // Same width on both sides keeps the title centred.
+  side: { width: tokens.touchTarget, alignItems: 'flex-end' },
   title: {
     color: tokens.colors.primary,
     fontSize: 25,

@@ -12,6 +12,7 @@ const shapes = {
     circles: [[12, 12, 4]],
   },
   moon: { paths: ['M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'], circles: [] },
+  close: { paths: ['M6 6l12 12M18 6 6 18'], circles: [] },
   // Prayer icons chosen by the owner on 2026-12-01.
   // Öğle: bright sun at its highest point (twelve rays).
   sunHigh: {

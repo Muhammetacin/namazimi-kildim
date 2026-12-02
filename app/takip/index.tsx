@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ArrowButton } from '../../src/components/ArrowButton';
+import { sumAbdest } from '../../src/domain/abdest';
 import { EmptyState } from '../../src/components/EmptyState';
 import { useFit } from '../../src/components/fit';
 import { HeatGrid } from '../../src/components/HeatGrid';
@@ -59,7 +60,8 @@ function TrackingScreen({
   const now = useNow();
   const today = app.schedule.today(now);
   // Six month rows must leave the totals visible on short phones.
-  const monthCell = useWindowDimensions().height < 760 ? 26 : 40;
+  const height = useWindowDimensions().height;
+  const monthCell = height < 600 ? 22 : height < 760 ? 24 : 40;
   const { compact } = useFit();
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
@@ -141,18 +143,34 @@ function TrackingScreen({
         />
       )}
       <HeatLegend />
-      <View style={styles.line} />
-      <View style={styles.row}>
-        <Stat
-          label={t(`tracking.prayed.${view.kind}`)}
-          value={stats.prayed}
-          unit={t('tracking.prayedUnit')}
-        />
-        <Stat
-          label={t(`tracking.complete.${view.kind}`)}
-          value={stats.completeDays}
-          unit={t('tracking.completeUnit')}
-        />
+      {/* The counts in one tile, two columns with a thin line between them
+          like the tab bar (owner feedback 2026-12-02): prayers with the
+          abdest count under them, and complete days. */}
+      <View style={[styles.tile, compact && styles.tileCompact]}>
+        <View style={[styles.column, compact && styles.columnCompact]}>
+          <Stat
+            compact={compact}
+            label={t(`tracking.prayed.${view.kind}`)}
+            value={stats.prayed}
+            unit={t('tracking.prayedUnit')}
+          />
+          {/* Abdest count of the period (NK-085), same style. */}
+          <Stat
+            compact={compact}
+            label={t(`abdest.period.${view.kind}`)}
+            value={sumAbdest(app.abdest, period.from, period.to)}
+            unit={t('abdest.unit')}
+          />
+        </View>
+        <View style={styles.divider} />
+        <View style={[styles.column, compact && styles.columnCompact]}>
+          <Stat
+            compact={compact}
+            label={t(`tracking.complete.${view.kind}`)}
+            value={stats.completeDays}
+            unit={t('tracking.completeUnit')}
+          />
+        </View>
       </View>
       {!compact && (
         <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
@@ -165,10 +183,12 @@ function Stat({
   label,
   value,
   unit,
+  compact,
 }: {
   label: string;
   value: number;
   unit: string;
+  compact: boolean;
 }) {
   return (
     <View
@@ -177,8 +197,18 @@ function Stat({
       accessibilityLabel={`${label}: ${value} ${unit}`}
     >
       <Text style={styles.muted}>{label}</Text>
-      <Text style={styles.number}>{value}</Text>
-      <Text style={styles.muted}>{unit}</Text>
+      {compact ? (
+        // Short phones: number and unit on one line, so the abdest row fits.
+        <View style={styles.inline}>
+          <Text style={[styles.number, styles.compactNumber]}>{value}</Text>
+          <Text style={styles.muted}>{unit}</Text>
+        </View>
+      ) : (
+        <>
+          <Text style={styles.number}>{value}</Text>
+          <Text style={styles.muted}>{unit}</Text>
+        </>
+      )}
     </View>
   );
 }
@@ -194,8 +224,32 @@ const styles = StyleSheet.create({
   bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
-  line: { height: 1, backgroundColor: tokens.colors.rowBorder },
+  tile: {
+    flexDirection: 'row',
+    backgroundColor: tokens.colors.card,
+    borderWidth: 1,
+    borderColor: tokens.colors.rowBorder,
+    borderRadius: tokens.radius.small,
+    paddingVertical: tokens.spacing.sm,
+  },
+  column: {
+    flex: 1,
+    gap: tokens.spacing.sm,
+    paddingHorizontal: tokens.spacing.md,
+  },
+  divider: { width: 1, backgroundColor: tokens.colors.rowBorder },
+  tileCompact: { paddingVertical: tokens.spacing.xs },
+  columnCompact: {
+    gap: tokens.spacing.xs,
+    paddingHorizontal: tokens.spacing.sm,
+  },
   // Start-aligned children, so numbers follow the reading direction (RTL).
-  stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
+  stat: { gap: 2, alignItems: 'flex-start' },
   number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
+  compactNumber: { fontSize: 22 },
+  inline: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: tokens.spacing.xs,
+  },
 });

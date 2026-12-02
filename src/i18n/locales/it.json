@@ -313,5 +313,64 @@
     "wait": "Elimina ({{seconds}})",
     "confirm": "Elimina",
     "failed": "Impossibile eliminare i dati. Riprova."
+  },
+  "kerahat": {
+    "label": "Tempo di kerahat",
+    "tooltip": "Ora è un tempo di kerahat (preghiera sconsigliata). Termina alle {{time}}.",
+    "dial": "Tempi di kerahat: {{list}}"
+  },
+  "abdest": {
+    "take": "Fare l’abluzione",
+    "title": "Faccio l’abluzione",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Mio Signore, rendi facile e non difficile; mio Signore, completa nel bene.",
+    "done": "Ho fatto l’abluzione",
+    "close": "Chiudi",
+    "step": "{{n}}/{{total}}",
+    "previous": "Passo precedente",
+    "next": "Passo successivo",
+    "steps": {
+      "intention": {
+        "title": "Intenzione e basmala",
+        "text": "Formulare l’intenzione e dire la basmala."
+      },
+      "hands": {
+        "title": "Mani",
+        "text": "Lavare le mani fino ai polsi tre volte, anche tra le dita."
+      },
+      "mouth": {
+        "title": "Bocca",
+        "text": "Sciacquare la bocca tre volte con l’acqua della mano destra."
+      },
+      "nose": {
+        "title": "Naso",
+        "text": "Aspirare l’acqua nel naso tre volte con la destra; pulire con la sinistra."
+      },
+      "face": {
+        "title": "Viso",
+        "text": "Lavare il viso tre volte, dall’attaccatura dei capelli al mento e fino alle orecchie."
+      },
+      "arms": {
+        "title": "Braccia",
+        "text": "Lavare il braccio destro, poi il sinistro, gomito compreso, tre volte."
+      },
+      "head": {
+        "title": "Testa e orecchie",
+        "text": "Passare la mano bagnata su almeno un quarto della testa, poi sulle orecchie."
+      },
+      "feet": {
+        "title": "Piedi",
+        "text": "Lavare il piede destro, poi il sinistro, caviglia compresa, tre volte, anche tra le dita."
+      }
+    },
+    "period": {
+      "week": "Abluzioni questa settimana",
+      "month": "Abluzioni questo mese",
+      "year": "Abluzioni quest'anno"
+    },
+    "day": "Abluzioni fatte: {{count}}",
+    "unit": "Volte",
+    "taken": "✓ Abluzione fatta"
   }
 }

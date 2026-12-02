@@ -1,6 +1,7 @@
 import type { LocalDate } from '../domain/local-date';
 import type { PrayerId } from '../domain/prayer';
 import type { PrayerRecord } from '../domain/prayer-record';
+import type { AbdestCounts } from '../domain/abdest';
 import type { Settings } from '../domain/settings';
 
 export type StorageErrorKind =
@@ -67,6 +68,9 @@ export interface Storage {
   writeSettings(settings: Settings): Promise<void>;
   readOnboarding(): Promise<unknown>;
   writeOnboarding(state: OnboardingState): Promise<void>;
+  /** Abdest count per day (NK-082); decoded by the caller. */
+  readAbdest(): Promise<unknown>;
+  writeAbdest(counts: AbdestCounts): Promise<void>;
   /**
    * Deletes every record, the settings and the onboarding state in one step
    * ("Tüm verileri sil", owner decision 2026-11-30). The schema stays.

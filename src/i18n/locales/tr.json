@@ -313,5 +313,64 @@
     "wait": "Sil ({{seconds}})",
     "confirm": "Sil",
     "failed": "Veriler silinemedi. Tekrar dene."
+  },
+  "kerahat": {
+    "label": "Kerahat vakti",
+    "tooltip": "Şu an kerahat vakti. {{time}} itibarıyla biter.",
+    "dial": "Kerahat vakitleri: {{list}}"
+  },
+  "abdest": {
+    "take": "Abdest al",
+    "title": "Abdest alıyorum",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Rabbim, kolaylaştır, zorlaştırma; Rabbim, hayırla tamamla.",
+    "done": "Abdestimi aldım",
+    "close": "Kapat",
+    "step": "{{n}}/{{total}}",
+    "previous": "Önceki adım",
+    "next": "Sonraki adım",
+    "steps": {
+      "intention": {
+        "title": "Niyet ve besmele",
+        "text": "Niyet edilir, Eûzü Besmele çekilir."
+      },
+      "hands": {
+        "title": "Eller",
+        "text": "Eller bileklere kadar üç kez yıkanır, parmak araları ovulur."
+      },
+      "mouth": {
+        "title": "Ağız",
+        "text": "Sağ avuçla ağza üç kez su alınıp çalkalanır."
+      },
+      "nose": {
+        "title": "Burun",
+        "text": "Sağ avuçla buruna üç kez su çekilir, sol elle temizlenir."
+      },
+      "face": {
+        "title": "Yüz",
+        "text": "Yüz, saç bitiminden çene altına ve kulaklara kadar üç kez yıkanır."
+      },
+      "arms": {
+        "title": "Kollar",
+        "text": "Önce sağ, sonra sol kol dirsekle birlikte üç kez yıkanır."
+      },
+      "head": {
+        "title": "Baş ve kulaklar",
+        "text": "Islak elle başın en az dörtte biri, sonra kulaklar meshedilir."
+      },
+      "feet": {
+        "title": "Ayaklar",
+        "text": "Önce sağ, sonra sol ayak topukla birlikte üç kez yıkanır, parmak araları ovulur."
+      }
+    },
+    "period": {
+      "week": "Bu hafta alınan",
+      "month": "Bu ay alınan",
+      "year": "Bu yıl alınan"
+    },
+    "day": "Alınan abdest: {{count}}",
+    "unit": "Abdest",
+    "taken": "✓ Abdest aldım"
   }
 }

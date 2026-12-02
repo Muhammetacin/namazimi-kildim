@@ -313,5 +313,64 @@
     "wait": "Borrar ({{seconds}})",
     "confirm": "Borrar",
     "failed": "No se pudieron borrar los datos. Inténtalo de nuevo."
+  },
+  "kerahat": {
+    "label": "Tiempo de kerahat",
+    "tooltip": "Ahora es un tiempo de kerahat (oración desaconsejada). Termina a las {{time}}.",
+    "dial": "Tiempos de kerahat: {{list}}"
+  },
+  "abdest": {
+    "take": "Hacer la ablución",
+    "title": "Hago la ablución",
+    "duaArabic": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Señor mío, facilita y no dificultes; Señor mío, complétalo con bien.",
+    "done": "He hecho la ablución",
+    "close": "Cerrar",
+    "step": "{{n}}/{{total}}",
+    "previous": "Paso anterior",
+    "next": "Paso siguiente",
+    "steps": {
+      "intention": {
+        "title": "Intención y basmala",
+        "text": "Formular la intención y decir la basmala."
+      },
+      "hands": {
+        "title": "Manos",
+        "text": "Lavar las manos hasta las muñecas tres veces, también entre los dedos."
+      },
+      "mouth": {
+        "title": "Boca",
+        "text": "Enjuagar la boca tres veces con agua de la mano derecha."
+      },
+      "nose": {
+        "title": "Nariz",
+        "text": "Aspirar agua por la nariz tres veces con la derecha; limpiar con la izquierda."
+      },
+      "face": {
+        "title": "Cara",
+        "text": "Lavar la cara tres veces, desde el nacimiento del pelo hasta bajo la barbilla y hasta las orejas."
+      },
+      "arms": {
+        "title": "Brazos",
+        "text": "Lavar el brazo derecho y luego el izquierdo, con el codo, tres veces."
+      },
+      "head": {
+        "title": "Cabeza y orejas",
+        "text": "Pasar la mano mojada por al menos un cuarto de la cabeza y luego por las orejas."
+      },
+      "feet": {
+        "title": "Pies",
+        "text": "Lavar el pie derecho y luego el izquierdo, con el tobillo, tres veces, también entre los dedos."
+      }
+    },
+    "period": {
+      "week": "Abluciones esta semana",
+      "month": "Abluciones este mes",
+      "year": "Abluciones este año"
+    },
+    "day": "Abluciones hechas: {{count}}",
+    "unit": "Veces",
+    "taken": "✓ Ablución hecha"
   }
 }

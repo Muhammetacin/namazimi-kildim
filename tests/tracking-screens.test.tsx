@@ -149,6 +149,26 @@ describe('Takip screen', () => {
     expect(screen.queryByTestId('heat-2026-11-30')).toBeNull();
   });
 
+  test('abdest totals per week, month and year (NK-085)', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('abdest', {
+      '2026-11-27': 2,
+      '2026-11-28': 3,
+      '2026-10-31': 4,
+      '2025-12-31': 9,
+    });
+    renderApp(<Tracking />, backend);
+    expect(await screen.findByLabelText('Bu ay alınan: 5 Abdest')).toBeTruthy();
+    fireEvent.press(screen.getByRole('tab', { name: 'Yıl' }));
+    expect(
+      await screen.findByLabelText('Bu yıl alınan: 9 Abdest'),
+    ).toBeTruthy();
+    fireEvent.press(screen.getByRole('tab', { name: 'Hafta' }));
+    expect(
+      await screen.findByLabelText('Bu hafta alınan: 5 Abdest'),
+    ).toBeTruthy();
+  });
+
   test('‹ › browse months, weeks and years; the future stays closed', async () => {
     renderApp(<Tracking />);
     expect(await screen.findByText('Kasım 2026')).toBeTruthy();

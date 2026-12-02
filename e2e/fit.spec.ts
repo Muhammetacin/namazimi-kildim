@@ -118,6 +118,16 @@ async function walk(page: Page, size: string, language: string) {
   ]) {
     await page.goto(route || './');
     await check(route || 'saat');
+    if (route === '') {
+      // The abdest window (NK-080): full screen, also without scrolling.
+      await page
+        .getByRole('button', { name: /bdest|blu|وضّأ/ })
+        .locator('visible=true')
+        .first()
+        .click();
+      await check('abdest-window');
+      await page.keyboard.press('Escape');
+    }
     if (route === 'takip') {
       // Hafta / Ay / Yıl come before the tab bar's tabs.
       const tabs = page.getByRole('tab').locator('visible=true');
