@@ -79,6 +79,12 @@
       "ar": "./locales/ios/ar.json",
       "it": "./locales/ios/it.json",
       "es": "./locales/ios/es.json"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f39f6c07-1132-46dc-a30a-20eb843469f0"
+      }
+    },
+    "owner": "muhammet26"
   }
 }
