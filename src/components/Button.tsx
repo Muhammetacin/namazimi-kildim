@@ -59,14 +59,20 @@ const useStyles = makeStyles((c) => ({
   },
   danger: { backgroundColor: c.danger },
   water: { backgroundColor: c.water },
-  disabled: { backgroundColor: c.inactive },
+  // Clearly passive: an outline, no fill, so it does not look like a card
+  // or a filled button (NK-109).
+  disabled: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: c.emptyRing,
+  },
   pressed: { opacity: 0.85 },
   label: {
     color: c.white,
     fontSize: tokens.typography.body,
     fontWeight: '600',
   },
-  disabledLabel: { color: c.text },
+  disabledLabel: { color: c.muted },
   success: {
     backgroundColor: c.activeRow,
     borderWidth: 1,

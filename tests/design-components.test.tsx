@@ -136,3 +136,20 @@ test('glyph icons also use the requested color', () => {
   const icon = Icon({ name: 'check', color: '#123456' });
   expect(StyleSheet.flatten(icon.props.style).color).toBe('#123456');
 });
+
+test('a disabled button is an outline, not a filled or card-like shape (NK-109)', () => {
+  const button = Button({
+    label: 'Devam et',
+    onPress: jest.fn(),
+    disabled: true,
+  });
+  const style = StyleSheet.flatten(
+    (button.props.style as (s: { pressed: boolean }) => unknown)({
+      pressed: false,
+    }) as never,
+  );
+  expect(style).toMatchObject({
+    backgroundColor: 'transparent',
+    borderColor: tokens.colors.emptyRing,
+  });
+});
