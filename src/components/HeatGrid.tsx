@@ -133,7 +133,7 @@ const useStyles = makeStyles((c) => ({
   weekday: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 10,
+    fontSize: 12,
     color: c.muted,
   },
   cell: { flex: 1 },

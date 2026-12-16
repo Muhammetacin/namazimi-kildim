@@ -210,5 +210,5 @@ const useStyles = makeStyles((c) => ({
   pair: { flexDirection: 'row', gap: tokens.spacing.sm },
   half: { flex: 1 },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: c.text, fontSize: 11 },
+  label: { color: c.text, fontSize: 12 },
 }));

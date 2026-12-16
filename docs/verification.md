@@ -251,6 +251,7 @@ Not covered by any job:
 | NK-102 | Saat: the remaining time stands out (20 pt emerald) inside its sentence; under an hour only minutes ("8 dk"), whole hours without "0 dk", under a minute "1 dk'dan az", in all 8 languages; the screen reader reads the whole sentence | Jest (`tests/home-text.test.ts`), Playwright `e2e/fit.spec.ts` |
 | NK-103 | After Kıldım the button shows the done state as a success: light green with an emerald border and emerald text (AA, light and dark), not the grey disabled look; NK-086 animation and haptics unchanged | Jest (`tests/home-screen.test.tsx`, `tests/home-text.test.ts`) |
 | NK-105 | Gün Detayı: the extra row of circles is gone; marking only in the list with times; ring and day navigation kept; fits without scrolling | Jest (`tests/tracking-screens.test.tsx`), Playwright `e2e/fit.spec.ts` and `e2e/flows.spec.ts` |
+| NK-108 | No text below 12 px: times list, notification and tracker labels, heatmap weekdays and month names (every other month on narrow windows), settings headings, dial labels (drawn at least 12 px, with more room between them; small dial shows the date without the weekday); every screen still fits | Jest (`tests/min-font-size.test.ts`, `tests/home-text.test.ts`), Playwright `e2e/fit.spec.ts` |
 Not covered by any job:
 
 - NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.

@@ -92,6 +92,9 @@ test('dates in Turkish, dial date in Turkish upper case', () => {
   expect(formatDialDate(t, localDate('2026-11-27'), 'tr')).toBe(
     '27 KASIM · CUMA',
   );
+  expect(formatDialDate(t, localDate('2026-11-27'), 'tr', true)).toBe(
+    '27 KASIM',
+  );
   expect(formatDialDate(t, localDate('2026-11-25'), 'tr')).toBe(
     '25 KASIM · ÇARŞAMBA',
   );

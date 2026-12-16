@@ -147,7 +147,8 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
             now={now}
             timeZone={settings.timeZone}
             labels={labels}
-            dateText={formatDialDate(t, today, language)}
+            // A small dial has no room for the weekday at 12 px (NK-108).
+            dateText={formatDialDate(t, today, language, width < 220)}
             timeText={clockTime(
               now,
               settings.timeZone,

@@ -55,7 +55,8 @@
       "domingo"
     ],
     "long": "{{day}} de {{month}} de {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "Oración de {{prayer}}",

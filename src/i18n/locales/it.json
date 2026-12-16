@@ -55,7 +55,8 @@
       "domenica"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "Preghiera di {{prayer}}",

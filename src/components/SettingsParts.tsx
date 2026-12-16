@@ -135,7 +135,9 @@ const useStyles = makeStyles((c) => ({
   heading: {
     marginTop: tokens.spacing.sm,
     color: c.muted,
-    fontSize: 11,
+    fontSize: 12,
+    // Tight line: three headings on the menu still fit at 360 × 560.
+    lineHeight: 14,
     fontWeight: '600',
     letterSpacing: 1.2,
   },

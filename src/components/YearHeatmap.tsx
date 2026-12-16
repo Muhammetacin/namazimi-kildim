@@ -60,6 +60,8 @@ export function YearHeatmap({
     layout.columns,
   );
   const size = { width: cell, height: cell };
+  // About 4.3 week columns per month; a 12 px name needs about 26 px.
+  const sparse = step * 4.3 < 26;
 
   return (
     <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
@@ -84,7 +86,11 @@ export function YearHeatmap({
                 { start: layout.monthColumns[m] * step },
               ]}
             >
-              <Text style={styles.monthText}>{label}</Text>
+              {/* Narrow windows: every other month name, so 12 px names
+                  do not run into each other (NK-108). */}
+              <Text style={styles.monthText}>
+                {sparse && m % 2 === 1 ? '' : label}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -145,7 +151,7 @@ const useStyles = makeStyles((c) => ({
     height: LABEL_HEIGHT,
     justifyContent: 'center',
   },
-  monthText: { fontSize: 10, color: c.muted },
+  monthText: { fontSize: 12, color: c.muted },
   columns: { flexDirection: 'row' },
   cell: { borderRadius: 2 },
   today: { borderWidth: 1.5, borderColor: c.text },

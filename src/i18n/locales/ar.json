@@ -55,7 +55,8 @@
       "الأحد"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{weekday}} · {{day}} {{month}}"
+    "dial": "{{weekday}} · {{day}} {{month}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "صلاة {{prayer}}",

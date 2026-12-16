@@ -142,7 +142,7 @@ const useStyles = makeStyles((c) => ({
   },
   compactRow: { minHeight: COMPACT_ROW_HEIGHT, paddingVertical: 1 },
   compactList: { gap: 4 },
-  compactMeta: { height: 11, lineHeight: 11, fontSize: 10 },
+  compactMeta: { height: 14, lineHeight: 14, fontSize: 12 },
   activeRow: {
     backgroundColor: c.activeRow,
     borderColor: c.activeRowBorder,
@@ -154,7 +154,7 @@ const useStyles = makeStyles((c) => ({
     height: META_LINE,
     lineHeight: META_LINE,
     color: c.primary,
-    fontSize: 11,
+    fontSize: 12,
   },
   time: { color: c.text, fontSize: 14, fontWeight: '700' },
   placeholder: { width: tokens.touchTarget },

@@ -46,7 +46,13 @@ export function formatDialDate(
   t: TFunction,
   date: LocalDate,
   language: string,
+  /** Without the weekday, for a small dial (NK-108). */
+  short = false,
 ): string {
   const { day, month, weekday } = parts(t, date);
-  return t('date.dial', { day, month, weekday }).toLocaleUpperCase(language);
+  return t(short ? 'date.dialShort' : 'date.dial', {
+    day,
+    month,
+    weekday,
+  }).toLocaleUpperCase(language);
 }
