@@ -118,8 +118,6 @@
     "hint": "Tik op een dag voor de details.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Kleurschaal: 0 tot 5 gebeden",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} gebeden geregistreerd, {{complete}} dagen met alle vijf gebeden. Tik op een maandnaam om de dagen te zien.",
     "openMonth": "{{month}} openen",
     "previous": {

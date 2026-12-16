@@ -118,8 +118,6 @@
     "hint": "Touche un jour pour voir les détails.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Échelle de couleurs : de 0 à 5 prières",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}} : {{prayed}} prières enregistrées, {{complete}} jours avec les cinq prières. Touche le nom d'un mois pour voir ses jours.",
     "openMonth": "Ouvrir {{month}}",
     "previous": {

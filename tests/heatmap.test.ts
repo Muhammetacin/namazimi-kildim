@@ -24,7 +24,7 @@ describe('colour scale', () => {
       '#D0DEC8',
       '#A7C6A3',
       '#78AC83',
-      '#39875D',
+      '#36835A',
       '#086347',
     ]);
     [0, 1, 2, 3, 4, 5].forEach((n) => expect(heatColor(n)).toBe(HEAT_SCALE[n]));

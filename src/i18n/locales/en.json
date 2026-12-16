@@ -118,8 +118,6 @@
     "hint": "Tap a day to see the details.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Colour scale: 0 to 5 prayers",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} prayers recorded, {{complete}} days with all five prayers. Tap a month name to see its days.",
     "openMonth": "Open {{month}}",
     "previous": {

@@ -118,8 +118,6 @@
     "hint": "Tocca un giorno per vedere i dettagli.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Scala di colori: da 0 a 5 preghiere",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} preghiere registrate, {{complete}} giorni con tutte e cinque le preghiere. Tocca il nome di un mese per vederne i giorni.",
     "openMonth": "Apri {{month}}",
     "previous": {

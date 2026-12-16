@@ -38,6 +38,7 @@ export const palette = {
   heat1: '#D0DEC8',
   heat2: '#A7C6A3',
   heat3: '#78AC83',
-  heat4: '#39875D',
+  // NK-098: one step darker than v1.3 (#39875D), so white digits meet AA.
+  heat4: '#36835A',
   heat5: '#086347',
 } as const;

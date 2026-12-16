@@ -238,6 +238,7 @@ Not covered by any job:
 | NK-094 | Ayarlar menu in three groups with icons fits without scrolling, mirrored in Arabic                                                                                       | Playwright `e2e/fit.spec.ts` (Chromium, 10 sizes, de/ar)                    |
 | NK-095 | Namaz vakitleri, Genel, Bildirimler and Veri save at once without "Tamam"; "Tüm verileri sil" at the bottom of Veri with its 5-second confirmation; onboarding unchanged | Jest (`tests/settings-screens.test.tsx`, `tests/reminders.test.tsx`)        |
 | NK-096 | Ayarlar → Bildirimler shows the plain screen title; bell and heading only in onboarding; web notice kept                                                                 | Jest, Playwright screenshots                                                |
+| NK-098 | Heatmap legend: six 20 pt squares with the digits 0–5 inside, AA contrast on every step (`heat4` one step darker than v1.3), one screen-reader description               | Jest (`tests/heat-legend.test.tsx`, `tests/palette.test.ts`)                |
 
 Not covered by any job:
 

@@ -1,3 +1,4 @@
+import { HEAT_SCALE, heatTextColor } from '../src/components/heatmap';
 import { palette } from '../src/theme/palette';
 
 test('preserves approved primary design tokens', () => {
@@ -68,3 +69,12 @@ test('abdest water accent reaches 3:1 on paper (NK-080)', () => {
 test('white on the water button meets WCAG AA (NK-082)', () => {
   expect(contrast(palette.white, palette.water)).toBeGreaterThanOrEqual(4.5);
 });
+
+test.each([0, 1, 2, 3, 4, 5])(
+  'heatmap digit on scale step %i meets WCAG AA (NK-098)',
+  (count) => {
+    expect(
+      contrast(heatTextColor(count), HEAT_SCALE[count]),
+    ).toBeGreaterThanOrEqual(4.5);
+  },
+);

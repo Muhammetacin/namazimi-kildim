@@ -118,8 +118,6 @@
     "hint": "Tippe auf einen Tag, um die Details zu sehen.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Farbskala: 0 bis 5 Gebete",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} Gebete eingetragen, {{complete}} Tage mit allen fünf Gebeten. Tippe auf einen Monatsnamen, um seine Tage zu sehen.",
     "openMonth": "{{month}} öffnen",
     "previous": {
