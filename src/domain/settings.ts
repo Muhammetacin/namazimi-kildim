@@ -1,3 +1,4 @@
+import { decodeExcusePeriods, type ExcusePeriod } from './excuse';
 import { isValidTimeZone } from './local-date';
 import { PRAYERS, type PrayerId } from './prayer';
 
@@ -72,6 +73,8 @@ export type Settings = {
   readonly language: Language;
   readonly timeFormat: TimeFormat;
   readonly theme: Theme;
+  /** Excuse mode periods (NK-111); no reason is stored. */
+  readonly excuse: readonly ExcusePeriod[];
 };
 
 /**
@@ -100,6 +103,7 @@ export const DEFAULT_SETTINGS: Settings = {
   language: 'tr',
   timeFormat: '24h',
   theme: 'system',
+  excuse: [],
 };
 
 export type SettingsIssue = { readonly field: string };
@@ -294,6 +298,8 @@ export function decodeSettings(value: unknown): Decoded<Settings> {
         raw.theme === undefined
           ? d.theme
           : oneOf(THEMES, raw.theme, d.theme, 'theme', issues),
+      // Before 3.x there were no excuse periods; malformed ones are dropped.
+      excuse: decodeExcusePeriods(raw.excuse),
     },
     issues,
   };

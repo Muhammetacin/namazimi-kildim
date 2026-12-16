@@ -150,6 +150,19 @@
       "week": "Compiute {{now}} · settimana precedente {{before}}",
       "month": "Compiute {{now}} · mese precedente {{before}}",
       "year": "Compiute {{now}} · anno precedente {{before}}"
+    },
+    "excuse": {
+      "open": "Modalità dispensa",
+      "openActive": "Modalità dispensa attiva",
+      "title": "Modalità dispensa",
+      "body": "Per i giorni in cui non puoi pregare. Questi giorni non interrompono la tua serie, non contano nelle statistiche e i promemoria si fermano. Non viene chiesto né salvato alcun motivo.",
+      "toggle": "Modalità dispensa",
+      "until": "Per quanto?",
+      "untilOff": "Finché non la disattivo",
+      "days": "{{count}} giorni",
+      "endsOn": "Fino al {{date}}",
+      "legend": "Dispensa",
+      "close": "Chiudi"
     }
   },
   "settings": {

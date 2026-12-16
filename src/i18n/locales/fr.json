@@ -150,6 +150,19 @@
       "week": "Accomplies {{now}} · semaine précédente {{before}}",
       "month": "Accomplies {{now}} · mois précédent {{before}}",
       "year": "Accomplies {{now}} · année précédente {{before}}"
+    },
+    "excuse": {
+      "open": "Mode dispense",
+      "openActive": "Mode dispense activé",
+      "title": "Mode dispense",
+      "body": "Pour les jours où tu ne peux pas prier. Ces jours ne cassent pas ta série, ne comptent pas dans les statistiques et les rappels sont en pause. Aucune raison n’est demandée ni enregistrée.",
+      "toggle": "Mode dispense",
+      "until": "Combien de temps ?",
+      "untilOff": "Jusqu’à ce que je le désactive",
+      "days": "{{count}} jours",
+      "endsOn": "Jusqu’au {{date}}",
+      "legend": "Dispense",
+      "close": "Fermer"
     }
   },
   "settings": {

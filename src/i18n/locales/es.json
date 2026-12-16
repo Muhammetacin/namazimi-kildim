@@ -150,6 +150,19 @@
       "week": "Realizadas {{now}} · semana anterior {{before}}",
       "month": "Realizadas {{now}} · mes anterior {{before}}",
       "year": "Realizadas {{now}} · año anterior {{before}}"
+    },
+    "excuse": {
+      "open": "Modo excusa",
+      "openActive": "Modo excusa activado",
+      "title": "Modo excusa",
+      "body": "Para los días en que no puedes rezar. Estos días no rompen tu racha, no cuentan en las estadísticas y los recordatorios se pausan. No se pregunta ni se guarda ningún motivo.",
+      "toggle": "Modo excusa",
+      "until": "¿Cuánto tiempo?",
+      "untilOff": "Hasta que lo desactive",
+      "days": "{{count}} días",
+      "endsOn": "Hasta el {{date}}",
+      "legend": "Excusa",
+      "close": "Cerrar"
     }
   },
   "settings": {

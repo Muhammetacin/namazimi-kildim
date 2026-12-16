@@ -42,6 +42,8 @@ import {
 import { useNow } from '../../src/services/clock';
 import { tokens } from '../../src/theme/tokens';
 import { makeStyles } from '../../src/theme/theme';
+import { ExcuseEntry } from '../../src/components/ExcuseEntry';
+import { isExcused } from '../../src/domain/excuse';
 
 export default function Tracking() {
   const app = useApp();
@@ -87,7 +89,10 @@ function TrackingScreen({
   // new user (NK-104).
   const start = useTrackingStart(app) ?? today;
   const from = laterDate(period.from, start);
-  const stats = periodStats(counts, from, period.to, today);
+  // Excuse mode days count for nothing either way (NK-111).
+  const excuse = app.settings.excuse;
+  const excused = (date: LocalDate) => isExcused(excuse, date);
+  const stats = periodStats(counts, from, period.to, today, excused);
   // Previous week, month or year for the comparison line (NK-097).
   const before = periodOf(view.kind, addDays(period.from, -1));
   const previous = useRangeCounts(
@@ -105,9 +110,9 @@ function TrackingScreen({
   );
   const current = compareLocalDates(period.to, today) >= 0;
   const streak = current
-    ? currentStreak(history.counts, today, STREAK_DAYS)
-    : longestStreak(counts, from, period.to, today);
-  const rates = prayerRates(prayers, from, period.to, today);
+    ? currentStreak(history.counts, today, STREAK_DAYS, excused)
+    : longestStreak(counts, from, period.to, today, excused);
+  const rates = prayerRates(prayers, from, period.to, today, excused);
   const percent = (value: number) =>
     t('tracking.percent', { value: Math.round(value * 100) });
   const rate = periodRate(stats);
@@ -118,8 +123,10 @@ function TrackingScreen({
       laterDate(before.from, start),
       before.to,
       today,
+      excused,
     ),
   );
+  const showExcuse = anyExcused(datesOf(period), today, excused);
   const trend =
     rate !== null && previousRate !== null
       ? {
@@ -136,7 +143,10 @@ function TrackingScreen({
 
   return (
     <Screen>
-      <ScreenHeader title={t('tracking.title')} />
+      <ScreenHeader
+        title={t('tracking.title')}
+        action={<ExcuseEntry today={today} />}
+      />
       <SegmentedControl
         options={(['week', 'month', 'year'] as const).map((kind) => ({
           value: kind,
@@ -179,6 +189,7 @@ function TrackingScreen({
           counts={counts}
           today={today}
           start={start}
+          excused={excused}
           summary={t('tracking.yearSummary', {
             year,
             prayed: stats.prayed,
@@ -198,10 +209,11 @@ function TrackingScreen({
           counts={counts}
           today={today}
           start={start}
+          excused={excused}
           onSelect={open}
         />
       )}
-      <HeatLegend />
+      <HeatLegend excuse={showExcuse} />
       {/* Very short windows (< 600) drop the rule and the share bars, so
           everything fits without scrolling. */}
       {!tiny && <View style={styles.line} />}
@@ -321,6 +333,19 @@ function Stat({
 }
 
 /** Up or down arrow after the comparison line; none when equal. */
+/** Whether a passed day of the period is excused (legend, NK-111). */
+function anyExcused(
+  dates: readonly LocalDate[],
+  today: LocalDate,
+  excused: (date: LocalDate) => boolean,
+): boolean {
+  return dates.some((d) => !isAfter(d, today) && excused(d));
+}
+
+function isAfter(a: LocalDate, b: LocalDate): boolean {
+  return compareLocalDates(a, b) > 0;
+}
+
 /** The later of two local dates. */
 function laterDate(a: LocalDate, b: LocalDate): LocalDate {
   return compareLocalDates(a, b) < 0 ? b : a;

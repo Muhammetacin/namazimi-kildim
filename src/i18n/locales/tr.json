@@ -150,6 +150,19 @@
       "week": "Kılınan {{now}} · önceki hafta {{before}}",
       "month": "Kılınan {{now}} · önceki ay {{before}}",
       "year": "Kılınan {{now}} · önceki yıl {{before}}"
+    },
+    "excuse": {
+      "open": "Mazeret modu",
+      "openActive": "Mazeret modu açık",
+      "title": "Mazeret modu",
+      "body": "Namaz kılamadığın günler için. Bu günler serini bozmaz, istatistiklere sayılmaz ve hatırlatmalar durur. Sebebi sorulmaz ve kaydedilmez.",
+      "toggle": "Mazeret modu",
+      "until": "Ne kadar?",
+      "untilOff": "Ben kapatana kadar",
+      "days": "{{count}} gün",
+      "endsOn": "{{date}} tarihine kadar",
+      "legend": "Mazeret",
+      "close": "Kapat"
     }
   },
   "settings": {

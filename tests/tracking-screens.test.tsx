@@ -177,6 +177,33 @@ describe('Takip screen', () => {
     ).toMatchObject({ backgroundColor: '#E5DACA' });
   });
 
+  test('excuse mode: on from Takip, days outlined, streak kept, no reason asked (NK-111)', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', {
+      completed: true,
+      startedOn: '2026-11-01',
+    });
+    seed(backend, '2026-11-26', PRAYERS);
+    seed(backend, '2026-11-27', PRAYERS);
+    renderApp(<Tracking />, backend);
+
+    await screen.findByText('Kasım 2026');
+    fireEvent.press(await screen.findByLabelText('Mazeret modu'));
+    expect(await screen.findByText(/Sebebi sorulmaz/)).toBeTruthy();
+    fireEvent.press(screen.getByRole('switch', { name: 'Mazeret modu' }));
+    await waitFor(() =>
+      expect(
+        (backend.preferences.get('settings') as { excuse: unknown }).excuse,
+      ).toEqual([{ from: '2026-11-29', to: null }]),
+    );
+    expect(await screen.findByLabelText('Mazeret modu açık')).toBeTruthy();
+    // Today is excused: outlined, and explained in the legend.
+    expect(
+      StyleSheet.flatten((await cell('2026-11-29')).props.style),
+    ).toMatchObject({ backgroundColor: 'transparent', borderStyle: 'dashed' });
+    expect(screen.getByTestId('legend-excuse')).toBeTruthy();
+  });
+
   test('month cells are capped in height so the totals stay on screen', async () => {
     renderApp(<Tracking />);
     const grid = await screen.findByTestId('heat-grid');

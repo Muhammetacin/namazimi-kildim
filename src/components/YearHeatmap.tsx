@@ -11,6 +11,8 @@ type Props = {
   today: LocalDate;
   /** First tracked day: earlier days are neutral, not "0" (NK-104). */
   start?: LocalDate;
+  /** Excused days (NK-111): an outline instead of a colour. */
+  excused?: (date: LocalDate) => boolean;
   /** Text summary for screen readers (cells are below the 48 pt target). */
   summary: string;
   /** Month labels are the accessible way to reach a day: they open the month view. */
@@ -47,6 +49,7 @@ export function YearHeatmap({
   counts,
   today,
   start,
+  excused,
   summary,
   onOpenMonth,
   onSelect,
@@ -128,6 +131,7 @@ export function YearHeatmap({
                         ),
                       },
                       untracked && styles.untracked,
+                      !untracked && excused?.(date) && styles.excused,
                       date === today && styles.today,
                       future && styles.future,
                     ]}
@@ -162,4 +166,9 @@ const useStyles = makeStyles((c) => ({
   today: { borderWidth: 1.5, borderColor: c.text },
   future: { opacity: 0.4 },
   untracked: { backgroundColor: c.inactive, opacity: 0.35 },
+  excused: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: c.emptyRing,
+  },
 }));

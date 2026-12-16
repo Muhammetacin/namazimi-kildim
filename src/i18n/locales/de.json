@@ -150,6 +150,19 @@
       "week": "Gebetet {{now}} · Vorwoche {{before}}",
       "month": "Gebetet {{now}} · Vormonat {{before}}",
       "year": "Gebetet {{now}} · Vorjahr {{before}}"
+    },
+    "excuse": {
+      "open": "Pausenmodus",
+      "openActive": "Pausenmodus an",
+      "title": "Pausenmodus",
+      "body": "Für Tage, an denen du nicht beten kannst. Diese Tage unterbrechen deine Serie nicht, zählen nicht in der Statistik und Erinnerungen pausieren. Es wird kein Grund gefragt oder gespeichert.",
+      "toggle": "Pausenmodus",
+      "until": "Wie lange?",
+      "untilOff": "Bis ich ihn ausschalte",
+      "days": "{{count}} Tage",
+      "endsOn": "Bis {{date}}",
+      "legend": "Pause",
+      "close": "Schließen"
     }
   },
   "settings": {

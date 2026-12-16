@@ -150,6 +150,19 @@
       "week": "Prayed {{now}} · last week {{before}}",
       "month": "Prayed {{now}} · last month {{before}}",
       "year": "Prayed {{now}} · last year {{before}}"
+    },
+    "excuse": {
+      "open": "Excuse mode",
+      "openActive": "Excuse mode on",
+      "title": "Excuse mode",
+      "body": "For days when you cannot pray. These days do not break your streak, are left out of the statistics and reminders pause. No reason is asked or stored.",
+      "toggle": "Excuse mode",
+      "until": "How long?",
+      "untilOff": "Until I turn it off",
+      "days": "{{count}} days",
+      "endsOn": "Until {{date}}",
+      "legend": "Excused",
+      "close": "Close"
     }
   },
   "settings": {

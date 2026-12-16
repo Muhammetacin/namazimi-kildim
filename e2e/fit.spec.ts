@@ -130,6 +130,10 @@ async function walk(page: Page, size: string, language: string) {
       await check('takip-week');
       await tabs.nth(2).click();
       await check('takip-year');
+      // NK-111: the excuse mode window fits too.
+      await page.getByTestId('excuse-open').click();
+      await check('excuse');
+      await page.keyboard.press('Escape');
     }
     if (route === 'ayarlar') {
       // The longest list dialog: all languages (the select on Ayarlar).

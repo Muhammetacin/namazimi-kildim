@@ -150,6 +150,19 @@
       "week": "Gebeden {{now}} · vorige week {{before}}",
       "month": "Gebeden {{now}} · vorige maand {{before}}",
       "year": "Gebeden {{now}} · vorig jaar {{before}}"
+    },
+    "excuse": {
+      "open": "Excuusmodus",
+      "openActive": "Excuusmodus aan",
+      "title": "Excuusmodus",
+      "body": "Voor dagen waarop je niet kunt bidden. Deze dagen breken je reeks niet, tellen niet mee in de statistieken en herinneringen pauzeren. Er wordt geen reden gevraagd of opgeslagen.",
+      "toggle": "Excuusmodus",
+      "until": "Hoe lang?",
+      "untilOff": "Tot ik hem uitzet",
+      "days": "{{count}} dagen",
+      "endsOn": "Tot {{date}}",
+      "legend": "Excuus",
+      "close": "Sluiten"
     }
   },
   "settings": {
