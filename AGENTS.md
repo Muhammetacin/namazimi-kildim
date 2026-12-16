@@ -7,6 +7,8 @@
 - Work by NK ticket and epic branch. Require tests, CI, review and explicit epic acceptance before merging main.
 - Unrecorded prayers are not proof of missed prayers. Sunrise ends Fajr; verify calculation methods against local timetables, including DST and high latitudes.
 - No fake test results; document device/platform gaps.
+- Versioning (owner decision 2026-12-16): every completed NK ticket raises the minor version (1.1.0, 1.2.0 …), a bugfix raises the patch version (1.2.1), and completing an epic is a major release (2.0.0, then 3.0.0 …). Bump `version` in both `app.json` and `package.json` in the ticket's own commit; build numbers stay with EAS. Epic targets: EPIC 11 → 2.0.0, EPIC 12 → 3.0.0.
+- Product focus (owner decision 2026-12-16): the app only helps to pray and track the five daily prayers. No extras such as qibla, imsakiye/Ramadan calendar or Hijri calendar.
 
 - GitHub Free private repository: owner approved temporary waiver of server-enforced branch protection. Check all required jobs for the exact PR head and review before merging; no direct main changes.
 
