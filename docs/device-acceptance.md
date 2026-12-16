@@ -16,6 +16,10 @@ Record each run below: date, device, OS, app version / build, result, findings (
 - [ ] Backup: export, share/save, import on another device.
 - [ ] EPIC 11 (2.0.0): red kerahat arcs on the dial match the times; during a kerahat time the red "!" appears and its tooltip counts down; it disappears at the end.
 - [ ] EPIC 11: the drop icon on Saat opens "Abdest alıyorum"; the Arabic prayer is read with an Arabic voice (VoiceOver/TalkBack); ‹ › through the eight panels (mirrored in Arabic); "Abdestimi aldım" closes, nothing is stored; Android back button closes the window.
+- [ ] EPIC 12 (3.0.0): Kıldım gives a short haptic tap and the circle fills; Saat shows the bigger dial, "Sonraki: …" and Kıldım at the bottom on the smallest iPhone (SE) and a small Android phone.
+- [ ] EPIC 12: Görünüm Sistem / Açık / Koyu in Ayarlar → Genel; dark mode follows the phone while the app is open; splash and status bar readable in both.
+- [ ] EPIC 12: the widget on the iPhone home screen and Lock Screen and on Android: next prayer, countdown, today's n/5 updates after Kıldım and at midnight.
+- [ ] EPIC 12: headings in El Messiri, in Arabic in Amiri, with very large system text.
 
 ## Runs
 

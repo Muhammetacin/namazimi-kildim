@@ -230,7 +230,7 @@ Not covered by any job:
 - VoiceOver/TalkBack reading the Arabic prayer with an Arabic voice and the one-time kerahat announcement: owner device test.
 - Translations of the new texts are Claude's; native-speaker review stays an open item (as for 1.0).
 
-## Epic 12 coverage and gaps
+## EPIC 12: UX/UI market standard (3.0.0)
 
 | Ticket | Check                                                                                                                                                                                                                                | Where                                                                                                                          |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
