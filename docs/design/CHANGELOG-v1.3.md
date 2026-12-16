@@ -76,3 +76,5 @@ panel exist only in the prototype and are not part of the app.
 | Onboarding step 3: "Şimdilik atla" above the green "Hazırım", stacked on every screen; on narrow phones Bildirim zamanı and Bildirim sesi side by side | 2026-12-01 | NK-047 |
 | "Tüm verileri sil" is a red outline button | 2026-12-01 | NK-048 |
 | Version 1.0.0 | 2026-12-01 | NK-073 |
+| Kerahat times: three fixed 45-minute windows (after sunrise, before Öğle, before Akşam), always shown as red arcs just outside the dial ring | 2026-12-01 | NK-077, NK-078 |
+| Kerahat warning: a red "!" in a circle to the right of the prayer title on Saat, only during a kerahat time; one tap opens a tooltip with the minutes left and the end time; no extra band or label | 2026-12-01 | NK-079 |

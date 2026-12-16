@@ -315,6 +315,9 @@
     "failed": "No se pudieron borrar los datos. Inténtalo de nuevo."
   },
   "kerahat": {
-    "dial": "Tiempos de kerahat: {{list}}"
+    "dial": "Tiempos de kerahat: {{list}}",
+    "label": "Tiempo de kerahat",
+    "tooltip": "Ahora es un tiempo de kerahat (oración desaconsejada). Termina a las {{time}}.",
+    "remaining": "quedan {{minutes}} min"
   }
 }
