@@ -175,5 +175,6 @@ struct NextPrayerWidget: Widget {
 struct PrayerWidgetBundle: WidgetBundle {
   var body: some Widget {
     NextPrayerWidget()
+    PrayerLiveActivity()
   }
 }

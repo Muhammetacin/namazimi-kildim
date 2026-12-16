@@ -3,7 +3,7 @@
     "name": "Namazımı Kıldım!",
     "slug": "namazimi-kildim",
     "scheme": "namazimikildim",
-    "version": "3.10.0",
+    "version": "3.11.0",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
@@ -48,7 +48,8 @@
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSupportsLiveActivities": true
       },
       "entitlements": {
         "com.apple.security.application-groups": [

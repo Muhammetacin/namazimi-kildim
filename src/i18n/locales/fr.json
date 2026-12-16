@@ -323,7 +323,9 @@
       "exactLabel": "Rappels à l'heure exacte",
       "exactGranted": "Activés",
       "exactDenied": "Désactivés : les rappels peuvent arriver avec quelques minutes de retard. Touche pour activer."
-    }
+    },
+    "liveActivity": "Prière sur l’écran verrouillé",
+    "liveActivityDetail": "Prière en cours et temps restant ; se ferme après « Prière faite »."
   },
   "reminders": {
     "startNow": "C'est l'heure de {{prayer}}",

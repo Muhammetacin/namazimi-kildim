@@ -323,7 +323,9 @@
       "exactLabel": "On-time reminders",
       "exactGranted": "On",
       "exactDenied": "Off: reminders may come a few minutes late. Tap to turn on."
-    }
+    },
+    "liveActivity": "Prayer on the Lock Screen",
+    "liveActivityDetail": "Current prayer and time left; closes after “Prayed”."
   },
   "reminders": {
     "startNow": "It is time for {{prayer}}",

@@ -1,4 +1,4 @@
-import { Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { PRAYERS } from '../domain/prayer';
 import {
@@ -177,6 +177,20 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
             />
           </SettingRow>
         </>
+      )}
+      {/* iPhone: the current prayer on the Lock Screen and in the Dynamic
+          Island (NK-110). */}
+      {mode === 'settings' && Platform.OS === 'ios' && (
+        <SettingRow
+          label={t('notifications.liveActivity')}
+          detail={t('notifications.liveActivityDetail')}
+        >
+          <Toggle
+            label={t('notifications.liveActivity')}
+            value={prefs.liveActivity}
+            onChange={(liveActivity) => update({ liveActivity })}
+          />
+        </SettingRow>
       )}
       {/* From Ayarlar every change is saved at once and the back arrow
           returns: no "Tamam" (NK-095). */}

@@ -323,7 +323,9 @@
       "exactLabel": "Promemoria puntuali",
       "exactGranted": "Attivi",
       "exactDenied": "Disattivi: i promemoria possono arrivare con qualche minuto di ritardo. Tocca per attivare."
-    }
+    },
+    "liveActivity": "Preghiera sulla schermata di blocco",
+    "liveActivityDetail": "Preghiera attuale e tempo rimasto; si chiude dopo «Pregato»."
   },
   "reminders": {
     "startNow": "È l'ora di {{prayer}}",

@@ -323,7 +323,9 @@
       "exactLabel": "Pünktliche Erinnerungen",
       "exactGranted": "An",
       "exactDenied": "Aus: Erinnerungen können einige Minuten später kommen. Zum Einschalten tippen."
-    }
+    },
+    "liveActivity": "Gebet auf dem Sperrbildschirm",
+    "liveActivityDetail": "Aktuelles Gebet und Restzeit; schließt nach „Gebetet“."
   },
   "reminders": {
     "startNow": "Es ist Zeit für {{prayer}}",

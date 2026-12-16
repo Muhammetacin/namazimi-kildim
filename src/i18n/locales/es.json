@@ -323,7 +323,9 @@
       "exactLabel": "Recordatorios puntuales",
       "exactGranted": "Activados",
       "exactDenied": "Desactivados: los recordatorios pueden llegar unos minutos tarde. Toca para activar."
-    }
+    },
+    "liveActivity": "Oración en la pantalla bloqueada",
+    "liveActivityDetail": "Oración actual y tiempo restante; se cierra tras «Rezada»."
   },
   "reminders": {
     "startNow": "Es la hora de {{prayer}}",

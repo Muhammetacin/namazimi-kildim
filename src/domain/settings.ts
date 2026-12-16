@@ -59,6 +59,8 @@ export type NotificationSettings = {
   readonly sound: NotificationSound;
   /** Remind 15 minutes before the period ends if the prayer is unrecorded. */
   readonly endReminder: boolean;
+  /** iOS Live Activity of the current prayer (NK-110); off by default. */
+  readonly liveActivity: boolean;
 };
 
 export type Settings = {
@@ -99,6 +101,7 @@ export const DEFAULT_SETTINGS: Settings = {
     leadMinutes: 0,
     sound: 'soft',
     endReminder: false,
+    liveActivity: false,
   },
   language: 'tr',
   timeFormat: '24h',
@@ -235,6 +238,16 @@ function decodeNotifications(
       'notifications.endReminder',
       issues,
     ),
+    // Added in 3.11: older settings have none, which is no issue.
+    liveActivity:
+      raw.liveActivity === undefined
+        ? fallback.liveActivity
+        : bool(
+            raw.liveActivity,
+            fallback.liveActivity,
+            'notifications.liveActivity',
+            issues,
+          ),
   };
 }
 

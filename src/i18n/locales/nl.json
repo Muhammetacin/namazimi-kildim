@@ -323,7 +323,9 @@
       "exactLabel": "Herinneringen op tijd",
       "exactGranted": "Aan",
       "exactDenied": "Uit: herinneringen kunnen enkele minuten later komen. Tik om aan te zetten."
-    }
+    },
+    "liveActivity": "Gebed op het toegangsscherm",
+    "liveActivityDetail": "Huidig gebed en resterende tijd; sluit na “Gebeden”."
   },
   "reminders": {
     "startNow": "Het is tijd voor {{prayer}}",

@@ -5,7 +5,7 @@ import { UpdateBanner } from '../src/components/UpdateBanner';
 import { AppProviders } from '../src/services/app-providers';
 import { HeadingFontProvider } from '../src/services/fonts';
 import { AppThemeProvider } from '../src/services/theme';
-import { WidgetSync } from '../src/services/widget';
+import { LiveActivitySync, WidgetSync } from '../src/services/widget';
 import { registerServiceWorker } from '../src/services/pwa';
 
 export default function RootLayout() {
@@ -21,6 +21,7 @@ export default function RootLayout() {
           <UpdateBanner />
           <RotateNotice />
           <WidgetSync />
+          <LiveActivitySync />
         </HeadingFontProvider>
       </AppThemeProvider>
     </AppProviders>

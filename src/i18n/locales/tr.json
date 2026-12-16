@@ -323,7 +323,9 @@
       "exactLabel": "Tam zamanında hatırlatma",
       "exactGranted": "Açık",
       "exactDenied": "Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun."
-    }
+    },
+    "liveActivity": "Kilit ekranında vakit",
+    "liveActivityDetail": "Mevcut vakit ve kalan süre; Kıldım deyince kapanır."
   },
   "reminders": {
     "startNow": "{{prayer}} vakti girdi",
