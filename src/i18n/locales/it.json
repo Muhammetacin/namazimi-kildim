@@ -185,7 +185,12 @@
       "failed": "Impossibile completare l'importazione. Le registrazioni già aggiunte restano salvate; puoi riprovare."
     },
     "version": "Versione {{version}}",
-    "privacyPolicy": "Informativa sulla privacy"
+    "privacyPolicy": "Informativa sulla privacy",
+    "groups": {
+      "prayer": "Preghiera",
+      "app": "App",
+      "data": "Dati"
+    }
   },
   "onboarding": {
     "steps": {

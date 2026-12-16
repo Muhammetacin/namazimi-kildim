@@ -185,7 +185,12 @@
       "failed": "Het importeren kon niet worden voltooid. Al toegevoegde registraties blijven bewaard; je kunt het opnieuw proberen."
     },
     "version": "Versie {{version}}",
-    "privacyPolicy": "Privacybeleid"
+    "privacyPolicy": "Privacybeleid",
+    "groups": {
+      "prayer": "Gebed",
+      "app": "App",
+      "data": "Gegevens"
+    }
   },
   "onboarding": {
     "steps": {

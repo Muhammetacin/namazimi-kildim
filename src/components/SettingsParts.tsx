@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { Chevron } from './Chevron';
+import { SvgIcon, type SvgIconName } from './SvgIcon';
 import { useFit } from './fit';
 
 /** Uppercase section heading ("KONUM") with even spacing (v1.3). */
@@ -33,11 +34,14 @@ export function SettingRow({
   label,
   detail,
   select = false,
+  icon,
   children,
 }: {
   label: string;
   detail?: string;
   select?: boolean;
+  /** Small line icon at the start (Ayarlar menu, NK-094). */
+  icon?: SvgIconName;
   children?: ReactNode;
 }) {
   const { width } = useWindowDimensions();
@@ -51,6 +55,7 @@ export function SettingRow({
         stacked && compact && styles.stackedCompact,
       ]}
     >
+      {icon && !stacked ? <RowIcon name={icon} /> : null}
       <View style={stacked ? styles.stackedText : styles.text}>
         <Text style={styles.label} numberOfLines={children ? 2 : undefined}>
           {label}
@@ -70,10 +75,13 @@ export function SettingRow({
 export function LinkRow({
   label,
   detail,
+  icon,
   onPress,
 }: {
   label: string;
   detail?: string;
+  /** Small line icon at the start (Ayarlar menu, NK-094). */
+  icon?: SvgIconName;
   onPress: () => void;
 }) {
   return (
@@ -91,6 +99,7 @@ export function LinkRow({
       onPress={onPress}
       style={styles.row}
     >
+      {icon ? <RowIcon name={icon} /> : null}
       <View style={styles.text}>
         <Text style={styles.label}>{label}</Text>
         {detail ? <Text style={styles.detail}>{detail}</Text> : null}
@@ -100,7 +109,24 @@ export function LinkRow({
   );
 }
 
+/** Icon in a tinted rounded square, so the menu scans quickly (NK-094). */
+function RowIcon({ name }: { name: SvgIconName }) {
+  return (
+    <View style={styles.icon}>
+      <SvgIcon name={name} size={18} color={tokens.colors.primary} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  icon: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    backgroundColor: tokens.colors.selected,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   heading: {
     marginTop: tokens.spacing.sm,
     color: tokens.colors.muted,

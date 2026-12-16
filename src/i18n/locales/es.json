@@ -185,7 +185,12 @@
       "failed": "No se ha podido completar la importación. Los registros ya añadidos se conservan; puedes volver a intentarlo."
     },
     "version": "Versión {{version}}",
-    "privacyPolicy": "Política de privacidad"
+    "privacyPolicy": "Política de privacidad",
+    "groups": {
+      "prayer": "Oración",
+      "app": "Aplicación",
+      "data": "Datos"
+    }
   },
   "onboarding": {
     "steps": {

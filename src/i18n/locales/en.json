@@ -185,7 +185,12 @@
       "failed": "The import could not be completed. Records already added are kept; you can try again."
     },
     "version": "Version {{version}}",
-    "privacyPolicy": "Privacy policy"
+    "privacyPolicy": "Privacy policy",
+    "groups": {
+      "prayer": "Prayer",
+      "app": "App",
+      "data": "Data"
+    }
   },
   "onboarding": {
     "steps": {

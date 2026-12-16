@@ -185,7 +185,12 @@
       "failed": "L'import n'a pas pu être terminé. Les enregistrements déjà ajoutés sont conservés ; tu peux réessayer."
     },
     "version": "Version {{version}}",
-    "privacyPolicy": "Politique de confidentialité"
+    "privacyPolicy": "Politique de confidentialité",
+    "groups": {
+      "prayer": "Prière",
+      "app": "Application",
+      "data": "Données"
+    }
   },
   "onboarding": {
     "steps": {

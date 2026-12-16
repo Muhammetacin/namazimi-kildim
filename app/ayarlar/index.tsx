@@ -8,7 +8,11 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { Spacer } from '../../src/components/fit';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
 import { Screen } from '../../src/components/Screen';
-import { LinkRow, SettingRow } from '../../src/components/SettingsParts';
+import {
+  LinkRow,
+  SectionHeading,
+  SettingRow,
+} from '../../src/components/SettingsParts';
 import {
   asrSchoolLabel,
   methodLabel,
@@ -84,12 +88,15 @@ function SettingsMenu({ app }: { app: Ready }) {
   return (
     <Screen>
       <BackHeader title={t('settings.title')} fallback="/" />
+      {/* Groups with small icons, so the menu scans quickly (NK-094). */}
+      <SectionHeading>{t('settings.groups.prayer')}</SectionHeading>
       <LinkRow
+        icon="pin"
         label={t('settings.sections.location')}
         detail={settings.location.name}
         onPress={() => router.push('/ayarlar/konum')}
       />
-      <SettingRow label={t('settings.autoLocation')}>
+      <SettingRow icon="locate" label={t('settings.autoLocation')}>
         <Toggle
           label={t('settings.autoLocation')}
           value={settings.autoLocation}
@@ -103,6 +110,7 @@ function SettingsMenu({ app }: { app: Ready }) {
         </Text>
       )}
       <LinkRow
+        icon="clock"
         label={t('settings.sections.times')}
         detail={`${methodLabel(t, settings.method)} · ${asrSchoolLabel(
           t,
@@ -110,7 +118,9 @@ function SettingsMenu({ app }: { app: Ready }) {
         )}`}
         onPress={() => router.push('/ayarlar/vakitler')}
       />
+      <SectionHeading>{t('settings.groups.app')}</SectionHeading>
       <LinkRow
+        icon="bell"
         label={t('settings.sections.notifications')}
         detail={t(
           settings.notifications.enabled ? 'settings.on' : 'settings.off',
@@ -118,11 +128,14 @@ function SettingsMenu({ app }: { app: Ready }) {
         onPress={() => router.push('/ayarlar/bildirimler')}
       />
       <LinkRow
+        icon="sliders"
         label={t('settings.sections.general')}
         detail={`${language} · ${t(`settings.formats.${settings.timeFormat}`)}`}
         onPress={() => router.push('/ayarlar/genel')}
       />
+      <SectionHeading>{t('settings.groups.data')}</SectionHeading>
       <LinkRow
+        icon="shield"
         label={t('settings.sections.data')}
         detail={t('settings.privacyPolicy')}
         onPress={() => router.push('/ayarlar/veri')}
