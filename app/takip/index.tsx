@@ -242,7 +242,7 @@ function TrackingScreen({
             now: percent(rate),
             before: percent(previousRate),
           })}
-          {rate > previousRate ? ' ▲' : rate < previousRate ? ' ▼' : ''}
+          {trendMark(rate, previousRate)}
         </Text>
       )}
       {!compact && (
@@ -288,6 +288,14 @@ function Stat({
     </View>
   );
 }
+
+/** Up or down arrow after the comparison line; none when equal. */
+function trendMark(now: number, before: number): string {
+  if (now === before) return '';
+  return now > before ? UP : DOWN;
+}
+const UP = '\u00A0\u25B2';
+const DOWN = '\u00A0\u25BC';
 
 /** How far back the current streak is counted. */
 const STREAK_DAYS = 400;
