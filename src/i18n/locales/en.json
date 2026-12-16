@@ -313,5 +313,8 @@
     "wait": "Delete ({{seconds}})",
     "confirm": "Delete",
     "failed": "The data could not be deleted. Try again."
+  },
+  "kerahat": {
+    "dial": "Kerahat times: {{list}}"
   }
 }

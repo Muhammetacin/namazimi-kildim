@@ -130,3 +130,13 @@ test('active span: prayer start to end; sunrise to Dhuhr in the gap; unwrapped o
   expect(gapSpan?.start).toBeCloseTo(localMinutes(day.sunrise as Date, tz), 5);
   expect(gapSpan?.end).toBeCloseTo(localMinutes(day.dhuhr as Date, tz), 5);
 });
+
+test('kerahat arc: 45 minutes clockwise on its own radius (NK-078)', () => {
+  // 15:07 → 15:52 (the 45 minutes before Akşam) just outside the ring.
+  const path = arcPath(907, 952, DIAL.ring + 7);
+  const a = pointAt(907, DIAL.ring + 7);
+  const b = pointAt(952, DIAL.ring + 7);
+  expect(path).toBe(
+    `M${Math.round(a.x * 100) / 100} ${Math.round(a.y * 100) / 100} A117 117 0 0 1 ${Math.round(b.x * 100) / 100} ${Math.round(b.y * 100) / 100}`,
+  );
+});

@@ -313,5 +313,8 @@
     "wait": "Sil ({{seconds}})",
     "confirm": "Sil",
     "failed": "Veriler silinemedi. Tekrar dene."
+  },
+  "kerahat": {
+    "dial": "Kerahat vakitleri: {{list}}"
   }
 }

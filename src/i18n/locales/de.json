@@ -313,5 +313,8 @@
     "wait": "Löschen ({{seconds}})",
     "confirm": "Löschen",
     "failed": "Die Daten konnten nicht gelöscht werden. Versuche es erneut."
+  },
+  "kerahat": {
+    "dial": "Kerahat-Zeiten: {{list}}"
   }
 }

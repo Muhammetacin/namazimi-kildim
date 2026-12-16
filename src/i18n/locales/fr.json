@@ -313,5 +313,8 @@
     "wait": "Effacer ({{seconds}})",
     "confirm": "Effacer",
     "failed": "Les données n’ont pas pu être effacées. Réessayez."
+  },
+  "kerahat": {
+    "dial": "Temps de kerahat : {{list}}"
   }
 }

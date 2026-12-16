@@ -53,3 +53,10 @@ test('v1.3 surfaces for the home and times screens', () => {
     4.5,
   );
 });
+
+test.each([palette.background, palette.card])(
+  'kerahat arcs reach 3:1 against the dial surface %s (NK-078)',
+  (surface) => {
+    expect(contrast(palette.kerahat, surface)).toBeGreaterThanOrEqual(3);
+  },
+);

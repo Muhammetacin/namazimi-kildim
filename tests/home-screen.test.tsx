@@ -232,3 +232,15 @@ test('rows have equal height; the current line never shifts the layout', async (
     current.filter((c) => c.props.children === 'Şu anki vakit'),
   ).toHaveLength(1);
 });
+
+describe('kerahat arcs (NK-078)', () => {
+  test('the dial always shows the three red arcs and names them', async () => {
+    const { home } = app('2026-11-28T12:00:00Z');
+    await ready();
+    for (const kind of ['sunrise', 'zeval', 'sunset'])
+      expect(home().getByTestId(`kerahat-${kind}`)).toBeTruthy();
+    expect(
+      home().getByLabelText(/Kerahat vakitleri: .+–.+, .+–.+, .+–.+$/),
+    ).toBeTruthy();
+  });
+});
