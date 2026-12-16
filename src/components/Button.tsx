@@ -5,8 +5,8 @@ type Props = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  /** `danger`: red, for a destructive action. */
-  tone?: 'primary' | 'danger';
+  /** `danger`: red, destructive; `water`: turquoise (Abdestimi aldım). */
+  tone?: 'primary' | 'danger' | 'water';
 };
 
 export function Button({
@@ -19,6 +19,7 @@ export function Button({
   const buttonStyle = [
     styles.button,
     tone === 'danger' && styles.danger,
+    tone === 'water' && styles.water,
     disabled && styles.disabled,
   ];
 
@@ -46,6 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   danger: { backgroundColor: tokens.colors.danger },
+  water: { backgroundColor: tokens.colors.water },
   disabled: { backgroundColor: tokens.colors.inactive },
   pressed: { opacity: 0.85 },
   label: {

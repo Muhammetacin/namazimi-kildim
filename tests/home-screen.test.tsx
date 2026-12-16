@@ -300,3 +300,22 @@ describe('abdest guide (NK-080)', () => {
     expect(JSON.stringify([...backend.preferences.entries()])).toBe(before);
   });
 });
+
+test('"Abdestimi aldım" closes the window and records nothing (NK-082)', async () => {
+  const { home, backend } = app('2026-11-28T12:00:00Z');
+  await ready();
+  const before = JSON.stringify([
+    ...backend.preferences.entries(),
+    ...backend.records.entries(),
+  ]);
+  fireEvent.press(home().getByRole('button', { name: 'Abdest rehberi' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Abdestimi aldım' }));
+  expect(screen.queryByTestId('abdest-modal')).toBeNull();
+  expect(
+    JSON.stringify([
+      ...backend.preferences.entries(),
+      ...backend.records.entries(),
+    ]),
+  ).toBe(before);
+  expect(home().getByText('0/5')).toBeTruthy();
+});

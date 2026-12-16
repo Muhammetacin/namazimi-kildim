@@ -64,3 +64,7 @@ test.each([palette.background, palette.card])(
 test('abdest water accent reaches 3:1 on paper (NK-080)', () => {
   expect(contrast(palette.water, palette.background)).toBeGreaterThanOrEqual(3);
 });
+
+test('white on the water button meets WCAG AA (NK-082)', () => {
+  expect(contrast(palette.white, palette.water)).toBeGreaterThanOrEqual(4.5);
+});

@@ -2,6 +2,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { Button } from './Button';
 import { useFit } from './fit';
 import { SvgIcon } from './SvgIcon';
 
@@ -69,6 +70,11 @@ export function AbdestModal({
               <Text style={styles.meaning}>{t('abdest.duaMeaning')}</Text>
             )}
           </View>
+          {/* Room for the step panels (NK-083). */}
+          <View style={styles.steps} />
+          {/* NK-082: closes the window; nothing is recorded (owner decision
+              2026-12-16: no abdest counter). */}
+          <Button tone="water" label={t('abdest.done')} onPress={onClose} />
         </View>
       </SafeAreaView>
     </Modal>
@@ -92,6 +98,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centre: { alignItems: 'center', gap: 4 },
+  steps: { flex: 1 },
   title: {
     color: tokens.colors.primary,
     fontSize: 24,
