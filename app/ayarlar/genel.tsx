@@ -1,15 +1,11 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Platform, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../src/components/BackHeader';
-import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
-import { Spacer } from '../../src/components/fit';
 import { InstallApp } from '../../src/components/InstallApp';
 import { LanguageFlag } from '../../src/components/LanguageFlag';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
-import { ResetData } from '../../src/components/ResetData';
 import { Screen } from '../../src/components/Screen';
 import { Select } from '../../src/components/Select';
 import { SettingRow } from '../../src/components/SettingsParts';
@@ -19,16 +15,13 @@ import { useApp } from '../../src/services/app-context';
 import { tokens } from '../../src/theme/tokens';
 
 /**
- * Ayarlar → Genel: language, 12/24 h, installing the web app (NK-048) and
- * "Tüm verileri sil" (2026-11-30).
+ * Ayarlar → Genel: language, 12/24 h and installing the web app (NK-048).
+ * Changes are saved at once; "Tüm verileri sil" lives in Veri (NK-095).
  */
 export default function SettingsGeneral() {
   const app = useApp();
-  const router = useRouter();
   const { t } = useTranslation();
   const [notice, setNotice] = useState<string | null>(null);
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace('/ayarlar');
   if (app.status !== 'ready') {
     return (
       <Screen>
@@ -88,15 +81,6 @@ export default function SettingsGeneral() {
         </Text>
       )}
       <InstallApp />
-      <Spacer />
-      {/* Deletes everything after a 5-second confirmation, then onboarding. */}
-      <ResetData
-        onReset={async () => {
-          await app.resetAll();
-          router.replace('/onboarding');
-        }}
-      />
-      <Button label={t('location.done')} onPress={back} />
     </Screen>
   );
 }

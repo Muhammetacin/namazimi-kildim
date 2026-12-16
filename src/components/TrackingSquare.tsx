@@ -8,6 +8,8 @@ type Props = {
   recorded: boolean;
   onPress: () => void;
   disabled?: boolean;
+  /** Haptic tap when marking; off for settings that reuse the circle. */
+  feedback?: boolean;
 };
 
 /** Confirmation animation length (NK-086: at most 400 ms). */
@@ -18,6 +20,7 @@ export function TrackingSquare({
   recorded,
   onPress,
   disabled = false,
+  feedback = true,
 }: Props) {
   const reduced = useReducedMotion();
   // 0 → 1 while the circle fills and the tick appears.
@@ -52,7 +55,7 @@ export function TrackingSquare({
       aria-disabled={disabled}
       disabled={disabled}
       onPress={() => {
-        if (!recorded) prayerFeedback.confirm();
+        if (!recorded && feedback) prayerFeedback.confirm();
         onPress();
       }}
       style={styles.target}

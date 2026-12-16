@@ -14,6 +14,7 @@ import { BackHeader } from '../../src/components/BackHeader';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
 import { Spacer } from '../../src/components/fit';
+import { ResetData } from '../../src/components/ResetData';
 import { Screen } from '../../src/components/Screen';
 import { LinkRow } from '../../src/components/SettingsParts';
 import { TextButton } from '../../src/components/TextButton';
@@ -23,7 +24,10 @@ import { fileTransfer } from '../../src/services/file-transfer';
 import { privacyPolicyUrl } from '../../src/services/links';
 import { tokens } from '../../src/theme/tokens';
 
-/** Ayarlar → Veri ve gizlilik: privacy, export and import (NK-051, NK-068). */
+/**
+ * Ayarlar → Veri ve gizlilik: privacy, export and import (NK-051, NK-068)
+ * and "Tüm verileri sil" at the bottom (NK-095).
+ */
 export default function SettingsData() {
   const app = useApp();
   const { t } = useTranslation();
@@ -51,8 +55,6 @@ function DataBody({ app }: { app: Ready }) {
     { ok: true }
   > | null>(null);
   const [busy, setBusy] = useState(false);
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace('/ayarlar');
 
   async function exportAll() {
     setNotice(null);
@@ -160,7 +162,16 @@ function DataBody({ app }: { app: Ready }) {
         </Text>
       )}
       <Spacer />
-      {!pending && <Button label={t('location.done')} onPress={back} />}
+      {/* At the bottom, away from other actions; 5-second confirmation,
+          then onboarding (NK-095). */}
+      {!pending && (
+        <ResetData
+          onReset={async () => {
+            await app.resetAll();
+            router.replace('/onboarding');
+          }}
+        />
+      )}
     </Screen>
   );
 }

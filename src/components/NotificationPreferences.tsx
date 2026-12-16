@@ -26,7 +26,8 @@ type Ready = Extract<AppState, { status: 'ready' }>;
 type Props = {
   app: Ready;
   mode: 'onboarding' | 'settings';
-  onDone: () => void;
+  /** Onboarding only: "Hazırım". */
+  onDone?: () => void;
   /** Onboarding only: "Şimdilik atla". */
   onSkip?: () => void;
 };
@@ -56,13 +57,14 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
       ) : (
         <OnboardingSteps current={2} />
       )}
-      {!compact && (
+      {/* Big bell and heading only in onboarding; Ayarlar has the plain
+          screen title (NK-096). */}
+      {!compact && mode === 'onboarding' && (
         <View style={styles.icon}>
           <SvgIcon name="bell" size={56} color={tokens.colors.primary} />
         </View>
       )}
-      {/* From Ayarlar the back header already names the screen. */}
-      {!(compact && mode === 'settings') && (
+      {mode === 'onboarding' && (
         <View style={styles.centre}>
           <Text accessibilityRole="header" style={styles.heading}>
             {t('notifications.heading')}
@@ -104,6 +106,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
                   {t(`prayers.${prayer}`)}
                 </Text>
                 <TrackingSquare
+                  feedback={false}
                   label={t('notifications.prayer', {
                     prayer: t(`prayers.${prayer}`),
                   })}
@@ -170,20 +173,18 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
           </SettingRow>
         </>
       )}
-      <Spacer />
-      {mode === 'onboarding' ? (
+      {/* From Ayarlar every change is saved at once and the back arrow
+          returns: no "Tamam" (NK-095). */}
+      {mode === 'onboarding' && (
         // "Şimdilik atla" above the green "Hazırım", stacked on every
         // screen (owner decision 2026-12-01).
         <>
+          <Spacer />
           {onSkip && (
             <TextButton label={t('onboarding.skip')} onPress={onSkip} />
           )}
-          <Button label={t('onboarding.ready')} onPress={onDone} />
+          <Button label={t('onboarding.ready')} onPress={() => onDone?.()} />
         </>
-      ) : (
-        // From Ayarlar on short windows the back arrow is enough: the
-        // Android permission rows need the room.
-        !compact && <Button label={t('notifications.done')} onPress={onDone} />
       )}
     </>
   );

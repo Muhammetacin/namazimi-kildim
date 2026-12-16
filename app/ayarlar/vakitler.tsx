@@ -1,9 +1,6 @@
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../src/components/BackHeader';
-import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
-import { Spacer } from '../../src/components/fit';
 import { Screen } from '../../src/components/Screen';
 import { Select } from '../../src/components/Select';
 import { SettingRow } from '../../src/components/SettingsParts';
@@ -14,13 +11,13 @@ import {
 import { ASR_SCHOOLS, CALCULATION_METHODS } from '../../src/domain/settings';
 import { useApp } from '../../src/services/app-context';
 
-/** Ayarlar → Namaz vakitleri: calculation method and Asr (NK-048). */
+/**
+ * Ayarlar → Namaz vakitleri: calculation method and Asr (NK-048), saved at
+ * once; the back arrow returns (NK-095).
+ */
 export default function SettingsTimes() {
   const app = useApp();
-  const router = useRouter();
   const { t } = useTranslation();
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace('/ayarlar');
   if (app.status !== 'ready') {
     return (
       <Screen>
@@ -59,8 +56,6 @@ export default function SettingsTimes() {
           onChange={(asrSchool) => void save({ asrSchool })}
         />
       </SettingRow>
-      <Spacer />
-      <Button label={t('location.done')} onPress={back} />
     </Screen>
   );
 }

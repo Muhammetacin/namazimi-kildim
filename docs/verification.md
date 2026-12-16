@@ -232,9 +232,12 @@ Not covered by any job:
 
 ## Epic 12 coverage and gaps
 
-| Ticket | Check                                                                                                                        | Where                                                                       |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| NK-086 | Haptic tap only when marking (not when undoing); circle fills with tick in ≤ 400 ms; "reduce motion" shows the state at once | Jest (`tests/kildim-feedback.test.tsx`, `tests/design-components.test.tsx`) |
+| Ticket | Check                                                                                                                                                                    | Where                                                                       |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| NK-086 | Haptic tap only when marking (not when undoing); circle fills with tick in ≤ 400 ms; "reduce motion" shows the state at once                                             | Jest (`tests/kildim-feedback.test.tsx`, `tests/design-components.test.tsx`) |
+| NK-094 | Ayarlar menu in three groups with icons fits without scrolling, mirrored in Arabic                                                                                       | Playwright `e2e/fit.spec.ts` (Chromium, 10 sizes, de/ar)                    |
+| NK-095 | Namaz vakitleri, Genel, Bildirimler and Veri save at once without "Tamam"; "Tüm verileri sil" at the bottom of Veri with its 5-second confirmation; onboarding unchanged | Jest (`tests/settings-screens.test.tsx`, `tests/reminders.test.tsx`)        |
+| NK-096 | Ayarlar → Bildirimler shows the plain screen title; bell and heading only in onboarding; web notice kept                                                                 | Jest, Playwright screenshots                                                |
 
 Not covered by any job:
 
