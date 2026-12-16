@@ -313,5 +313,8 @@
     "wait": "Wissen ({{seconds}})",
     "confirm": "Wissen",
     "failed": "De gegevens konden niet worden gewist. Probeer opnieuw."
+  },
+  "kerahat": {
+    "dial": "Kerahat-tijden: {{list}}"
   }
 }

@@ -55,7 +55,7 @@ const round = (n: number) => Math.round(n * 100) / 100;
 export function arcPath(
   start: number,
   end: number,
-  radius = DIAL.ring,
+  radius: number = DIAL.ring,
 ): string {
   const to = Math.min(unwrap(start, end), start + MINUTES_PER_DAY - 0.01);
   const a = pointAt(start, radius);

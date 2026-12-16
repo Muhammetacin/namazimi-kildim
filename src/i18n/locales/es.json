@@ -313,5 +313,8 @@
     "wait": "Borrar ({{seconds}})",
     "confirm": "Borrar",
     "failed": "No se pudieron borrar los datos. Inténtalo de nuevo."
+  },
+  "kerahat": {
+    "dial": "Tiempos de kerahat: {{list}}"
   }
 }

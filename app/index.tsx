@@ -13,6 +13,7 @@ import { FitBox, useFit } from '../src/components/fit';
 import { DIAL_ASPECT, PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
+import { kerahatWindows } from '../src/domain/kerahat';
 import { TIME_EVENTS, type TimeEvent } from '../src/domain/prayer-times';
 import { formatDialDate } from '../src/i18n/format';
 import {
@@ -49,6 +50,15 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   const today = schedule.today(now);
   const day = schedule.day(today);
   const period = schedule.active(now);
+  // The dial's accessible text names the kerahat times (NK-078).
+  const kerahatText = t('kerahat.dial', {
+    list: kerahatWindows(day)
+      .map(
+        (window) =>
+          `${clockTime(window.start, settings.timeZone, settings.timeFormat, language)}–${clockTime(window.end, settings.timeZone, settings.timeFormat, language)}`,
+      )
+      .join(', '),
+  });
   const todayRecords = useDayRecords(records, today);
   const activeDate = period.kind === 'prayer' ? period.date : today;
   const activeRecords = useDayRecords(records, activeDate);
@@ -99,7 +109,13 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
               language,
             )}
             compactTime={settings.timeFormat === '12h'}
-            accessibilityLabel={text?.accessibility ?? t('empty.noTimesTitle')}
+            accessibilityLabel={
+              text
+                ? kerahatWindows(day).length
+                  ? `${text.accessibility}. ${kerahatText}`
+                  : text.accessibility
+                : t('empty.noTimesTitle')
+            }
           />
         )}
       </FitBox>
