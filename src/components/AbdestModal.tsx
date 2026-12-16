@@ -11,6 +11,13 @@ import { SvgIcon } from './SvgIcon';
  * with the Rabbi yessir prayer (NK-081); middle: the steps (NK-083);
  * bottom: "Abdestimi aldım" (NK-082). Closing it saves nothing.
  */
+/**
+ * Rabbi yessir (NK-081), from Diyanet's "Peygamberimizin Dilinden Dualar";
+ * see docs/abdest.md. It is the prayer itself, so it is not translated: the
+ * reading and meaning come from the translations.
+ */
+export const RABBI_YESSIR = 'رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ';
+
 export function AbdestModal({
   visible,
   onClose,
@@ -18,8 +25,10 @@ export function AbdestModal({
   visible: boolean;
   onClose: () => void;
 }) {
-  const { t } = useTranslation();
-  const { gap } = useFit();
+  const { t, i18n } = useTranslation();
+  const { gap, compact } = useFit();
+  // In Arabic the prayer is its own meaning: no Latin reading or gloss.
+  const arabicUi = i18n.language === 'ar';
   return (
     <Modal
       visible={visible}
@@ -43,6 +52,22 @@ export function AbdestModal({
             <Text accessibilityRole="header" style={styles.title}>
               {t('abdest.title')}
             </Text>
+            {/* Subtitle: Rabbi yessir as real text, read as Arabic. */}
+            <Text
+              style={[styles.arabic, compact && styles.arabicCompact]}
+              accessibilityLanguage="ar"
+              // react-native-web: `lang` on the element for screen readers.
+              {...({ lang: 'ar' } as object)}
+              testID="abdest-dua"
+            >
+              {RABBI_YESSIR}
+            </Text>
+            {!arabicUi && (
+              <Text style={styles.reading}>{t('abdest.duaReading')}</Text>
+            )}
+            {!arabicUi && !compact && (
+              <Text style={styles.meaning}>{t('abdest.duaMeaning')}</Text>
+            )}
           </View>
         </View>
       </SafeAreaView>
@@ -73,4 +98,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
   },
+  arabic: {
+    color: tokens.colors.text,
+    fontSize: 22,
+    lineHeight: 36,
+    textAlign: 'center',
+    writingDirection: 'rtl',
+  },
+  arabicCompact: { fontSize: 18, lineHeight: 30 },
+  reading: {
+    color: tokens.colors.text,
+    fontSize: 14,
+    fontStyle: 'italic',
+    textAlign: 'center',
+  },
+  meaning: { color: tokens.colors.muted, fontSize: 13, textAlign: 'center' },
 });

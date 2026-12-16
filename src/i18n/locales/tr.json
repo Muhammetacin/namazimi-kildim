@@ -323,6 +323,8 @@
   "abdest": {
     "open": "Abdest rehberi",
     "title": "Abdest alıyorum",
-    "close": "Kapat"
+    "close": "Kapat",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Rabbim, kolaylaştır, zorlaştırma; Rabbim, hayırla tamamla."
   }
 }

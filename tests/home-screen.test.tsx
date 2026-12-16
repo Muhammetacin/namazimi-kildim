@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react-native';
 import { AccessibilityInfo, View } from 'react-native';
 import Home from '../app/index';
+import { RABBI_YESSIR } from '../src/components/AbdestModal';
 import Times from '../app/vakitler';
 import { createPrayerRecordRepository } from '../src/application/prayer-record-repository';
 import { createPrayerSchedule } from '../src/application/prayer-schedule';

@@ -323,6 +323,8 @@
   "abdest": {
     "open": "دليل الوضوء",
     "title": "أتوضّأ",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "ربِّ يسّر ولا تعسّر، ربِّ تمّم بالخير."
   }
 }

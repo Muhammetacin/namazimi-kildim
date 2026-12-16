@@ -323,6 +323,8 @@
   "abdest": {
     "open": "Guida all’abluzione",
     "title": "Faccio l’abluzione",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
+    "duaMeaning": "Mio Signore, rendi facile e non difficile; mio Signore, completa nel bene."
   }
 }
