@@ -11,3 +11,6 @@ playwright-report/
 test-results/
 __pycache__/
 maestro/maestro-*.png
+
+# Generated at prebuild by @bacons/apple-targets (widget colours, NK-093).
+targets/*/Assets.xcassets/

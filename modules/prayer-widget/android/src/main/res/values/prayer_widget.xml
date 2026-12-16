@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="prayer_widget_background">#F5EEE3</color>
+  <color name="prayer_widget_brand">#086347</color>
+  <color name="prayer_widget_ink">#40362B</color>
+  <color name="prayer_widget_muted">#786A56</color>
+  <string name="prayer_widget_label">Namazımı Kıldım!</string>
+  <string name="prayer_widget_description">Sonraki vakit, kalan süre ve bugün kılınanlar.</string>
+</resources>

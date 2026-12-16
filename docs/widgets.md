@@ -98,3 +98,22 @@ native apps, and the owner checks the widget on a phone.
 Sources: Expo documentation of `expo-widgets` (SDK 55 to latest), the Expo blog
 "Home screen widgets and Live Activities in Expo", and `@bacons/apple-targets`
 (github.com/EvanBacon/expo-apple-targets).
+
+## Decision and implementation (NK-093)
+
+Owner decision 2026-12-16: option B, own native widgets on SDK 54.
+
+- JS: `src/domain/widget-snapshot.ts` builds the snapshot (two days of prayer
+  starts, pre-formatted in the app language and 12/24 h, day bounds and
+  today's n/5); `src/services/widget.tsx` writes it whenever it changes.
+- Bridge: local Expo module `modules/prayer-widget` (`update(json)`): iOS
+  writes the App Group `group.<bundle id>` and reloads WidgetKit; Android
+  stores it in `SharedPreferences` and redraws the widgets.
+- iOS: `targets/widget` (SwiftUI, iOS 16+), linked at prebuild by
+  `@bacons/apple-targets`: small home-screen widget, Lock Screen
+  `accessoryRectangular` and `accessoryInline`. Store signing needs
+  `ios.appleTeamId` and the App Group on the developer account (EAS creates
+  both when it manages the credentials).
+- Android: `PrayerWidgetProvider` with `RemoteViews` (2 × 2 cells), alarm at
+  the next prayer start or midnight (exact when "Alarms & reminders" is on),
+  `Chronometer` count-down, light and dark colours (`values-night`).

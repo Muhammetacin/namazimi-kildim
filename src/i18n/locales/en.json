@@ -381,5 +381,9 @@
         "text": "Wash the right, then the left foot, with the ankle, three times, between the toes too."
       }
     }
+  },
+  "widget": {
+    "next": "Next",
+    "open": "Open the app"
   }
 }

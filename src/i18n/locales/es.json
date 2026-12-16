@@ -381,5 +381,9 @@
         "text": "Lavar el pie derecho y luego el izquierdo, con el tobillo, tres veces, también entre los dedos."
       }
     }
+  },
+  "widget": {
+    "next": "Siguiente",
+    "open": "Abrir la app"
   }
 }

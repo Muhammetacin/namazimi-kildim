@@ -381,5 +381,9 @@
         "text": "Lavare il piede destro, poi il sinistro, caviglia compresa, tre volte, anche tra le dita."
       }
     }
+  },
+  "widget": {
+    "next": "Prossima",
+    "open": "Apri l’app"
   }
 }

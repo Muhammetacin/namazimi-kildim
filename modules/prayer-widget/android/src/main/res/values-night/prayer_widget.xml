@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="prayer_widget_background">#111A16</color>
+  <color name="prayer_widget_brand">#4CC28F</color>
+  <color name="prayer_widget_ink">#ECE4D6</color>
+  <color name="prayer_widget_muted">#A99D8A</color>
+</resources>

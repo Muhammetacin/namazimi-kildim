@@ -1,6 +1,6 @@
 {
   "name": "namazimi-kildim",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "private": true,
   "main": "expo-router/entry",
   "packageManager": "pnpm@10.11.0",
@@ -51,6 +51,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@bacons/apple-targets": "5.0.0",
     "@photostructure/tz-lookup": "^11.8.0",
     "@playwright/test": "^1.65.1",
     "@testing-library/react-native": "^13.3.3",

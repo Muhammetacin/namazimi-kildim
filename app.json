@@ -3,7 +3,7 @@
     "name": "Namazımı Kıldım!",
     "slug": "namazimi-kildim",
     "scheme": "namazimikildim",
-    "version": "2.8.0",
+    "version": "2.9.0",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
@@ -21,7 +21,9 @@
       [
         "expo-notifications",
         {
-          "sounds": ["./assets/sounds/chime.wav"],
+          "sounds": [
+            "./assets/sounds/chime.wav"
+          ],
           "color": "#086347",
           "icon": "./assets/images/adaptive-monochrome.png"
         }
@@ -35,7 +37,8 @@
           "resizeMode": "contain"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "@bacons/apple-targets"
     ],
     "ios": {
       "supportsTablet": true,
@@ -44,6 +47,11 @@
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
         "ITSAppUsesNonExemptEncryption": false
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.namazimikildim.app"
+        ]
       }
     },
     "android": {

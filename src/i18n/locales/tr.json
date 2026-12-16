@@ -381,5 +381,9 @@
         "text": "Önce sağ, sonra sol ayak topukla birlikte üç kez yıkanır, parmak araları ovulur."
       }
     }
+  },
+  "widget": {
+    "next": "Sonraki",
+    "open": "Uygulamayı aç"
   }
 }

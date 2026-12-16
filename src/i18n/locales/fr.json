@@ -381,5 +381,9 @@
         "text": "Laver le pied droit puis le gauche, cheville comprise, trois fois, entre les orteils aussi."
       }
     }
+  },
+  "widget": {
+    "next": "Prochaine",
+    "open": "Ouvrir l’app"
   }
 }
