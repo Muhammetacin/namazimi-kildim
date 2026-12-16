@@ -9,6 +9,8 @@ type Props = {
   year: number;
   counts: ReadonlyMap<LocalDate, number>;
   today: LocalDate;
+  /** First tracked day: earlier days are neutral, not "0" (NK-104). */
+  start?: LocalDate;
   /** Text summary for screen readers (cells are below the 48 pt target). */
   summary: string;
   /** Month labels are the accessible way to reach a day: they open the month view. */
@@ -44,6 +46,7 @@ export function YearHeatmap({
   year,
   counts,
   today,
+  start,
   summary,
   onOpenMonth,
   onSelect,
@@ -107,6 +110,7 @@ export function YearHeatmap({
                 if (!date)
                   return <View key={row} style={[styles.cell, size]} />;
                 const future = compareLocalDates(date, today) > 0;
+                const untracked = !!start && compareLocalDates(date, start) < 0;
                 return (
                   <Pressable
                     key={row}
@@ -123,6 +127,7 @@ export function YearHeatmap({
                           colors,
                         ),
                       },
+                      untracked && styles.untracked,
                       date === today && styles.today,
                       future && styles.future,
                     ]}
@@ -156,4 +161,5 @@ const useStyles = makeStyles((c) => ({
   cell: { borderRadius: 2 },
   today: { borderWidth: 1.5, borderColor: c.text },
   future: { opacity: 0.4 },
+  untracked: { backgroundColor: c.inactive, opacity: 0.35 },
 }));

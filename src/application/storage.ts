@@ -45,6 +45,8 @@ export type OnboardingState = {
   readonly completed: boolean;
   /** The one-time "tap a circle" tip on Saat was closed (NK-089). */
   readonly trackerHintSeen?: boolean;
+  /** Local date onboarding was finished: tracking starts here (NK-104). */
+  readonly startedOn?: LocalDate;
 };
 
 export type PutRecordResult = 'created' | 'exists';

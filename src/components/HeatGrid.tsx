@@ -16,6 +16,8 @@ type Props = {
   maxCellHeight?: number;
   counts: ReadonlyMap<LocalDate, number>;
   today: LocalDate;
+  /** First tracked day: earlier days are neutral, not "0" (NK-104). */
+  start?: LocalDate;
   onSelect: (date: LocalDate) => void;
 };
 
@@ -29,6 +31,7 @@ export function HeatGrid({
   maxCellHeight,
   counts,
   today,
+  start,
   onSelect,
 }: Props) {
   const styles = useStyles();
@@ -85,6 +88,7 @@ export function HeatGrid({
             const count = counts.get(date) ?? 0;
             const future = compareLocalDates(date, today) > 0;
             const isToday = date === today;
+            const untracked = !!start && compareLocalDates(date, start) < 0;
             return (
               <Pressable
                 key={date}
@@ -104,6 +108,7 @@ export function HeatGrid({
                   cellSize,
                   styles.day,
                   { backgroundColor: heatColor(count, colors) },
+                  untracked && styles.untracked,
                   isToday && styles.today,
                   future && styles.future,
                 ]}
@@ -112,6 +117,7 @@ export function HeatGrid({
                   style={[
                     styles.number,
                     { color: heatTextColor(count, colors) },
+                    untracked && styles.untrackedNumber,
                   ]}
                 >
                   {Number(date.slice(8))}
@@ -137,6 +143,9 @@ const useStyles = makeStyles((c) => ({
     color: c.muted,
   },
   cell: { flex: 1 },
+  // Before tracking started: no fill, faded number (NK-104).
+  untracked: { backgroundColor: 'transparent' },
+  untrackedNumber: { color: c.muted, opacity: 0.6 },
   square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: c.text },

@@ -207,3 +207,17 @@ describe('OnboardingRepository', () => {
     ).resolves.toEqual({ completed: false, trackerHintSeen: false });
   });
 });
+
+test('onboarding keeps its start date when the tracker tip is closed (NK-104)', async () => {
+  const storage = createMemoryStorage(createMemoryBackend());
+  const onboarding = createOnboardingRepository(storage);
+  await onboarding.complete(localDate('2026-11-20'));
+  await onboarding.dismissTrackerHint();
+  expect(await onboarding.get()).toEqual({
+    completed: true,
+    trackerHintSeen: true,
+    startedOn: '2026-11-20',
+  });
+  await storage.writeOnboarding({ completed: true, startedOn: 'x' } as never);
+  expect((await onboarding.get()).startedOn).toBeUndefined();
+});

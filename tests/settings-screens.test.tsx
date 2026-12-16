@@ -215,6 +215,8 @@ describe('onboarding (NK-044, NK-050)', () => {
     await waitFor(() =>
       expect(backend.preferences.get('onboarding')).toEqual({
         completed: true,
+        // Tracking starts the day onboarding is finished (NK-104).
+        startedOn: '2026-11-29',
       }),
     );
     expect(mockRouter.replace).toHaveBeenCalledWith('/');
@@ -235,6 +237,7 @@ describe('onboarding (NK-044, NK-050)', () => {
     await waitFor(() =>
       expect(skipped.preferences.get('onboarding')).toEqual({
         completed: true,
+        startedOn: '2026-11-29',
       }),
     );
     expect(probe().settings.notifications.enabled).toBe(false);

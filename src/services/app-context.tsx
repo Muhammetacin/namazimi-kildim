@@ -44,6 +44,8 @@ export type AppState =
       /** Show the one-time "tap a circle" tip on Saat (NK-089). */
       trackerHint: boolean;
       dismissTrackerHint(): void;
+      /** Day onboarding was finished, if known (NK-104). */
+      startedOn: LocalDate | null;
       /**
        * Deletes every record and the settings, and starts onboarding again
        * ("Tüm verileri sil", owner decision 2026-11-30).
@@ -68,6 +70,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   const [trackerHint, setTrackerHint] = useState(false);
+  const [startedOn, setStartedOn] = useState<LocalDate | null>(null);
   const settingsRef = useRef<Settings | null>(null);
   settingsRef.current = settings;
 
@@ -81,6 +84,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setOnboarded(state.completed);
         setTrackerHint(!state.trackerHintSeen);
+        setStartedOn(state.startedOn ?? null);
       },
       () => active && setOnboarded(false),
     );
@@ -151,9 +155,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const completeOnboarding = useCallback(async () => {
     if (!services) return;
-    await services.onboarding.complete();
+    // Tracking starts today: earlier days are not "0" (NK-104).
+    const today = schedule?.today(clock()) ?? null;
+    await services.onboarding.complete(today ?? undefined);
+    setStartedOn(today);
     setOnboarded(true);
-  }, [services]);
+  }, [services, schedule, clock]);
 
   const dismissTrackerHint = useCallback(() => {
     setTrackerHint(false);
@@ -171,6 +178,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     );
     setOnboarded(false);
     setTrackerHint(true);
+    setStartedOn(null);
   }, [services, records, i18n]);
 
   const value: AppState =
@@ -186,6 +194,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           completeOnboarding,
           trackerHint,
           dismissTrackerHint,
+          startedOn,
           resetAll,
           reloadSettings,
           updateSettings,
@@ -267,4 +276,33 @@ export function useRangeCounts(
     // `version` changes whenever the store does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, store, from, to, version]);
+}
+
+/**
+ * First tracked day (NK-104): the day onboarding was finished, or an older
+ * recorded day (imported or marked later). Null when neither is known yet;
+ * days before it are not counted and look neutral on the heatmap.
+ */
+export function useTrackingStart(
+  app: Extract<AppState, { status: 'ready' }>,
+): LocalDate | null {
+  const [earliest, setEarliest] = useState<LocalDate | null>(null);
+  const version = useSyncExternalStore(app.records.subscribe, () =>
+    app.records.version(),
+  );
+  const storage = app.services.storage;
+  useEffect(() => {
+    let active = true;
+    storage.earliestRecordDate().then(
+      (date) => active && setEarliest(date),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [storage, version]);
+  const { startedOn } = app;
+  if (!startedOn) return earliest;
+  if (!earliest) return startedOn;
+  return earliest < startedOn ? earliest : startedOn;
 }
