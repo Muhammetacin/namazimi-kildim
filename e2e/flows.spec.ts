@@ -77,6 +77,42 @@ test('no future records: tomorrow can be viewed but not marked', async ({
   await expect(box).toBeDisabled();
 });
 
+/** Gent, 29 November 2026: 20 minutes before Akşam (16:50), a kerahat time. */
+const KERAHAT_NOW = new Date('2026-11-29T15:30:00Z');
+
+test('abdest guide: drop icon, Rabbi yessir, steps, Abdestimi aldım (NK-080–NK-083)', async ({
+  page,
+}) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Abdest rehberi' }).click();
+  await expect(visible(page, 'Abdest alıyorum')).toBeVisible();
+  await expect(page.locator('[lang="ar"]').first()).toBeVisible();
+  await expect(visible(page, '1/8 · Niyet ve besmele')).toBeVisible();
+  await page.getByRole('button', { name: 'Sonraki adım' }).click();
+  await page.getByRole('button', { name: 'Sonraki adım' }).click();
+  await expect(visible(page, '3/8 · Ağız')).toBeVisible();
+  await page.getByRole('button', { name: 'Önceki adım' }).click();
+  await expect(visible(page, '2/8 · Eller')).toBeVisible();
+  await visible(page, 'Abdestimi aldım').click();
+  await expect(visible(page, 'Abdest alıyorum')).toBeHidden();
+  // Nothing recorded: the day is still empty.
+  await expect(visible(page, '0/5')).toBeVisible();
+});
+
+test('kerahat: red arcs always, "!" with tooltip only inside a window (NK-078, NK-079)', async ({
+  page,
+}) => {
+  await onboard(page);
+  await expect(page.getByTestId('kerahat-sunset')).toBeVisible();
+  await expect(page.getByTestId('kerahat-badge')).toHaveCount(0);
+  await page.clock.setFixedTime(KERAHAT_NOW);
+  await page.reload();
+  await page.getByTestId('kerahat-badge').click();
+  await expect(visible(page, 'Kerahat vakti · 20 dk kaldı')).toBeVisible();
+  await page.getByTestId('kerahat-badge').click();
+  await expect(page.getByTestId('kerahat-tooltip')).toHaveCount(0);
+});
+
 test.describe('accessibility (NK-067)', () => {
   test.skip(
     ({ browserName }) => browserName !== 'chromium',
@@ -118,5 +154,16 @@ test.describe('accessibility (NK-067)', () => {
       await page.waitForTimeout(400);
       await check(name);
     }
+    // EPIC 11 (NK-084): the abdest window and the kerahat tooltip.
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Abdest rehberi' }).click();
+    await page.waitForTimeout(400);
+    await check('abdest');
+    await page.getByRole('button', { name: 'Kapat' }).click();
+    await page.clock.setFixedTime(KERAHAT_NOW);
+    await page.reload();
+    await page.getByTestId('kerahat-badge').click();
+    await page.waitForTimeout(300);
+    await check('kerahat');
   });
 });

@@ -1,0 +1,22 @@
+# NK-084: the abdest guide on Saat (continues after onboarding.yaml).
+# Opening it, stepping through the panels and "Abdestimi aldım", which
+# closes the window and records nothing.
+appId: com.namazimikildim.app
+name: Abdest guide
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Bugün'
+    timeout: 20000
+- tapOn: 'Abdest rehberi'
+- assertVisible: 'Abdest alıyorum'
+- assertVisible: '1/8 · Niyet ve besmele'
+- tapOn: 'Sonraki adım'
+- tapOn: 'Sonraki adım'
+- assertVisible: '3/8 · Ağız'
+- takeScreenshot: maestro-abdest
+- tapOn: 'Önceki adım'
+- assertVisible: '2/8 · Eller'
+- tapOn: 'Abdestimi aldım'
+- assertNotVisible: 'Abdest alıyorum'
+- assertVisible: 'Bugün'

@@ -79,3 +79,4 @@ panel exist only in the prototype and are not part of the app.
 | Kerahat times: three fixed 45-minute windows (after sunrise, before Öğle, before Akşam), always shown as red arcs just outside the dial ring | 2026-12-01 | NK-077, NK-078 |
 | Kerahat warning: a red "!" in a circle to the right of the prayer title on Saat, only during a kerahat time; one tap opens a tooltip with the minutes left and the end time; no extra band or label | 2026-12-01 | NK-079 |
 | Abdest guide: a small water-drop icon button next to the settings icon on Saat opens the full-screen "Abdest alıyorum" window; no tab, no extra big button (Kıldım stays the only primary button) | 2026-12-16 | NK-080 |
+| Version 2.0.0: EPIC 11 (kerahat times and abdest guide) | 2026-12-16 | NK-077 – NK-084 |
