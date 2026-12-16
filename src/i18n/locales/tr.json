@@ -319,5 +319,10 @@
     "label": "Kerahat vakti",
     "tooltip": "Şu an kerahat vakti. {{time}} itibarıyla biter.",
     "remaining": "{{minutes}} dk kaldı"
+  },
+  "abdest": {
+    "open": "Abdest rehberi",
+    "title": "Abdest alıyorum",
+    "close": "Kapat"
   }
 }

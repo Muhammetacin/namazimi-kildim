@@ -60,3 +60,7 @@ test.each([palette.background, palette.card])(
     expect(contrast(palette.kerahat, surface)).toBeGreaterThanOrEqual(3);
   },
 );
+
+test('abdest water accent reaches 3:1 on paper (NK-080)', () => {
+  expect(contrast(palette.water, palette.background)).toBeGreaterThanOrEqual(3);
+});

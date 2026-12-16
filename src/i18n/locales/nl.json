@@ -319,5 +319,10 @@
     "label": "Kerahat-tijd",
     "tooltip": "Het is nu een kerahat-tijd (het gebed wordt afgeraden). Die eindigt om {{time}}.",
     "remaining": "nog {{minutes}} min"
+  },
+  "abdest": {
+    "open": "Abdest-gids",
+    "title": "Ik neem abdest",
+    "close": "Sluiten"
   }
 }

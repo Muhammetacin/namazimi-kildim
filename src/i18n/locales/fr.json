@@ -319,5 +319,10 @@
     "label": "Temps de kerahat",
     "tooltip": "C’est maintenant un temps de kerahat (prière déconseillée). Il se termine à {{time}}.",
     "remaining": "encore {{minutes}} min"
+  },
+  "abdest": {
+    "open": "Guide des ablutions",
+    "title": "Je fais mes ablutions",
+    "close": "Fermer"
   }
 }

@@ -319,5 +319,10 @@
     "label": "Kerahat time",
     "tooltip": "It is now a kerahat time (prayer is disliked). It ends at {{time}}.",
     "remaining": "{{minutes}} min left"
+  },
+  "abdest": {
+    "open": "Abdest guide",
+    "title": "Taking abdest",
+    "close": "Close"
   }
 }

@@ -280,3 +280,22 @@ describe('kerahat warning (NK-079)', () => {
     expect(home().queryByTestId('kerahat-badge')).toBeNull();
   });
 });
+
+describe('abdest guide (NK-080)', () => {
+  test('a small drop icon opens the full-screen window; ✕ closes it without saving', async () => {
+    const { home, backend } = app('2026-11-28T12:00:00Z');
+    await ready();
+    expect(screen.queryByTestId('abdest-modal')).toBeNull();
+    fireEvent.press(home().getByRole('button', { name: 'Abdest rehberi' }));
+    expect(screen.getByTestId('abdest-modal')).toBeTruthy();
+    expect(
+      screen.getByRole('header', { name: 'Abdest alıyorum' }),
+    ).toBeTruthy();
+    // Kıldım stays the only big button on Saat.
+    expect(home().getAllByText('✓ Kıldım')).toHaveLength(1);
+    const before = JSON.stringify([...backend.preferences.entries()]);
+    fireEvent.press(screen.getByRole('button', { name: 'Kapat' }));
+    expect(screen.queryByTestId('abdest-modal')).toBeNull();
+    expect(JSON.stringify([...backend.preferences.entries()])).toBe(before);
+  });
+});

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { AbdestEntry } from '../src/components/AbdestEntry';
 import { Button } from '../src/components/Button';
 import { DailyTracker } from '../src/components/DailyTracker';
 import { EmptyState } from '../src/components/EmptyState';
@@ -92,7 +93,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
 
   return (
     <Screen>
-      <ScreenHeader location={city} pin />
+      <ScreenHeader location={city} pin action={<AbdestEntry />} />
       {/* Active prayer above the dial (owner feedback 2026-11-30). */}
       {text ? (
         <View style={styles.titleRow}>
