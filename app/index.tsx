@@ -111,7 +111,12 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
             <Text accessibilityRole="header" style={[styles.title, heading]}>
               {text.title}
             </Text>
-            <Text style={styles.muted}>{text.detail}</Text>
+            {/* The remaining time is the biggest number (NK-102). */}
+            <Text style={styles.muted} accessibilityLabel={text.detail}>
+              {text.detailParts.before}
+              <Text style={styles.duration}>{text.detailParts.duration}</Text>
+              {text.detailParts.after}
+            </Text>
           </View>
           {/* Red "!" while a kerahat time lasts (NK-079). */}
           <View style={styles.side}>
@@ -142,7 +147,8 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
             now={now}
             timeZone={settings.timeZone}
             labels={labels}
-            dateText={formatDialDate(t, today, language)}
+            // A small dial has no room for the weekday at 12 px (NK-108).
+            dateText={formatDialDate(t, today, language, width < 220)}
             timeText={clockTime(
               now,
               settings.timeZone,
@@ -196,6 +202,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           <Button
             label={button.label}
             disabled={button.disabled}
+            tone={button.done ? 'success' : 'primary'}
             onPress={() => {
               if (period.kind !== 'prayer') return;
               prayerFeedback.confirm();
@@ -236,5 +243,12 @@ const useStyles = makeStyles((c) => ({
     color: c.muted,
     fontSize: tokens.typography.small,
     textAlign: 'center',
+  },
+  duration: {
+    color: c.primary,
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
 }));

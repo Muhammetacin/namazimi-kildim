@@ -13,10 +13,8 @@ import Welcome from '../app/onboarding/index';
 import OnboardingLocation from '../app/onboarding/konum';
 import SettingsNotifications from '../app/ayarlar/bildirimler';
 import SettingsData from '../app/ayarlar/veri';
-import SettingsGeneral from '../app/ayarlar/genel';
 import Settings from '../app/ayarlar/index';
 import SettingsLocation from '../app/ayarlar/konum';
-import SettingsTimes from '../app/ayarlar/vakitler';
 import { EXPORT_FORMAT } from '../src/application/data-transfer';
 import type { Language } from '../src/domain/settings';
 import { createI18n } from '../src/i18n';
@@ -215,6 +213,8 @@ describe('onboarding (NK-044, NK-050)', () => {
     await waitFor(() =>
       expect(backend.preferences.get('onboarding')).toEqual({
         completed: true,
+        // Tracking starts the day onboarding is finished (NK-104).
+        startedOn: '2026-11-29',
       }),
     );
     expect(mockRouter.replace).toHaveBeenCalledWith('/');
@@ -235,6 +235,7 @@ describe('onboarding (NK-044, NK-050)', () => {
     await waitFor(() =>
       expect(skipped.preferences.get('onboarding')).toEqual({
         completed: true,
+        startedOn: '2026-11-29',
       }),
     );
     expect(probe().settings.notifications.enabled).toBe(false);
@@ -302,12 +303,13 @@ describe('location (NK-046)', () => {
     expect(mockRouter.push).toHaveBeenCalledWith('/onboarding/bildirimler');
   });
 
-  test('settings mode: back header "Konum" and Tamam, no stepper', async () => {
+  test('settings mode: back header "Konum", no Tamam and no stepper (NK-106)', async () => {
     renderWith(<SettingsLocation />);
-    expect(await screen.findByText('Tamam')).toBeTruthy();
-    expect(screen.getByRole('header', { name: 'Konum' })).toBeTruthy();
+    expect(await screen.findByRole('header', { name: 'Konum' })).toBeTruthy();
+    expect(await screen.findByTestId('current-location')).toBeTruthy();
+    expect(screen.queryByText('Tamam')).toBeNull();
     expect(screen.queryByLabelText('2. Konum')).toBeNull();
-    fireEvent.press(screen.getByText('Tamam'));
+    fireEvent.press(screen.getByLabelText('Geri'));
     expect(mockRouter.back).toHaveBeenCalled();
   });
 
@@ -429,11 +431,15 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     expect(
       await screen.findByLabelText('Konum, Evergem, Belçika'),
     ).toBeTruthy();
+    // Short settings are chosen on the menu itself (NK-106).
+    expect(screen.getByLabelText('Hesaplama yöntemi: Diyanet')).toBeTruthy();
     expect(
-      screen.getByLabelText('Namaz vakitleri, Diyanet · Maliki/Şafii/Hanbeli'),
+      screen.getByLabelText('İkindi hesaplaması: Maliki/Şafii/Hanbeli'),
     ).toBeTruthy();
     expect(screen.getByLabelText('Bildirimler, Açık')).toBeTruthy();
-    expect(screen.getByLabelText('Genel, Türkçe · 24 saat')).toBeTruthy();
+    expect(screen.getByLabelText('Uygulama dili: Türkçe')).toBeTruthy();
+    expect(screen.getByLabelText('Saat biçimi: 24 saat')).toBeTruthy();
+    expect(screen.getByLabelText('Görünüm: Sistem')).toBeTruthy();
     expect(
       screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
     ).toBeTruthy();
@@ -446,14 +452,8 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     renderWith(<Settings />);
     fireEvent.press(await screen.findByLabelText('Konum, Evergem, Belçika'));
     expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/konum');
-    fireEvent.press(
-      screen.getByLabelText('Namaz vakitleri, Diyanet · Maliki/Şafii/Hanbeli'),
-    );
-    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/vakitler');
     fireEvent.press(screen.getByLabelText('Bildirimler, Açık'));
     expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/bildirimler');
-    fireEvent.press(screen.getByLabelText('Genel, Türkçe · 24 saat'));
-    expect(mockRouter.push).toHaveBeenCalledWith('/ayarlar/genel');
     fireEvent.press(
       screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
     );
@@ -462,9 +462,9 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     expect(mockRouter.back).toHaveBeenCalled();
   });
 
-  test('Namaz vakitleri: method and asr are saved at once', async () => {
+  test('method and asr are saved at once on the menu (NK-106)', async () => {
     const backend = createMemoryBackend();
-    renderWith(<SettingsTimes />, backend);
+    renderWith(<Settings />, backend);
     fireEvent.press(await screen.findByLabelText('Hesaplama yöntemi: Diyanet'));
     fireEvent.press(await screen.findByLabelText('ISNA'));
     fireEvent.press(
@@ -481,10 +481,10 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     expect(screen.queryByText('Tamam')).toBeNull();
   });
 
-  test('Genel: 12/24 h and language are saved; onboarding stays done', async () => {
+  test('12/24 h, appearance and language are saved; onboarding stays done', async () => {
     const backend = createMemoryBackend();
     backend.preferences.set('onboarding', { completed: true });
-    renderWith(<SettingsGeneral />, backend);
+    renderWith(<Settings />, backend);
     fireEvent.press(await screen.findByLabelText('Saat biçimi: 24 saat'));
     fireEvent.press(await screen.findByLabelText('12 saat'));
     await waitFor(() =>
@@ -492,11 +492,18 @@ describe('Ayarlar (NK-048, NK-051)', () => {
         timeFormat: '12h',
       }),
     );
+    fireEvent.press(screen.getByLabelText('Görünüm: Sistem'));
+    fireEvent.press(await screen.findByLabelText('Koyu'));
+    await waitFor(() =>
+      expect(backend.preferences.get('settings')).toMatchObject({
+        theme: 'dark',
+      }),
+    );
     fireEvent.press(screen.getByLabelText('Uygulama dili: Türkçe'));
     fireEvent.press(await screen.findByLabelText('Deutsch'));
-    expect(await screen.findByText('Allgemein')).toBeTruthy();
+    expect(await screen.findByText('Einstellungen')).toBeTruthy();
     expect(backend.preferences.get('onboarding')).toEqual({ completed: true });
-    // No Tamam and no "Tüm verileri sil" here any more (NK-095).
+    // No "Tüm verileri sil" on the menu (NK-095).
     expect(screen.queryByText('Fertig')).toBeNull();
     expect(screen.queryByText('Alle Daten löschen')).toBeNull();
   });
@@ -556,10 +563,12 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     expect(backend.preferences.size).toBe(0);
   });
 
-  test('labels next to selects take at most two lines', async () => {
-    renderWith(<SettingsTimes />);
-    const label = await screen.findByText('Hesaplama yöntemi');
-    expect(label.props.numberOfLines).toBe(2);
+  test('labels over the grid selects take one line (NK-106)', async () => {
+    renderWith(<Settings />);
+    const label = await screen.findByText('Hesaplama yöntemi', {
+      includeHiddenElements: true,
+    });
+    expect(label.props.numberOfLines).toBe(1);
   });
 
   test('export: versioned JSON with settings and records, through the share sheet', async () => {

@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "hours": "{{hours}} h",
+    "minutes": "{{minutes}} min",
+    "underMinute": "menos de 1 min"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "domingo"
     ],
     "long": "{{day}} de {{month}} de {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "Oración de {{prayer}}",
@@ -146,6 +150,19 @@
       "week": "Realizadas {{now}} · semana anterior {{before}}",
       "month": "Realizadas {{now}} · mes anterior {{before}}",
       "year": "Realizadas {{now}} · año anterior {{before}}"
+    },
+    "excuse": {
+      "open": "Modo excusa",
+      "openActive": "Modo excusa activado",
+      "title": "Modo excusa",
+      "body": "Para los días en que no puedes rezar. Estos días no rompen tu racha, no cuentan en las estadísticas y los recordatorios se pausan. No se pregunta ni se guarda ningún motivo.",
+      "toggle": "Modo excusa",
+      "until": "¿Cuánto tiempo?",
+      "untilOff": "Hasta que lo desactive",
+      "days": "{{count}} días",
+      "endsOn": "Hasta el {{date}}",
+      "legend": "Excusa",
+      "close": "Cerrar"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Recordatorios puntuales",
       "exactGranted": "Activados",
       "exactDenied": "Desactivados: los recordatorios pueden llegar unos minutos tarde. Toca para activar."
-    }
+    },
+    "liveActivity": "Oración en la pantalla bloqueada",
+    "liveActivityDetail": "Oración actual y tiempo restante; se cierra tras «Rezada»."
   },
   "reminders": {
     "startNow": "Es la hora de {{prayer}}",

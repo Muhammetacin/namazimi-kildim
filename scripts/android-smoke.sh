@@ -182,8 +182,8 @@ done
 grep -F 'DIAGNOSE: TAMAM' /tmp/diagnose.xml
 grep -F 'ŞEHİR: TAMAM' /tmp/diagnose.xml
 
-# --- Arabic (NK-049): language from Ayarlar → Genel, RTL after the restart. ---
-open_link ayarlar/genel
+# --- Arabic (NK-049): language from Ayarlar, RTL after the restart. ---
+open_link ayarlar
 ui tap 'Uygulama dili: Türkçe'
 ui tap 'العربية'
 adb shell am force-stop "$app_id"

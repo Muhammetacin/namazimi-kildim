@@ -16,6 +16,10 @@ type Props = {
   maxCellHeight?: number;
   counts: ReadonlyMap<LocalDate, number>;
   today: LocalDate;
+  /** First tracked day: earlier days are neutral, not "0" (NK-104). */
+  start?: LocalDate;
+  /** Excused days (NK-111): a dashed outline instead of a colour. */
+  excused?: (date: LocalDate) => boolean;
   onSelect: (date: LocalDate) => void;
 };
 
@@ -29,6 +33,8 @@ export function HeatGrid({
   maxCellHeight,
   counts,
   today,
+  start,
+  excused,
   onSelect,
 }: Props) {
   const styles = useStyles();
@@ -85,6 +91,8 @@ export function HeatGrid({
             const count = counts.get(date) ?? 0;
             const future = compareLocalDates(date, today) > 0;
             const isToday = date === today;
+            const untracked = !!start && compareLocalDates(date, start) < 0;
+            const excuse = !untracked && !!excused?.(date);
             return (
               <Pressable
                 key={date}
@@ -104,6 +112,8 @@ export function HeatGrid({
                   cellSize,
                   styles.day,
                   { backgroundColor: heatColor(count, colors) },
+                  untracked && styles.untracked,
+                  excuse && styles.excused,
                   isToday && styles.today,
                   future && styles.future,
                 ]}
@@ -112,6 +122,7 @@ export function HeatGrid({
                   style={[
                     styles.number,
                     { color: heatTextColor(count, colors) },
+                    (untracked || excuse) && styles.untrackedNumber,
                   ]}
                 >
                   {Number(date.slice(8))}
@@ -133,10 +144,19 @@ const useStyles = makeStyles((c) => ({
   weekday: {
     flex: 1,
     textAlign: 'center',
-    fontSize: 10,
+    fontSize: 12,
     color: c.muted,
   },
   cell: { flex: 1 },
+  // Before tracking started: no fill, faded number (NK-104).
+  untracked: { backgroundColor: 'transparent' },
+  untrackedNumber: { color: c.muted },
+  excused: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: c.emptyRing,
+  },
   square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: c.text },

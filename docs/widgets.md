@@ -117,3 +117,22 @@ Owner decision 2026-12-16: option B, own native widgets on SDK 54.
 - Android: `PrayerWidgetProvider` with `RemoteViews` (2 × 2 cells), alarm at
   the next prayer start or midnight (exact when "Alarms & reminders" is on),
   `Chronometer` count-down, light and dark colours (`values-night`).
+
+## Live Activity (NK-110)
+
+- **iOS (16.2+, extension 16.1+):** the current prayer as a Live Activity on
+  the Lock Screen and in the Dynamic Island: prayer name, "Vaktin bitmesine"
+  and a countdown to the end of the prayer time (`Text(timerInterval:)`, so
+  no updates are needed while it counts). The app starts or updates it
+  (`LiveActivitySync`, `modules/prayer-widget`) while a prayer is active and
+  not recorded, and ends it after Kıldım, between prayers and when it is
+  turned off. Off by default; Ayarlar → Bildirimler → "Kilit ekranında vakit"
+  (iPhone only). Texts come translated from the app, so language and RTL
+  follow the app; the countdown has no clock format, so 12/24 h does not
+  apply. No push server: a prayer that ends while the app stays closed shows
+  0:00 until the app is opened again (stale date = end of the prayer).
+- **Android, decision:** no ongoing notification. An always-visible
+  notification needs a foreground service or a notification that the user
+  must dismiss; the home-screen widget (NK-093) and the start/end reminders
+  already cover the same need without that cost. Revisit if users ask for
+  it.

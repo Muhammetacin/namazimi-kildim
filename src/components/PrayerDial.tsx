@@ -63,6 +63,9 @@ export function PrayerDial(props: Props) {
   const nowMinute = localMinutes(now, timeZone);
   const span = activeSpan(period, timeZone);
   const kerahat = kerahatWindows(day);
+  const marker = pointAt(nowMinute, DIAL.ring);
+  const [width, setWidth] = useState(0);
+  const scale = width / DIAL.width;
   const placed = placeLabels(
     TIME_EVENTS.flatMap((event) => {
       const at = day[event];
@@ -76,10 +79,9 @@ export function PrayerDial(props: Props) {
           ]
         : [];
     }),
+    // Labels drawn at 12 px on a small dial need more room (NK-108).
+    scale > 0 ? Math.max(1, MIN_FONT_SIZE / (DIAL.labelFontSize * scale)) : 1,
   );
-  const marker = pointAt(nowMinute, DIAL.ring);
-  const [width, setWidth] = useState(0);
-  const scale = width / DIAL.width;
 
   return (
     <View
@@ -192,7 +194,14 @@ export function PrayerDial(props: Props) {
               {label.text}
             </DialText>
           ))}
-          <DialText x={DIAL.cx} y={129} size={11} scale={scale} color={c.muted}>
+          <DialText
+            x={DIAL.cx}
+            y={129}
+            size={11}
+            scale={scale}
+            color={c.muted}
+            box={DIAL.innerRing * 2 - 20}
+          >
             {props.dateText}
           </DialText>
           <DialText
@@ -210,6 +219,9 @@ export function PrayerDial(props: Props) {
   );
 }
 
+/** Smallest text in the app (NK-108). */
+export const MIN_FONT_SIZE = 12;
+
 /** Text centred on (x, baseline y) in dial units, like SVG text-anchor middle. */
 function DialText({
   x,
@@ -218,7 +230,9 @@ function DialText({
   scale,
   color,
   children,
+  box = 200,
 }: {
+  box?: number;
   x: number;
   y: number;
   size: number;
@@ -226,8 +240,8 @@ function DialText({
   color: string;
   children: string;
 }) {
-  const box = 200;
-  const lineHeight = size * 1.25;
+  // Never below the smallest readable size, also on a small dial (NK-108).
+  const fontSize = Math.max(MIN_FONT_SIZE, size * scale);
   // With this line height the baseline sits about 0.925 em below the top.
   return (
     <Text
@@ -235,10 +249,10 @@ function DialText({
       style={{
         position: 'absolute',
         left: (x - box / 2) * scale,
-        top: (y - size * 0.925) * scale,
+        top: y * scale - fontSize * 0.925,
         width: box * scale,
-        fontSize: size * scale,
-        lineHeight: lineHeight * scale,
+        fontSize,
+        lineHeight: fontSize * 1.25,
         color,
         textAlign: 'center',
       }}

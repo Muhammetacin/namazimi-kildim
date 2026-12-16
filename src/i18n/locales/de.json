@@ -25,7 +25,10 @@
     "isha": "Ischa"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} Std. {{minutes}} Min."
+    "hoursMinutes": "{{hours}} Std. {{minutes}} Min.",
+    "hours": "{{hours}} Std.",
+    "minutes": "{{minutes}} Min.",
+    "underMinute": "unter 1 Min."
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "Sonntag"
     ],
     "long": "{{day}}. {{month}} {{year}}",
-    "dial": "{{day}}. {{month}} · {{weekday}}"
+    "dial": "{{day}}. {{month}} · {{weekday}}",
+    "dialShort": "{{day}}. {{month}}"
   },
   "home": {
     "activeTitle": "{{prayer}}-Gebet",
@@ -146,6 +150,19 @@
       "week": "Gebetet {{now}} · Vorwoche {{before}}",
       "month": "Gebetet {{now}} · Vormonat {{before}}",
       "year": "Gebetet {{now}} · Vorjahr {{before}}"
+    },
+    "excuse": {
+      "open": "Pausenmodus",
+      "openActive": "Pausenmodus an",
+      "title": "Pausenmodus",
+      "body": "Für Tage, an denen du nicht beten kannst. Diese Tage unterbrechen deine Serie nicht, zählen nicht in der Statistik und Erinnerungen pausieren. Es wird kein Grund gefragt oder gespeichert.",
+      "toggle": "Pausenmodus",
+      "until": "Wie lange?",
+      "untilOff": "Bis ich ihn ausschalte",
+      "days": "{{count}} Tage",
+      "endsOn": "Bis {{date}}",
+      "legend": "Pause",
+      "close": "Schließen"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Pünktliche Erinnerungen",
       "exactGranted": "An",
       "exactDenied": "Aus: Erinnerungen können einige Minuten später kommen. Zum Einschalten tippen."
-    }
+    },
+    "liveActivity": "Gebet auf dem Sperrbildschirm",
+    "liveActivityDetail": "Aktuelles Gebet und Restzeit; schließt nach „Gebetet“."
   },
   "reminders": {
     "startNow": "Es ist Zeit für {{prayer}}",

@@ -65,6 +65,8 @@ export async function syncReminders(deps: {
   today: LocalDate;
   day: (date: LocalDate) => DayPrayerTimes;
   recorded: (date: LocalDate) => ReadonlySet<PrayerId>;
+  /** Excuse mode days get no reminders (NK-111). */
+  excused?: (date: LocalDate) => boolean;
   text: ReminderText;
 }): Promise<SyncResult> {
   const permission = await deps.port.permission();
@@ -82,6 +84,7 @@ export async function syncReminders(deps: {
     settings: deps.settings,
     day: deps.day,
     recorded: deps.recorded,
+    excused: deps.excused,
   });
   await deps.port.replaceAll(
     plan.map((item) => ({

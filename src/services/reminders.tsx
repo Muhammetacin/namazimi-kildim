@@ -22,6 +22,7 @@ import type { PrayerId } from '../domain/prayer';
 import { createNotificationPort } from '../infrastructure/notifications/notifications';
 import { useApp } from './app-context';
 import { useClock, useNow } from './clock';
+import { isExcused } from '../domain/excuse';
 
 export type RemindersState = {
   /** null until the first check. */
@@ -173,6 +174,7 @@ export function RemindersProvider({
             today,
             day: (date) => schedule.day(date),
             recorded: (date) => byDate.get(date) ?? new Set(),
+            excused: (date) => isExcused(settings.excuse, date),
             text,
           });
         } catch {

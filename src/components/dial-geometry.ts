@@ -94,12 +94,12 @@ export function labelWidth(text: string): number {
   return text.length * 6.2 + 2;
 }
 
-function boxAt(center: Point, width: number) {
+function boxAt(center: Point, width: number, grow = 1) {
   return {
     left: center.x - width / 2,
     right: center.x + width / 2,
-    top: center.y - LABEL_HEIGHT / 2,
-    bottom: center.y + LABEL_HEIGHT / 2,
+    top: center.y - (LABEL_HEIGHT * grow) / 2,
+    bottom: center.y + (LABEL_HEIGHT * grow) / 2,
   };
 }
 
@@ -121,9 +121,13 @@ export function overlaps(
  * neighbours apart along the circle until no two boxes overlap (Sabah and
  * Güneş are close in summer, Akşam and Yatsı in winter).
  */
-export function placeLabels(inputs: readonly LabelInput[]): PlacedLabel[] {
+export function placeLabels(
+  inputs: readonly LabelInput[],
+  /** How much larger than the design the text is drawn (12 px minimum on a small dial, NK-108). */
+  grow = 1,
+): PlacedLabel[] {
   const angles = inputs.map((l) => l.minute);
-  const widths = inputs.map((l) => labelWidth(l.text));
+  const widths = inputs.map((l) => labelWidth(l.text) * grow);
   const order = inputs.map((_, i) => i).sort((a, b) => angles[a] - angles[b]);
   const centre = (i: number) => pointAt(angles[i], DIAL.labelRadius);
 
@@ -133,7 +137,12 @@ export function placeLabels(inputs: readonly LabelInput[]): PlacedLabel[] {
       const i = order[k];
       const j = order[(k + 1) % order.length];
       if (i === j) continue;
-      if (overlaps(boxAt(centre(i), widths[i]), boxAt(centre(j), widths[j]))) {
+      if (
+        overlaps(
+          boxAt(centre(i), widths[i], grow),
+          boxAt(centre(j), widths[j], grow),
+        )
+      ) {
         // 2 minutes of arc per step: about 1.2 px at the label radius.
         angles[i] -= 2;
         angles[j] += 2;
@@ -150,7 +159,7 @@ export function placeLabels(inputs: readonly LabelInput[]): PlacedLabel[] {
       dot: pointAt(label.minute, DIAL.ring),
       x: c.x,
       y: c.y + 4,
-      box: boxAt(c, widths[i]),
+      box: boxAt(c, widths[i], grow),
     };
   });
 }

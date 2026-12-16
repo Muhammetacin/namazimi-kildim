@@ -9,6 +9,10 @@ type Props = {
   year: number;
   counts: ReadonlyMap<LocalDate, number>;
   today: LocalDate;
+  /** First tracked day: earlier days are neutral, not "0" (NK-104). */
+  start?: LocalDate;
+  /** Excused days (NK-111): an outline instead of a colour. */
+  excused?: (date: LocalDate) => boolean;
   /** Text summary for screen readers (cells are below the 48 pt target). */
   summary: string;
   /** Month labels are the accessible way to reach a day: they open the month view. */
@@ -44,6 +48,8 @@ export function YearHeatmap({
   year,
   counts,
   today,
+  start,
+  excused,
   summary,
   onOpenMonth,
   onSelect,
@@ -60,6 +66,8 @@ export function YearHeatmap({
     layout.columns,
   );
   const size = { width: cell, height: cell };
+  // About 4.3 week columns per month; a 12 px name needs about 26 px.
+  const sparse = step * 4.3 < 26;
 
   return (
     <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
@@ -84,7 +92,11 @@ export function YearHeatmap({
                 { start: layout.monthColumns[m] * step },
               ]}
             >
-              <Text style={styles.monthText}>{label}</Text>
+              {/* Narrow windows: every other month name, so 12 px names
+                  do not run into each other (NK-108). */}
+              <Text style={styles.monthText}>
+                {sparse && m % 2 === 1 ? '' : label}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -101,6 +113,7 @@ export function YearHeatmap({
                 if (!date)
                   return <View key={row} style={[styles.cell, size]} />;
                 const future = compareLocalDates(date, today) > 0;
+                const untracked = !!start && compareLocalDates(date, start) < 0;
                 return (
                   <Pressable
                     key={row}
@@ -117,6 +130,8 @@ export function YearHeatmap({
                           colors,
                         ),
                       },
+                      untracked && styles.untracked,
+                      !untracked && excused?.(date) && styles.excused,
                       date === today && styles.today,
                       future && styles.future,
                     ]}
@@ -145,9 +160,15 @@ const useStyles = makeStyles((c) => ({
     height: LABEL_HEIGHT,
     justifyContent: 'center',
   },
-  monthText: { fontSize: 10, color: c.muted },
+  monthText: { fontSize: 12, color: c.muted },
   columns: { flexDirection: 'row' },
   cell: { borderRadius: 2 },
   today: { borderWidth: 1.5, borderColor: c.text },
   future: { opacity: 0.4 },
+  untracked: { backgroundColor: c.inactive, opacity: 0.35 },
+  excused: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: c.emptyRing,
+  },
 }));

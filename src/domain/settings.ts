@@ -1,3 +1,4 @@
+import { decodeExcusePeriods, type ExcusePeriod } from './excuse';
 import { isValidTimeZone } from './local-date';
 import { PRAYERS, type PrayerId } from './prayer';
 
@@ -58,6 +59,8 @@ export type NotificationSettings = {
   readonly sound: NotificationSound;
   /** Remind 15 minutes before the period ends if the prayer is unrecorded. */
   readonly endReminder: boolean;
+  /** iOS Live Activity of the current prayer (NK-110); off by default. */
+  readonly liveActivity: boolean;
 };
 
 export type Settings = {
@@ -72,6 +75,8 @@ export type Settings = {
   readonly language: Language;
   readonly timeFormat: TimeFormat;
   readonly theme: Theme;
+  /** Excuse mode periods (NK-111); no reason is stored. */
+  readonly excuse: readonly ExcusePeriod[];
 };
 
 /**
@@ -96,10 +101,12 @@ export const DEFAULT_SETTINGS: Settings = {
     leadMinutes: 0,
     sound: 'soft',
     endReminder: false,
+    liveActivity: false,
   },
   language: 'tr',
   timeFormat: '24h',
   theme: 'system',
+  excuse: [],
 };
 
 export type SettingsIssue = { readonly field: string };
@@ -231,6 +238,16 @@ function decodeNotifications(
       'notifications.endReminder',
       issues,
     ),
+    // Added in 3.11: older settings have none, which is no issue.
+    liveActivity:
+      raw.liveActivity === undefined
+        ? fallback.liveActivity
+        : bool(
+            raw.liveActivity,
+            fallback.liveActivity,
+            'notifications.liveActivity',
+            issues,
+          ),
   };
 }
 
@@ -294,6 +311,8 @@ export function decodeSettings(value: unknown): Decoded<Settings> {
         raw.theme === undefined
           ? d.theme
           : oneOf(THEMES, raw.theme, d.theme, 'theme', issues),
+      // Before 3.x there were no excuse periods; malformed ones are dropped.
+      excuse: decodeExcusePeriods(raw.excuse),
     },
     issues,
   };

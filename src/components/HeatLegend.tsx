@@ -11,7 +11,8 @@ export const LEGEND_SWATCH = 20;
  * Heatmap scale as six squares with their number of prayers (0–5) inside,
  * in the same text colours as the day cells (NK-098).
  */
-export function HeatLegend() {
+/** `excuse`: also explain the outlined excused days (NK-111). */
+export function HeatLegend({ excuse = false }: { excuse?: boolean }) {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -20,8 +21,18 @@ export function HeatLegend() {
       style={styles.row}
       accessible
       accessibilityRole="image"
-      accessibilityLabel={t('tracking.legend')}
+      accessibilityLabel={
+        excuse
+          ? `${t('tracking.legend')}. ${t('tracking.excuse.legend')}`
+          : t('tracking.legend')
+      }
     >
+      {excuse && (
+        <View style={styles.excuse} testID="legend-excuse">
+          <View style={[styles.swatch, styles.excuseSwatch]} />
+          <Text style={styles.excuseText}>{t('tracking.excuse.legend')}</Text>
+        </View>
+      )}
       {heatScale(colors).map((color, count) => (
         <View
           key={color}
@@ -51,5 +62,17 @@ const useStyles = makeStyles((c) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  excuse: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginEnd: tokens.spacing.sm,
+  },
+  excuseSwatch: {
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: c.emptyRing,
+  },
+  excuseText: { color: c.muted, fontSize: tokens.typography.small },
   digit: { fontSize: tokens.typography.small, fontWeight: '700' },
 }));

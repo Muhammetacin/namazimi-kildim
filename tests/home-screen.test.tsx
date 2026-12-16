@@ -19,6 +19,7 @@ import {
   type MemoryBackend,
 } from '../src/infrastructure/storage/memory-storage';
 import { AppProviders } from '../src/services/app-providers';
+import { palette } from '../src/theme/palette';
 import { testI18n } from './support/i18n';
 
 jest.mock('expo-router', () => ({
@@ -79,6 +80,13 @@ test('Öğle active: indicator, dial text, Kıldım once, boxes and times screen
 
   fireEvent.press(home().getByText('✓ Kıldım'));
   expect(await home().findByText('✓ Elhamdülillah, kıldım')).toBeTruthy();
+  // Done reads as a success, not as a greyed-out button (NK-103).
+  expect(home().getByText('✓ Elhamdülillah, kıldım')).toHaveStyle({
+    color: palette.primary,
+  });
+  expect(
+    home().getByRole('button', { name: '✓ Elhamdülillah, kıldım' }),
+  ).toHaveStyle({ backgroundColor: palette.activeRow });
   expect(home().getByText('1/5')).toBeTruthy();
   // A second tap is not possible and would not duplicate.
   fireEvent.press(home().getByText('✓ Elhamdülillah, kıldım'));
@@ -202,7 +210,7 @@ test('12-hour setting changes the times and the method line follows the settings
   expect(times().getByText('Diyanet · Hanefi')).toBeTruthy();
 });
 
-test('rows have equal height; the current line never shifts the layout', async () => {
+test('prayer rows have equal height, Güneş is thinner; the current line never shifts the layout', async () => {
   const { times } = app('2026-11-28T12:00:00Z');
   await ready();
   const flat = (style: unknown) =>
@@ -216,15 +224,16 @@ test('rows have equal height; the current line never shifts the layout', async (
     (event) =>
       flat(times().getByTestId(`time-row-${event}`).props.style).minHeight,
   );
-  expect(new Set(heights)).toEqual(new Set([64]));
+  expect(heights).toEqual([64, 40, 64, 64, 64, 64]);
   // Every row has a balance line above and the current line below the name,
   // of equal height, so the name stays centred on its time.
   const hidden = { includeHiddenElements: true };
   const balance = times().getAllByTestId('balance-line', hidden);
   const current = times().getAllByTestId('current-line', hidden);
-  expect(balance).toHaveLength(6);
-  expect(current).toHaveLength(6);
-  for (let i = 0; i < 6; i++) {
+  // Güneş (no prayer, never current) has neither line (NK-109).
+  expect(balance).toHaveLength(5);
+  expect(current).toHaveLength(5);
+  for (let i = 0; i < 5; i++) {
     expect(flat(balance[i].props.style).height).toBe(
       flat(current[i].props.style).height,
     );

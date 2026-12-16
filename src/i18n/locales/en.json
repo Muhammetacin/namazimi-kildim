@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "hours": "{{hours}} h",
+    "minutes": "{{minutes}} min",
+    "underMinute": "under 1 min"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "Sunday"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "{{prayer}} prayer",
@@ -146,6 +150,19 @@
       "week": "Prayed {{now}} · last week {{before}}",
       "month": "Prayed {{now}} · last month {{before}}",
       "year": "Prayed {{now}} · last year {{before}}"
+    },
+    "excuse": {
+      "open": "Excuse mode",
+      "openActive": "Excuse mode on",
+      "title": "Excuse mode",
+      "body": "For days when you cannot pray. These days do not break your streak, are left out of the statistics and reminders pause. No reason is asked or stored.",
+      "toggle": "Excuse mode",
+      "until": "How long?",
+      "untilOff": "Until I turn it off",
+      "days": "{{count}} days",
+      "endsOn": "Until {{date}}",
+      "legend": "Excused",
+      "close": "Close"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "On-time reminders",
       "exactGranted": "On",
       "exactDenied": "Off: reminders may come a few minutes late. Tap to turn on."
-    }
+    },
+    "liveActivity": "Prayer on the Lock Screen",
+    "liveActivityDetail": "Current prayer and time left; closes after “Prayed”."
   },
   "reminders": {
     "startNow": "It is time for {{prayer}}",

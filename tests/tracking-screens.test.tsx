@@ -85,7 +85,8 @@ describe('Takip screen', () => {
     expect(await screen.findByText('Kasım 2026')).toBeTruthy();
     await waitFor(() =>
       expect(stat('Bu ay kılınan').props.accessibilityLabel).toBe(
-        'Bu ay kılınan: 7 Namaz',
+        // Tracked since 31 October: October is a real previous month.
+        'Bu ay kılınan: 7 Namaz. Kılınan %5 · önceki ay %100',
       ),
     );
     expect(stat('Bu ay beş vakit tamamlanan').props.accessibilityLabel).toBe(
@@ -131,13 +132,13 @@ describe('Takip screen', () => {
         'Seri, art arda beş vakit: 2 Gün',
       ),
     );
-    // 11 prayers over 29 elapsed days; October: 5 of 155.
+    // 11 prayers over 29 elapsed days; October tracked from the 31st only.
     expect(
       screen.getByLabelText(
         'Vakit bazında kılınan: Sabah %10, Öğle %7, İkindi %7, Akşam %7, Yatsı %7',
       ),
     ).toBeTruthy();
-    expect(screen.getByText('Kılınan %8 · önceki ay %3 ▲')).toBeTruthy();
+    expect(screen.getByLabelText(/Kılınan %8 · önceki ay %100$/)).toBeTruthy();
 
     // A past month shows its longest streak instead.
     fireEvent.press(screen.getByLabelText('Önceki ay'));
@@ -146,6 +147,61 @@ describe('Takip screen', () => {
         screen.getByLabelText(/^En uzun seri, /).props.accessibilityLabel,
       ).toBe('En uzun seri, art arda beş vakit: 1 Gün'),
     );
+  });
+
+  test('days before tracking started are neutral and not counted (NK-104)', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', {
+      completed: true,
+      startedOn: '2026-11-20',
+    });
+    seed(backend, '2026-11-21', PRAYERS);
+    renderApp(<Tracking />, backend);
+
+    // 5 of 10 tracked days × 5 prayers = 10 %; no comparison with October.
+    await waitFor(() =>
+      expect(
+        screen.getByLabelText(
+          'Vakit bazında kılınan: Sabah %10, Öğle %10, İkindi %10, Akşam %10, Yatsı %10',
+        ),
+      ).toBeTruthy(),
+    );
+    expect(stat('Bu ay kılınan').props.accessibilityLabel).toBe(
+      'Bu ay kılınan: 5 Namaz',
+    );
+    expect(
+      StyleSheet.flatten((await cell('2026-11-19')).props.style),
+    ).toMatchObject({ backgroundColor: 'transparent' });
+    expect(
+      StyleSheet.flatten((await cell('2026-11-20')).props.style),
+    ).toMatchObject({ backgroundColor: '#E5DACA' });
+  });
+
+  test('excuse mode: on from Takip, days outlined, streak kept, no reason asked (NK-111)', async () => {
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', {
+      completed: true,
+      startedOn: '2026-11-01',
+    });
+    seed(backend, '2026-11-26', PRAYERS);
+    seed(backend, '2026-11-27', PRAYERS);
+    renderApp(<Tracking />, backend);
+
+    await screen.findByText('Kasım 2026');
+    fireEvent.press(await screen.findByLabelText('Mazeret modu'));
+    expect(await screen.findByText(/Sebebi sorulmaz/)).toBeTruthy();
+    fireEvent.press(screen.getByRole('switch', { name: 'Mazeret modu' }));
+    await waitFor(() =>
+      expect(
+        (backend.preferences.get('settings') as { excuse: unknown }).excuse,
+      ).toEqual([{ from: '2026-11-29', to: null }]),
+    );
+    expect(await screen.findByLabelText('Mazeret modu açık')).toBeTruthy();
+    // Today is excused: outlined, and explained in the legend.
+    expect(
+      StyleSheet.flatten((await cell('2026-11-29')).props.style),
+    ).toMatchObject({ backgroundColor: 'transparent', borderStyle: 'dashed' });
+    expect(screen.getByTestId('legend-excuse')).toBeTruthy();
   });
 
   test('month cells are capped in height so the totals stay on screen', async () => {

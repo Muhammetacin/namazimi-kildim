@@ -66,7 +66,11 @@ export function TrackingSquare({
       style={styles.target}
     >
       <View
-        style={[styles.square, !recorded && inviting && styles.open]}
+        style={[
+          styles.square,
+          recorded && styles.done,
+          !recorded && inviting && styles.open,
+        ]}
         testID={!recorded && inviting ? 'tracking-open' : undefined}
       >
         {!recorded && inviting && (
@@ -104,10 +108,14 @@ const useStyles = makeStyles((c) => ({
     // Round boxes (owner feedback 2026-11-30).
     borderRadius: 14,
     backgroundColor: c.inactive,
+    // Visible against paper and cards: 3 : 1 for controls (NK-101).
+    borderWidth: 1.5,
+    borderColor: c.emptyRing,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
+  done: { borderColor: c.primary },
   // Muted ring (4.5 : 1 on paper) on the page colour instead of a filled
   // disc, with a "+": tapping marks a missed prayer (NK-089).
   open: {

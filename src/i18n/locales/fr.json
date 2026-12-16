@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "hours": "{{hours}} h",
+    "minutes": "{{minutes}} min",
+    "underMinute": "moins d'1 min"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "dimanche"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "Prière de {{prayer}}",
@@ -146,6 +150,19 @@
       "week": "Accomplies {{now}} · semaine précédente {{before}}",
       "month": "Accomplies {{now}} · mois précédent {{before}}",
       "year": "Accomplies {{now}} · année précédente {{before}}"
+    },
+    "excuse": {
+      "open": "Mode dispense",
+      "openActive": "Mode dispense activé",
+      "title": "Mode dispense",
+      "body": "Pour les jours où tu ne peux pas prier. Ces jours ne cassent pas ta série, ne comptent pas dans les statistiques et les rappels sont en pause. Aucune raison n’est demandée ni enregistrée.",
+      "toggle": "Mode dispense",
+      "until": "Combien de temps ?",
+      "untilOff": "Jusqu’à ce que je le désactive",
+      "days": "{{count}} jours",
+      "endsOn": "Jusqu’au {{date}}",
+      "legend": "Dispense",
+      "close": "Fermer"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Rappels à l'heure exacte",
       "exactGranted": "Activés",
       "exactDenied": "Désactivés : les rappels peuvent arriver avec quelques minutes de retard. Touche pour activer."
-    }
+    },
+    "liveActivity": "Prière sur l’écran verrouillé",
+    "liveActivityDetail": "Prière en cours et temps restant ; se ferme après « Prière faite »."
   },
   "reminders": {
     "startNow": "C'est l'heure de {{prayer}}",

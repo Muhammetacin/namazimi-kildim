@@ -42,12 +42,15 @@ type Props = {
 };
 
 export const TIME_ROW_HEIGHT = 64;
+/** Güneş: lower than the prayer rows (NK-109). */
+export const SUN_ROW_HEIGHT = 40;
 /** Row height on short windows (fit without scrolling, 2026-11-30). */
 const COMPACT_ROW_HEIGHT = tokens.touchTarget;
 const META_LINE = 14;
 
 /**
- * Six rows of equal height (NK-034). Güneş has no square. The prayer name is
+ * Five prayer rows of equal height (NK-034); Güneş is a thinner, quiet row
+ * without card or square (NK-109). The prayer name is
  * vertically aligned with its time (v1.3): an empty line above the name
  * balances the "Şu anki vakit" line below it, which every row reserves, so
  * the highlight never shifts the layout. (Absolute positioning would be
@@ -84,26 +87,33 @@ export function TimesList({
           styles.row,
           compact && styles.compactRow,
           isActive && styles.activeRow,
+          // Güneş is no prayer: a thin, quiet line between the cards (NK-109).
+          !prayer && styles.sunRow,
+          !prayer && compact && styles.compactSunRow,
         ]}
       >
         <SvgIcon name={TIME_ICONS[event]} />
         <View style={styles.labels}>
-          <View
-            testID="balance-line"
-            style={[styles.balance, compact && styles.compactMeta]}
-          />
-          <Text style={styles.name}>{name}</Text>
-          <Text
-            testID="current-line"
-            style={[styles.meta, compact && styles.compactMeta]}
-            numberOfLines={1}
-            importantForAccessibility={isActive ? 'auto' : 'no'}
-            accessibilityElementsHidden={!isActive}
-          >
-            {isActive ? t('times.current') : ''}
-          </Text>
+          {prayer && (
+            <View
+              testID="balance-line"
+              style={[styles.balance, compact && styles.compactMeta]}
+            />
+          )}
+          <Text style={[styles.name, !prayer && styles.sunText]}>{name}</Text>
+          {prayer && (
+            <Text
+              testID="current-line"
+              style={[styles.meta, compact && styles.compactMeta]}
+              numberOfLines={1}
+              importantForAccessibility={isActive ? 'auto' : 'no'}
+              accessibilityElementsHidden={!isActive}
+            >
+              {isActive ? t('times.current') : ''}
+            </Text>
+          )}
         </View>
-        <Text style={styles.time}>
+        <Text style={[styles.time, !prayer && styles.sunText]}>
           {at ? formatTime(at) : t('times.unavailable')}
         </Text>
         {prayer ? (
@@ -142,7 +152,7 @@ const useStyles = makeStyles((c) => ({
   },
   compactRow: { minHeight: COMPACT_ROW_HEIGHT, paddingVertical: 1 },
   compactList: { gap: 4 },
-  compactMeta: { height: 11, lineHeight: 11, fontSize: 10 },
+  compactMeta: { height: 14, lineHeight: 14, fontSize: 12 },
   activeRow: {
     backgroundColor: c.activeRow,
     borderColor: c.activeRowBorder,
@@ -154,8 +164,16 @@ const useStyles = makeStyles((c) => ({
     height: META_LINE,
     lineHeight: META_LINE,
     color: c.primary,
-    fontSize: 11,
+    fontSize: 12,
   },
   time: { color: c.text, fontSize: 14, fontWeight: '700' },
+  sunRow: {
+    minHeight: SUN_ROW_HEIGHT,
+    backgroundColor: 'transparent',
+    borderColor: 'transparent',
+    paddingVertical: 0,
+  },
+  compactSunRow: { minHeight: 32 },
+  sunText: { color: c.muted, fontWeight: '400' },
   placeholder: { width: tokens.touchTarget },
 }));

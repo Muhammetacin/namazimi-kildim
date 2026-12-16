@@ -25,7 +25,10 @@
     "isha": "العشاء"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} س {{minutes}} د"
+    "hoursMinutes": "{{hours}} س {{minutes}} د",
+    "hours": "{{hours}} س",
+    "minutes": "{{minutes}} د",
+    "underMinute": "أقل من دقيقة"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "الأحد"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{weekday}} · {{day}} {{month}}"
+    "dial": "{{weekday}} · {{day}} {{month}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "صلاة {{prayer}}",
@@ -146,6 +150,19 @@
       "week": "المؤداة {{now}} · الأسبوع السابق {{before}}",
       "month": "المؤداة {{now}} · الشهر السابق {{before}}",
       "year": "المؤداة {{now}} · العام السابق {{before}}"
+    },
+    "excuse": {
+      "open": "وضع العذر",
+      "openActive": "وضع العذر مفعّل",
+      "title": "وضع العذر",
+      "body": "للأيام التي لا تستطيع فيها الصلاة. هذه الأيام لا تقطع سلسلتك ولا تُحسب في الإحصاءات وتتوقف التذكيرات. لا يُسأل عن السبب ولا يُحفظ.",
+      "toggle": "وضع العذر",
+      "until": "إلى متى؟",
+      "untilOff": "حتى أوقفه",
+      "days": "{{count}} أيام",
+      "endsOn": "حتى {{date}}",
+      "legend": "عذر",
+      "close": "إغلاق"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "تذكيرات في الوقت المحدد",
       "exactGranted": "مفعّلة",
       "exactDenied": "متوقفة: قد تتأخر التذكيرات بضع دقائق. اضغط للتفعيل."
-    }
+    },
+    "liveActivity": "الصلاة على شاشة القفل",
+    "liveActivityDetail": "الصلاة الحالية والوقت المتبقي؛ تُغلق بعد «صلّيت»."
   },
   "reminders": {
     "startNow": "حان وقت {{prayer}}",

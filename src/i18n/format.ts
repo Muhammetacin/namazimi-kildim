@@ -6,12 +6,17 @@ export function remainingMinutes(ms: number): number {
   return Math.max(0, Math.ceil(ms / 60000));
 }
 
+/**
+ * "1 sa 41 dk", "2 sa", "8 dk"; under a minute "1 dk'dan az" (NK-102).
+ */
 export function formatDuration(t: TFunction, ms: number): string {
+  if (ms < 60_000) return t('duration.underMinute');
   const total = remainingMinutes(ms);
-  return t('duration.hoursMinutes', {
-    hours: Math.floor(total / 60),
-    minutes: total % 60,
-  });
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  if (hours === 0) return t('duration.minutes', { minutes });
+  if (minutes === 0) return t('duration.hours', { hours });
+  return t('duration.hoursMinutes', { hours, minutes });
 }
 
 function parts(t: TFunction, date: LocalDate) {
@@ -41,7 +46,13 @@ export function formatDialDate(
   t: TFunction,
   date: LocalDate,
   language: string,
+  /** Without the weekday, for a small dial (NK-108). */
+  short = false,
 ): string {
   const { day, month, weekday } = parts(t, date);
-  return t('date.dial', { day, month, weekday }).toLocaleUpperCase(language);
+  return t(short ? 'date.dialShort' : 'date.dial', {
+    day,
+    month,
+    weekday,
+  }).toLocaleUpperCase(language);
 }

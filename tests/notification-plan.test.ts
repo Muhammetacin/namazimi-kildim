@@ -239,3 +239,14 @@ test('another time zone: Istanbul times come from the Istanbul schedule', () => 
   );
   expect(result[0].at).toEqual(istanbul.day(localDate('2026-11-29')).fajr);
 });
+
+test('excuse mode: no reminders on excused days, back afterwards (NK-111)', () => {
+  const items = plan({
+    now: '2026-11-29T05:00:00Z',
+    today: '2026-11-29',
+    excused: (date) => date === '2026-11-29' || date === '2026-11-30',
+  });
+  expect(items.some((i) => i.date === '2026-11-29')).toBe(false);
+  expect(items.some((i) => i.date === '2026-11-30')).toBe(false);
+  expect(items.some((i) => i.date === '2026-12-01')).toBe(true);
+});

@@ -79,6 +79,13 @@ test.each([0, 1, 2, 3, 4, 5])(
   },
 );
 
+test.each([palette.background, palette.card, palette.activeRow])(
+  'empty tracking circles reach 3:1 on %s (NK-101)',
+  (surface) => {
+    expect(contrast(palette.emptyRing, surface)).toBeGreaterThanOrEqual(3);
+  },
+);
+
 describe('dark palette (NK-091)', () => {
   const d = darkPalette;
   test('has the same colour names as the light palette', () => {
@@ -90,6 +97,12 @@ describe('dark palette (NK-091)', () => {
       expect(contrast(d.text, surface)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(d.muted, surface)).toBeGreaterThanOrEqual(4.5);
       expect(contrast(d.primary, surface)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+  test.each([d.background, d.card, d.activeRow])(
+    'empty tracking circles reach 3:1 on %s (NK-101)',
+    (surface) => {
+      expect(contrast(d.emptyRing, surface)).toBeGreaterThanOrEqual(3);
     },
   );
   test('button ink meets WCAG AA on emerald and water', () => {

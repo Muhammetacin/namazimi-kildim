@@ -10,9 +10,13 @@ import { formatDuration } from '../i18n/format';
 export type ActivePrayerText = {
   title: string;
   detail: string;
+  /** The detail around its duration, so the duration can stand out (NK-102). */
+  detailParts: { before: string; duration: string; after: string };
   /** Text equivalent of the dial for screen readers. */
   accessibility: string;
 };
+
+const MARK = '\u0000';
 
 function lowerFirst(text: string, language: string) {
   return text.charAt(0).toLocaleLowerCase(language) + text.slice(1);
@@ -31,19 +35,22 @@ export function activePrayerText(
   if (period.remainingMs === null || !period.next) return null;
   const duration = formatDuration(t, period.remainingMs);
   let title: string;
-  let detail: string;
+  let key: 'home.remaining' | 'home.untilNext';
   if (period.kind === 'prayer') {
     title = t('home.activeTitle', { prayer: t(`prayers.${period.prayer}`) });
-    detail = t('home.remaining', { duration });
+    key = 'home.remaining';
   } else {
     title = t('home.untilNextPrayer', {
       prayer: t(`prayers.${period.next.event}`),
     });
-    detail = t('home.untilNext', { duration });
+    key = 'home.untilNext';
   }
+  const detail = t(key, { duration });
+  const [before, after = ''] = t(key, { duration: MARK }).split(MARK);
   return {
     title,
     detail,
+    detailParts: { before, duration, after },
     accessibility: t('home.dialLabel', {
       title,
       detail: lowerFirst(detail, language),
@@ -51,7 +58,8 @@ export function activePrayerText(
   };
 }
 
-export type KildimState = { label: string; disabled: boolean };
+/** `done`: shown as a success, not as a greyed-out button (NK-103). */
+export type KildimState = { label: string; disabled: boolean; done?: boolean };
 
 export function kildimButtonState(
   t: TFunction,
@@ -60,7 +68,7 @@ export function kildimButtonState(
 ): KildimState {
   if (period.kind !== 'prayer')
     return { label: t('home.notYet'), disabled: true };
-  if (recorded) return { label: t('home.marked'), disabled: true };
+  if (recorded) return { label: t('home.marked'), disabled: true, done: true };
   return { label: t('home.markPrayed'), disabled: false };
 }
 

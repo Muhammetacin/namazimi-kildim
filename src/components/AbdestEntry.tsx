@@ -26,7 +26,8 @@ export function AbdestEntry() {
         hitSlop={4}
         testID="abdest-open"
       >
-        <SvgIcon name="drop" size={24} color={colors.water} />
+        {/* Same colour as the other bar icons (NK-107). */}
+        <SvgIcon name="drop" size={24} color={colors.primary} />
       </Pressable>
       <AbdestModal visible={open} onClose={() => setOpen(false)} />
     </>

@@ -2,6 +2,10 @@ import { addDays, compareLocalDates, type LocalDate } from './local-date';
 import { PRAYERS, type PrayerId } from './prayer';
 import type { PrayerRecord } from './prayer-record';
 
+/** Whether a day is excused (NK-111); none by default. */
+export type Excused = (date: LocalDate) => boolean;
+const NONE: Excused = () => false;
+
 /** Recorded prayers per local date (0–5). Days without records are absent. */
 export function countByDate(
   records: readonly PrayerRecord[],
@@ -34,6 +38,8 @@ export function periodStats(
   from: LocalDate,
   to: LocalDate,
   today: LocalDate,
+  /** Excused days (NK-111) are left out entirely. */
+  excused: Excused = NONE,
 ): PeriodStats {
   const last = compareLocalDates(to, today) < 0 ? to : today;
   let prayed = 0;
@@ -44,6 +50,7 @@ export function periodStats(
     compareLocalDates(date, last) <= 0;
     date = addDays(date, 1)
   ) {
+    if (excused(date)) continue;
     const count = Math.min(counts.get(date) ?? 0, PRAYERS.length);
     prayed += count;
     if (count === PRAYERS.length) completeDays += 1;
@@ -74,6 +81,7 @@ export function prayerRates(
   from: LocalDate,
   to: LocalDate,
   today: LocalDate,
+  excused: Excused = NONE,
 ): Record<PrayerId, number> | null {
   const last = compareLocalDates(to, today) < 0 ? to : today;
   const totals = Object.fromEntries(PRAYERS.map((p) => [p, 0])) as Record<
@@ -86,6 +94,7 @@ export function prayerRates(
     compareLocalDates(date, last) <= 0;
     date = addDays(date, 1)
   ) {
+    if (excused(date)) continue;
     days += 1;
     for (const prayer of prayers.get(date) ?? []) totals[prayer] += 1;
   }
@@ -113,10 +122,18 @@ export function currentStreak(
   counts: ReadonlyMap<LocalDate, number>,
   today: LocalDate,
   limit = 400,
+  /** Excused days neither break nor extend the streak (NK-111). */
+  excused: Excused = NONE,
 ): number {
-  let date = complete(counts, today) ? today : addDays(today, -1);
+  let date =
+    complete(counts, today) || excused(today) ? today : addDays(today, -1);
   let streak = 0;
-  while (streak < limit && complete(counts, date)) {
+  for (let step = 0; step < limit; step++) {
+    if (excused(date)) {
+      date = addDays(date, -1);
+      continue;
+    }
+    if (!complete(counts, date)) break;
     streak += 1;
     date = addDays(date, -1);
   }
@@ -129,6 +146,7 @@ export function longestStreak(
   from: LocalDate,
   to: LocalDate,
   today: LocalDate,
+  excused: Excused = NONE,
 ): number {
   const last = compareLocalDates(to, today) < 0 ? to : today;
   let best = 0;
@@ -138,6 +156,7 @@ export function longestStreak(
     compareLocalDates(date, last) <= 0;
     date = addDays(date, 1)
   ) {
+    if (excused(date)) continue;
     run = complete(counts, date) ? run + 1 : 0;
     best = Math.max(best, run);
   }

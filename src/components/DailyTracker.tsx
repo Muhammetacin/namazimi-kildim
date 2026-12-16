@@ -106,7 +106,7 @@ const useStyles = makeStyles((c) => ({
   count: { color: c.primary, fontSize: tokens.typography.small },
   five: { flexDirection: 'row' },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: c.text, fontSize: 11, textAlign: 'center' },
+  label: { color: c.text, fontSize: 12, textAlign: 'center' },
   hint: {
     alignSelf: 'center',
     paddingHorizontal: tokens.spacing.sm,

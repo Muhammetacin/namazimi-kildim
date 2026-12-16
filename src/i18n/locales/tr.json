@@ -25,7 +25,10 @@
     "isha": "Yatsı"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} sa {{minutes}} dk"
+    "hoursMinutes": "{{hours}} sa {{minutes}} dk",
+    "hours": "{{hours}} sa",
+    "minutes": "{{minutes}} dk",
+    "underMinute": "1 dk'dan az"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "Pazar"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "{{prayer}} Namazı",
@@ -146,6 +150,19 @@
       "week": "Kılınan {{now}} · önceki hafta {{before}}",
       "month": "Kılınan {{now}} · önceki ay {{before}}",
       "year": "Kılınan {{now}} · önceki yıl {{before}}"
+    },
+    "excuse": {
+      "open": "Mazeret modu",
+      "openActive": "Mazeret modu açık",
+      "title": "Mazeret modu",
+      "body": "Namaz kılamadığın günler için. Bu günler serini bozmaz, istatistiklere sayılmaz ve hatırlatmalar durur. Sebebi sorulmaz ve kaydedilmez.",
+      "toggle": "Mazeret modu",
+      "until": "Ne kadar?",
+      "untilOff": "Ben kapatana kadar",
+      "days": "{{count}} gün",
+      "endsOn": "{{date}} tarihine kadar",
+      "legend": "Mazeret",
+      "close": "Kapat"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Tam zamanında hatırlatma",
       "exactGranted": "Açık",
       "exactDenied": "Kapalı: hatırlatmalar birkaç dakika gecikebilir. Açmak için dokun."
-    }
+    },
+    "liveActivity": "Kilit ekranında vakit",
+    "liveActivityDetail": "Mevcut vakit ve kalan süre; Kıldım deyince kapanır."
   },
   "reminders": {
     "startNow": "{{prayer}} vakti girdi",

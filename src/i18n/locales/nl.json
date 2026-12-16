@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} u {{minutes}} min"
+    "hoursMinutes": "{{hours}} u {{minutes}} min",
+    "hours": "{{hours}} u",
+    "minutes": "{{minutes}} min",
+    "underMinute": "minder dan 1 min"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "zondag"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "{{prayer}}-gebed",
@@ -146,6 +150,19 @@
       "week": "Gebeden {{now}} · vorige week {{before}}",
       "month": "Gebeden {{now}} · vorige maand {{before}}",
       "year": "Gebeden {{now}} · vorig jaar {{before}}"
+    },
+    "excuse": {
+      "open": "Excuusmodus",
+      "openActive": "Excuusmodus aan",
+      "title": "Excuusmodus",
+      "body": "Voor dagen waarop je niet kunt bidden. Deze dagen breken je reeks niet, tellen niet mee in de statistieken en herinneringen pauzeren. Er wordt geen reden gevraagd of opgeslagen.",
+      "toggle": "Excuusmodus",
+      "until": "Hoe lang?",
+      "untilOff": "Tot ik hem uitzet",
+      "days": "{{count}} dagen",
+      "endsOn": "Tot {{date}}",
+      "legend": "Excuus",
+      "close": "Sluiten"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Herinneringen op tijd",
       "exactGranted": "Aan",
       "exactDenied": "Uit: herinneringen kunnen enkele minuten later komen. Tik om aan te zetten."
-    }
+    },
+    "liveActivity": "Gebed op het toegangsscherm",
+    "liveActivityDetail": "Huidig gebed en resterende tijd; sluit na “Gebeden”."
   },
   "reminders": {
     "startNow": "Het is tijd voor {{prayer}}",

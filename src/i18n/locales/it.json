@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "hours": "{{hours}} h",
+    "minutes": "{{minutes}} min",
+    "underMinute": "meno di 1 min"
   },
   "date": {
     "months": [
@@ -52,7 +55,8 @@
       "domenica"
     ],
     "long": "{{day}} {{month}} {{year}}",
-    "dial": "{{day}} {{month}} · {{weekday}}"
+    "dial": "{{day}} {{month}} · {{weekday}}",
+    "dialShort": "{{day}} {{month}}"
   },
   "home": {
     "activeTitle": "Preghiera di {{prayer}}",
@@ -146,6 +150,19 @@
       "week": "Compiute {{now}} · settimana precedente {{before}}",
       "month": "Compiute {{now}} · mese precedente {{before}}",
       "year": "Compiute {{now}} · anno precedente {{before}}"
+    },
+    "excuse": {
+      "open": "Modalità dispensa",
+      "openActive": "Modalità dispensa attiva",
+      "title": "Modalità dispensa",
+      "body": "Per i giorni in cui non puoi pregare. Questi giorni non interrompono la tua serie, non contano nelle statistiche e i promemoria si fermano. Non viene chiesto né salvato alcun motivo.",
+      "toggle": "Modalità dispensa",
+      "until": "Per quanto?",
+      "untilOff": "Finché non la disattivo",
+      "days": "{{count}} giorni",
+      "endsOn": "Fino al {{date}}",
+      "legend": "Dispensa",
+      "close": "Chiudi"
     }
   },
   "settings": {
@@ -306,7 +323,9 @@
       "exactLabel": "Promemoria puntuali",
       "exactGranted": "Attivi",
       "exactDenied": "Disattivi: i promemoria possono arrivare con qualche minuto di ritardo. Tocca per attivare."
-    }
+    },
+    "liveActivity": "Preghiera sulla schermata di blocco",
+    "liveActivityDetail": "Preghiera attuale e tempo rimasto; si chiude dopo «Pregato»."
   },
   "reminders": {
     "startNow": "È l'ora di {{prayer}}",

@@ -43,6 +43,8 @@ export type PlanInput = {
   readonly day: (date: LocalDate) => DayPrayerTimes;
   /** Prayers already recorded on a date: they get no end reminder. */
   readonly recorded: (date: LocalDate) => ReadonlySet<PrayerId>;
+  /** Excuse mode (NK-111): no reminders on these days. */
+  readonly excused?: (date: LocalDate) => boolean;
   readonly days?: number;
 };
 
@@ -78,6 +80,7 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
   const plan: PlannedNotification[] = [];
   timeline.forEach((item, index) => {
     if (!isPrayerEvent(item.event)) return;
+    if (input.excused?.(item.date)) return;
     const prayer = item.event;
     if (!settings.prayers[prayer]) return;
     if (compareLocalDates(item.date, last) > 0) return;

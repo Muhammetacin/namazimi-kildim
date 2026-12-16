@@ -36,11 +36,14 @@ import {
 import {
   useApp,
   useRangeCounts,
+  useTrackingStart,
   type AppState,
 } from '../../src/services/app-context';
 import { useNow } from '../../src/services/clock';
 import { tokens } from '../../src/theme/tokens';
 import { makeStyles } from '../../src/theme/theme';
+import { ExcuseEntry } from '../../src/components/ExcuseEntry';
+import { isExcused } from '../../src/domain/excuse';
 
 export default function Tracking() {
   const app = useApp();
@@ -82,7 +85,14 @@ function TrackingScreen({
     period.from,
     period.to,
   );
-  const stats = periodStats(counts, period.from, period.to, today);
+  // Days before tracking started count for nothing: no 0 % months for a
+  // new user (NK-104).
+  const start = useTrackingStart(app) ?? today;
+  const from = laterDate(period.from, start);
+  // Excuse mode days count for nothing either way (NK-111).
+  const excuse = app.settings.excuse;
+  const excused = (date: LocalDate) => isExcused(excuse, date);
+  const stats = periodStats(counts, from, period.to, today, excused);
   // Previous week, month or year for the comparison line (NK-097).
   const before = periodOf(view.kind, addDays(period.from, -1));
   const previous = useRangeCounts(
@@ -100,22 +110,43 @@ function TrackingScreen({
   );
   const current = compareLocalDates(period.to, today) >= 0;
   const streak = current
-    ? currentStreak(history.counts, today, STREAK_DAYS)
-    : longestStreak(counts, period.from, period.to, today);
-  const rates = prayerRates(prayers, period.from, period.to, today);
-  const rate = periodRate(stats);
-  const previousRate = periodRate(
-    periodStats(previous.counts, before.from, before.to, today),
-  );
+    ? currentStreak(history.counts, today, STREAK_DAYS, excused)
+    : longestStreak(counts, from, period.to, today, excused);
+  const rates = prayerRates(prayers, from, period.to, today, excused);
   const percent = (value: number) =>
     t('tracking.percent', { value: Math.round(value * 100) });
+  const rate = periodRate(stats);
+  // No comparison when nothing was tracked in the previous period.
+  const previousRate = periodRate(
+    periodStats(
+      previous.counts,
+      laterDate(before.from, start),
+      before.to,
+      today,
+      excused,
+    ),
+  );
+  const showExcuse = anyExcused(datesOf(period), today, excused);
+  const trend =
+    rate !== null && previousRate !== null
+      ? {
+          mark: trendMark(rate, previousRate),
+          text: t(`tracking.compare.${view.kind}`, {
+            now: percent(rate),
+            before: percent(previousRate),
+          }),
+        }
+      : null;
   const year = Number(period.from.slice(0, 4));
   const open = (date: LocalDate) =>
     router.push({ pathname: '/takip/[date]', params: { date } });
 
   return (
     <Screen>
-      <ScreenHeader title={t('tracking.title')} />
+      <ScreenHeader
+        title={t('tracking.title')}
+        action={<ExcuseEntry today={today} />}
+      />
       <SegmentedControl
         options={(['week', 'month', 'year'] as const).map((kind) => ({
           value: kind,
@@ -157,6 +188,8 @@ function TrackingScreen({
           year={year}
           counts={counts}
           today={today}
+          start={start}
+          excused={excused}
           summary={t('tracking.yearSummary', {
             year,
             prayed: stats.prayed,
@@ -175,10 +208,12 @@ function TrackingScreen({
           maxCellHeight={view.kind === 'month' ? monthCell : undefined}
           counts={counts}
           today={today}
+          start={start}
+          excused={excused}
           onSelect={open}
         />
       )}
-      <HeatLegend />
+      <HeatLegend excuse={showExcuse} />
       {/* Very short windows (< 600) drop the rule and the share bars, so
           everything fits without scrolling. */}
       {!tiny && <View style={styles.line} />}
@@ -190,6 +225,12 @@ function TrackingScreen({
           accessibilityLabel={t(`tracking.prayed.${view.kind}`)}
           value={stats.prayed}
           unit={t('tracking.prayedUnit')}
+          // The previous period as a small share and arrow here (NK-104).
+          trend={
+            trend && rate !== null
+              ? { text: `${percent(rate)}${trend.mark}`, spoken: trend.text }
+              : undefined
+          }
         />
         <Stat
           label={t('tracking.stats.complete')}
@@ -238,15 +279,6 @@ function TrackingScreen({
           ))}
         </View>
       )}
-      {rate !== null && previousRate !== null && (
-        <Text style={[styles.muted, styles.centre]}>
-          {t(`tracking.compare.${view.kind}`, {
-            now: percent(rate),
-            before: percent(previousRate),
-          })}
-          {trendMark(rate, previousRate)}
-        </Text>
-      )}
       {!compact && (
         <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
       )}
@@ -259,7 +291,10 @@ function Stat({
   accessibilityLabel,
   value,
   unit,
+  trend,
 }: {
+  /** Share of this period with ▲/▼ against the previous one. */
+  trend?: { text: string; spoken: string };
   label: string;
   /** Longer spoken label ("Bu ay kılınan"). */
   accessibilityLabel?: string;
@@ -272,9 +307,14 @@ function Stat({
     <View
       style={styles.stat}
       accessible
-      accessibilityLabel={`${accessibilityLabel ?? label}: ${value} ${unit}`}
+      accessibilityLabel={`${accessibilityLabel ?? label}: ${value} ${unit}${
+        trend ? `. ${trend.spoken}` : ''
+      }`}
     >
-      <Text style={styles.muted}>{label}</Text>
+      <Text style={styles.muted} numberOfLines={1}>
+        {label}
+        {trend && <Text style={styles.trend}> {trend.text}</Text>}
+      </Text>
       {/* Short windows: number and unit on one line, so the three figures,
           the shares per prayer and the comparison fit (NK-097). */}
       {compact ? (
@@ -293,6 +333,24 @@ function Stat({
 }
 
 /** Up or down arrow after the comparison line; none when equal. */
+/** Whether a passed day of the period is excused (legend, NK-111). */
+function anyExcused(
+  dates: readonly LocalDate[],
+  today: LocalDate,
+  excused: (date: LocalDate) => boolean,
+): boolean {
+  return dates.some((d) => !isAfter(d, today) && excused(d));
+}
+
+function isAfter(a: LocalDate, b: LocalDate): boolean {
+  return compareLocalDates(a, b) > 0;
+}
+
+/** The later of two local dates. */
+function laterDate(a: LocalDate, b: LocalDate): LocalDate {
+  return compareLocalDates(a, b) < 0 ? b : a;
+}
+
 function trendMark(now: number, before: number): string {
   if (now === before) return '';
   return now > before ? UP : DOWN;
@@ -327,6 +385,7 @@ const useStyles = makeStyles((c) => ({
   },
   period: { flex: 1, alignItems: 'center' },
   bold: { color: c.text, fontSize: 15, fontWeight: '700' },
+  trend: { color: c.primary, fontWeight: '600' },
   muted: { color: c.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
   line: { height: 1, backgroundColor: c.rowBorder },
