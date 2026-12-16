@@ -25,6 +25,8 @@ type Props<T extends string> = {
   value: T;
   options: readonly SelectOption<T>[];
   onChange: (value: T) => void;
+  /** Take the whole width of its column (settings grid, NK-106). */
+  fill?: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export function Select<T extends string>({
   value,
   options,
   onChange,
+  fill = false,
 }: Props<T>) {
   const styles = useStyles();
   const { t } = useTranslation();
@@ -54,7 +57,7 @@ export function Select<T extends string>({
         accessibilityLabel={`${label}: ${current.label}`}
         accessibilityHint={t('settings.selectHint')}
         onPress={() => setOpen(true)}
-        style={[styles.box, narrow && styles.fill]}
+        style={[styles.box, (narrow || fill) && styles.fill]}
       >
         {current.icon}
         {/* Two lines, so long values ("Maliki/Şafii/Hanbeli") stay readable. */}

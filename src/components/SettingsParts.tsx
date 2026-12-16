@@ -73,6 +73,41 @@ export function SettingRow({
   );
 }
 
+/**
+ * Several short settings side by side, each a small label over its select,
+ * so Ayarlar holds them all without sub-screens or scrolling (NK-106).
+ */
+export function SettingGrid({
+  icon,
+  items,
+}: {
+  icon?: SvgIconName;
+  items: { label: string; control: ReactNode }[];
+}) {
+  const styles = useStyles();
+  return (
+    <View style={styles.row}>
+      {icon ? <RowIcon name={icon} /> : null}
+      <View style={styles.grid}>
+        {items.map((item) => (
+          <View key={item.label} style={styles.gridItem}>
+            {/* The select carries the same label for screen readers. */}
+            <Text
+              style={styles.gridLabel}
+              numberOfLines={1}
+              importantForAccessibility="no"
+              accessibilityElementsHidden
+            >
+              {item.label}
+            </Text>
+            {item.control}
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 /** Whole-row link with "›" (Konum, Bildirim tercihleri). */
 export function LinkRow({
   label,
@@ -151,6 +186,9 @@ const useStyles = makeStyles((c) => ({
     borderBottomColor: c.rowBorder,
   },
   text: { flex: 1, gap: 2 },
+  grid: { flex: 1, flexDirection: 'row', gap: 8 },
+  gridItem: { flex: 1, minWidth: 0, gap: 2 },
+  gridLabel: { color: c.muted, fontSize: tokens.typography.small },
   stacked: {
     flexDirection: 'column',
     alignItems: 'stretch',

@@ -14,6 +14,7 @@ import { BackHeader } from '../../src/components/BackHeader';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
 import { Spacer } from '../../src/components/fit';
+import { InstallApp } from '../../src/components/InstallApp';
 import { ResetData } from '../../src/components/ResetData';
 import { Screen } from '../../src/components/Screen';
 import { LinkRow } from '../../src/components/SettingsParts';
@@ -163,6 +164,8 @@ function DataBody({ app }: { app: Ready }) {
           {notice.text}
         </Text>
       )}
+      {/* Web only: install the app (moved here from Genel, NK-106). */}
+      <InstallApp />
       <Spacer />
       {/* At the bottom, away from other actions; 5-second confirmation,
           then onboarding (NK-095). */}

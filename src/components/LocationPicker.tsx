@@ -39,7 +39,8 @@ type Props = {
   mode: 'onboarding' | 'settings';
   catalog: CityCatalog;
   position: LocationPort;
-  onDone: () => void;
+  /** Onboarding: next step. Ayarlar has no button (NK-106). */
+  onDone?: () => void;
 };
 
 type GpsState =
@@ -258,14 +259,16 @@ export function LocationPicker({
           more={<Text style={styles.muted}>{t('location.moreResults')}</Text>}
         />
       </View>
-      <Button
-        label={
-          mode === 'settings' ? t('location.done') : t('onboarding.continue')
-        }
-        // Onboarding continues only once a location was chosen here.
-        disabled={!chosen}
-        onPress={onDone}
-      />
+      {/* Ayarlar saves a city at once and returns with the back arrow, like
+          every other setting (NK-106); onboarding continues once a
+          location was chosen here. */}
+      {mode === 'onboarding' && (
+        <Button
+          label={t('onboarding.continue')}
+          disabled={!chosen}
+          onPress={() => onDone?.()}
+        />
+      )}
       <Text style={[styles.muted, styles.centreText]}>
         {t('location.privacy')}
       </Text>

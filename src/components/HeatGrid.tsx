@@ -145,7 +145,7 @@ const useStyles = makeStyles((c) => ({
   cell: { flex: 1 },
   // Before tracking started: no fill, faded number (NK-104).
   untracked: { backgroundColor: 'transparent' },
-  untrackedNumber: { color: c.muted, opacity: 0.6 },
+  untrackedNumber: { color: c.muted },
   square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: c.text },

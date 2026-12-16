@@ -10,7 +10,7 @@ import Home from '../app/index';
 import OnboardingNotifications from '../app/onboarding/bildirimler';
 import SettingsNotifications from '../app/ayarlar/bildirimler';
 import SettingsData from '../app/ayarlar/veri';
-import SettingsGeneral from '../app/ayarlar/genel';
+import Settings from '../app/ayarlar/index';
 import {
   syncReminders,
   type NotificationPort,
@@ -215,7 +215,7 @@ describe('RemindersProvider', () => {
 
   test('a lead time and language change re-plan at once', async () => {
     const env = setup();
-    renderApp(env, <SettingsGeneral />);
+    renderApp(env, <Settings />);
     await waitFor(() => expect(ids(env)).toContain('2026-11-29|asr|start'));
     fireEvent.press(await screen.findByLabelText('Uygulama dili: Türkçe'));
     fireEvent.press(await screen.findByLabelText('English'));

@@ -111,9 +111,7 @@ async function walk(page: Page, size: string, language: string) {
     'takip/2026-11-28',
     'ayarlar',
     'ayarlar/konum',
-    'ayarlar/vakitler',
     'ayarlar/bildirimler',
-    'ayarlar/genel',
     'ayarlar/veri',
   ]) {
     await page.goto(route || './');
@@ -133,9 +131,13 @@ async function walk(page: Page, size: string, language: string) {
       await tabs.nth(2).click();
       await check('takip-year');
     }
-    if (route === 'ayarlar/genel') {
-      // The longest list dialog: all languages.
-      await page.getByRole('button').locator('visible=true').nth(1).click();
+    if (route === 'ayarlar') {
+      // The longest list dialog: all languages (the select on Ayarlar).
+      await page
+        .getByRole('button', { name: new RegExp(`: ${name}$`) })
+        .locator('visible=true')
+        .first()
+        .click();
       await check('language-dialog');
       await page.keyboard.press('Escape');
     }
