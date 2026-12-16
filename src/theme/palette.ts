@@ -5,6 +5,8 @@ export const palette = {
   text: '#40362B',
   muted: '#786A56',
   inactive: '#E5DACA',
+  /** Ring of an empty tracking circle: 3 : 1 on paper and cards (NK-101). */
+  emptyRing: '#8E7D62',
   border: '#DED2C0',
   selected: '#E2E9DA',
   progress: '#BFD1B5',
@@ -58,6 +60,7 @@ export const darkPalette: Palette = {
   text: '#ECE4D6',
   muted: '#A99D8A',
   inactive: '#2A3530',
+  emptyRing: '#7D8A82',
   border: '#2E3A34',
   selected: '#1F3329',
   progress: '#2F6249',

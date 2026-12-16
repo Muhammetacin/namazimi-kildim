@@ -247,6 +247,7 @@ Not covered by any job:
 | NK-097 | Takip: current streak (unfinished today keeps it; past periods show the longest streak), share per prayer, comparison with the previous week/month/year; no "missed" figure; fits from 320 × 568 (bars and rule hidden below 600 pt) | Jest (`tests/statistics.test.ts`, `tests/tracking-screens.test.tsx`), Playwright `e2e/fit.spec.ts`                             |
 
 | NK-091 | Dark mode: Ayarlar → Genel → Görünüm (Sistem / Açık / Koyu, default Sistem); dark palette meets AA for text, muted, emerald, button ink and heatmap digits; every screen switches at once and fits; status bar, root view, browser theme colour and splash follow | Jest (`tests/theme.test.tsx`, `tests/palette.test.ts`), Playwright `e2e/fit.spec.ts` (dark 320 × 568 and 390 × 844) |
+| NK-101 | Empty tracking circles get a 1.5 pt ring at 3 : 1 on paper, cards and the active row, in light and dark; same component on Saat, Vakitler, Gün Detayı and Bildirimler | Jest (`tests/palette.test.ts`) |
 Not covered by any job:
 
 - NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.
