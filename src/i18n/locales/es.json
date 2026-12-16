@@ -326,6 +326,43 @@
     "close": "Cerrar",
     "duaReading": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr",
     "duaMeaning": "Señor mío, facilita y no dificultes; Señor mío, complétalo con bien.",
-    "done": "He hecho la ablución"
+    "done": "He hecho la ablución",
+    "step": "{{n}}/{{total}}",
+    "previous": "Paso anterior",
+    "next": "Paso siguiente",
+    "steps": {
+      "intention": {
+        "title": "Intención y basmala",
+        "text": "Formular la intención y decir la basmala."
+      },
+      "hands": {
+        "title": "Manos",
+        "text": "Lavar las manos hasta las muñecas tres veces, también entre los dedos."
+      },
+      "mouth": {
+        "title": "Boca",
+        "text": "Enjuagar la boca tres veces con agua de la mano derecha."
+      },
+      "nose": {
+        "title": "Nariz",
+        "text": "Aspirar agua por la nariz tres veces con la derecha; limpiar con la izquierda."
+      },
+      "face": {
+        "title": "Cara",
+        "text": "Lavar la cara tres veces, desde el nacimiento del pelo hasta bajo la barbilla y hasta las orejas."
+      },
+      "arms": {
+        "title": "Brazos",
+        "text": "Lavar el brazo derecho y luego el izquierdo, con el codo, tres veces."
+      },
+      "head": {
+        "title": "Cabeza y orejas",
+        "text": "Pasar la mano mojada por al menos un cuarto de la cabeza y luego por las orejas."
+      },
+      "feet": {
+        "title": "Pies",
+        "text": "Lavar el pie derecho y luego el izquierdo, con el tobillo, tres veces, también entre los dedos."
+      }
+    }
   }
 }

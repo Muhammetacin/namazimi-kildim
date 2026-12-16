@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { Button } from './Button';
-import { useFit } from './fit';
+import { FitBox, useFit } from './fit';
+import { ABDEST_PANEL_ASPECT, ABDEST_STEPS, AbdestScene } from './AbdestScenes';
+import { ArrowButton } from './ArrowButton';
 import { SvgIcon } from './SvgIcon';
 
 /**
@@ -28,6 +31,13 @@ export function AbdestModal({
 }) {
   const { t, i18n } = useTranslation();
   const { gap, compact } = useFit();
+  const [index, setIndex] = useState(0);
+  // Every time it opens, start at the first step.
+  useEffect(() => {
+    if (visible) setIndex(0);
+  }, [visible]);
+  const step = ABDEST_STEPS[index];
+  const last = ABDEST_STEPS.length - 1;
   // In Arabic the prayer is its own meaning: no Latin reading or gloss.
   const arabicUi = i18n.language === 'ar';
   return (
@@ -70,8 +80,39 @@ export function AbdestModal({
               <Text style={styles.meaning}>{t('abdest.duaMeaning')}</Text>
             )}
           </View>
-          {/* Room for the step panels (NK-083). */}
-          <View style={styles.steps} />
+          {/* NK-083: one comic panel at a time; it takes all height left
+              over, so the window never scrolls. */}
+          <FitBox aspect={ABDEST_PANEL_ASPECT} minHeight={120}>
+            {(width) => <AbdestScene step={step} width={width} />}
+          </FitBox>
+          <View style={styles.stepRow}>
+            <ArrowButton
+              direction="previous"
+              label={t('abdest.previous')}
+              disabled={index === 0}
+              onPress={() => setIndex((i) => Math.max(0, i - 1))}
+            />
+            <View
+              style={styles.stepText}
+              accessible
+              accessibilityLiveRegion="polite"
+              aria-live="polite"
+            >
+              <Text style={styles.stepTitle}>
+                {t('abdest.step', { n: index + 1, total: last + 1 })} ·{' '}
+                {t(`abdest.steps.${step}.title`)}
+              </Text>
+              <Text style={styles.stepBody}>
+                {t(`abdest.steps.${step}.text`)}
+              </Text>
+            </View>
+            <ArrowButton
+              direction="next"
+              label={t('abdest.next')}
+              disabled={index === last}
+              onPress={() => setIndex((i) => Math.min(last, i + 1))}
+            />
+          </View>
           {/* NK-082: closes the window; nothing is recorded (owner decision
               2026-12-16: no abdest counter). */}
           <Button tone="water" label={t('abdest.done')} onPress={onClose} />
@@ -98,7 +139,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   centre: { alignItems: 'center', gap: 4 },
-  steps: { flex: 1 },
+  stepRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+  },
+  stepText: { flex: 1, alignItems: 'center', gap: 2 },
+  stepTitle: { color: tokens.colors.text, fontSize: 16, fontWeight: '700' },
+  stepBody: {
+    color: tokens.colors.text,
+    fontSize: 14,
+    lineHeight: 19,
+    textAlign: 'center',
+  },
   title: {
     color: tokens.colors.primary,
     fontSize: 24,
