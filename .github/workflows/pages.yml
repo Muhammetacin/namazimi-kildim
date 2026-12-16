@@ -51,15 +51,24 @@ jobs:
         with:
           ref: ${{ steps.preview.outputs.branch }}
           path: preview-src
+      # The preview never blocks main: an old epic branch without the
+      # preview script (e.g. after epic-11 was deleted) is skipped, and a
+      # failing preview build only leaves out /preview/.
       - name: Build the preview
         if: steps.preview.outputs.branch != ''
+        continue-on-error: true
         working-directory: preview-src
         env:
           EXPO_PUBLIC_APP_VARIANT: preview
         run: |
+          if [ ! -f scripts/preview-variant.js ]; then
+            echo "::warning::${{ steps.preview.outputs.branch }} has no scripts/preview-variant.js; no preview"
+            exit 0
+          fi
           pnpm install --frozen-lockfile
           node scripts/preview-variant.js
           pnpm build:web
+          rm -rf ../dist/preview
           cp -r dist ../dist/preview
       # Pages serves files starting with "_" only without Jekyll.
       - run: touch dist/.nojekyll
