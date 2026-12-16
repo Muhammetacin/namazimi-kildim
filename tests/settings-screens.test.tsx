@@ -5,6 +5,7 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react-native';
+import appJson from '../app.json';
 import { StyleSheet, Text } from 'react-native';
 import Home from '../app/index';
 import OnboardingNotifications from '../app/onboarding/bildirimler';
@@ -434,7 +435,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
       screen.getByLabelText('Veri ve gizlilik, Gizlilik politikası'),
     ).toBeTruthy();
     expect(screen.getByLabelText('Otomatik konum')).toBeTruthy();
-    expect(screen.getByText('Sürüm 1.0.0')).toBeTruthy();
+    expect(screen.getByText(`Sürüm ${appJson.expo.version}`)).toBeTruthy();
     expect(screen.queryByText(/Prototip/)).toBeNull();
   });
 
