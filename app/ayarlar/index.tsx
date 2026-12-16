@@ -22,6 +22,7 @@ import { useApp, type AppState } from '../../src/services/app-context';
 import { appVersion } from '../../src/services/app-version';
 import { cityCatalog, deviceLocation } from '../../src/services/cities';
 import { tokens } from '../../src/theme/tokens';
+import { useHeadingFont } from '../../src/services/fonts';
 
 /**
  * Ayarlar (NK-048): a short menu of groups, each its own screen, so every
@@ -44,6 +45,7 @@ export default function SettingsScreen() {
 type Ready = Extract<AppState, { status: 'ready' }>;
 
 function SettingsMenu({ app }: { app: Ready }) {
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const router = useRouter();
   const { settings } = app;
@@ -142,7 +144,7 @@ function SettingsMenu({ app }: { app: Ready }) {
       />
       <Spacer />
       <View style={styles.footer}>
-        <Text style={styles.brand}>{t('app.name')}</Text>
+        <Text style={[styles.brand, heading]}>{t('app.name')}</Text>
         <Text style={styles.muted}>
           {t('settings.version', { version: appVersion() })}
         </Text>
@@ -155,5 +157,10 @@ const styles = StyleSheet.create({
   muted: { color: tokens.colors.muted, fontSize: 13 },
   text: { color: tokens.colors.text, fontSize: 14 },
   footer: { alignItems: 'center', gap: 2 },
-  brand: { color: tokens.colors.primary, fontSize: 15, fontWeight: '700' },
+  brand: {
+    color: tokens.colors.primary,
+    fontSize: 15,
+    lineHeight: 19,
+    fontWeight: '700',
+  },
 });

@@ -17,6 +17,7 @@ import {
 } from '../src/services/app-context';
 import { useNow } from '../src/services/clock';
 import { tokens } from '../src/theme/tokens';
+import { useHeadingFont } from '../src/services/fonts';
 
 export default function Times() {
   const app = useApp();
@@ -32,6 +33,7 @@ export default function Times() {
 }
 
 function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
+  const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const now = useNow();
   const { compact } = useFit();
@@ -52,7 +54,7 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       <ScreenHeader location={settings.location.name} />
       <Text
         accessibilityRole="header"
-        style={[styles.title, compact && styles.compactTitle]}
+        style={[styles.title, compact && styles.compactTitle, heading]}
       >
         {t('times.title')}
       </Text>
@@ -88,8 +90,13 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
 }
 
 const styles = StyleSheet.create({
-  title: { color: tokens.colors.text, fontSize: 25, fontWeight: '600' },
-  compactTitle: { fontSize: 20 },
+  title: {
+    color: tokens.colors.text,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '600',
+  },
+  compactTitle: { fontSize: 20, lineHeight: 25 },
   method: {
     color: tokens.colors.muted,
     fontSize: tokens.typography.small,

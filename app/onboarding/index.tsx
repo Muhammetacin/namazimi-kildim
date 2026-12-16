@@ -13,9 +13,11 @@ import {
 } from '../../src/components/WelcomeDial';
 import { useApp } from '../../src/services/app-context';
 import { tokens } from '../../src/theme/tokens';
+import { useHeadingFont } from '../../src/services/fonts';
 
 /** Karşılama (NK-044) with the language choice (NK-045), step 1/3. */
 export default function Welcome() {
+  const heading = useHeadingFont();
   const app = useApp();
   const router = useRouter();
   const { t } = useTranslation();
@@ -42,7 +44,7 @@ export default function Welcome() {
         }
       </FitBox>
       <View style={styles.centre}>
-        <Text accessibilityRole="header" style={styles.title}>
+        <Text accessibilityRole="header" style={[styles.title, heading]}>
           {t('app.name')}
         </Text>
         <Text style={[styles.tagline, styles.centreText]}>
@@ -73,6 +75,7 @@ const styles = StyleSheet.create({
   title: {
     color: tokens.colors.primary,
     fontSize: 25,
+    lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
 import { Icon } from './Icon';
 import { SvgIcon } from './SvgIcon';
+import { useHeadingFont } from '../services/fonts';
 
 type Props = {
   /** Muted location line (Saat, Vakitler). */
@@ -22,13 +23,14 @@ type Props = {
  * sliders). Shared by Saat, Vakitler and Takip.
  */
 export function ScreenHeader({ location, pin = false, title, action }: Props) {
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const router = useRouter();
   return (
     <View style={styles.row}>
       <View style={styles.start}>
         {title ? (
-          <Text accessibilityRole="header" style={styles.title}>
+          <Text accessibilityRole="header" style={[styles.title, heading]}>
             {title}
           </Text>
         ) : (
@@ -64,7 +66,12 @@ const styles = StyleSheet.create({
   start: { flex: 1 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  title: { color: tokens.colors.text, fontSize: 25, fontWeight: '600' },
+  title: {
+    color: tokens.colors.text,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '600',
+  },
   settings: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,

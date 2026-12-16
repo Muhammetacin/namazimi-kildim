@@ -239,8 +239,10 @@ Not covered by any job:
 | NK-095 | Namaz vakitleri, Genel, Bildirimler and Veri save at once without "Tamam"; "Tüm verileri sil" at the bottom of Veri with its 5-second confirmation; onboarding unchanged                                                             | Jest (`tests/settings-screens.test.tsx`, `tests/reminders.test.tsx`)                               |
 | NK-096 | Ayarlar → Bildirimler shows the plain screen title; bell and heading only in onboarding; web notice kept                                                                                                                             | Jest, Playwright screenshots                                                                       |
 | NK-098 | Heatmap legend: six 20 pt squares with the digits 0–5 inside, AA contrast on every step (`heat4` one step darker than v1.3), one screen-reader description                                                                           | Jest (`tests/heat-legend.test.tsx`, `tests/palette.test.ts`)                                       |
+| NK-099 | Headings in El Messiri (Latin languages) and Amiri (Arabic, loaded only in Arabic), body in the system font; system font until loaded; every screen still fits; start JS within budget (fonts are separate assets)                   | Jest (`tests/fonts.test.ts`), Playwright `e2e/fit.spec.ts`, `pnpm check:budget`                    |
 | NK-097 | Takip: current streak (unfinished today keeps it; past periods show the longest streak), share per prayer, comparison with the previous week/month/year; no "missed" figure; fits from 320 × 568 (bars and rule hidden below 600 pt) | Jest (`tests/statistics.test.ts`, `tests/tracking-screens.test.tsx`), Playwright `e2e/fit.spec.ts` |
 
 Not covered by any job:
 
 - NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.
+- NK-099: heading fonts with very large system text sizes (Dynamic Type / font scale) on a phone. Owner device test.

@@ -3,6 +3,7 @@ import { AppTabs } from '../src/components/AppTabs';
 import { RotateNotice } from '../src/components/RotateNotice';
 import { UpdateBanner } from '../src/components/UpdateBanner';
 import { AppProviders } from '../src/services/app-providers';
+import { HeadingFontProvider } from '../src/services/fonts';
 import { registerServiceWorker } from '../src/services/pwa';
 
 export default function RootLayout() {
@@ -10,9 +11,12 @@ export default function RootLayout() {
   useEffect(() => registerServiceWorker(), []);
   return (
     <AppProviders>
-      <AppTabs />
-      <UpdateBanner />
-      <RotateNotice />
+      {/* Brand font for headings: El Messiri, Amiri in Arabic (NK-099). */}
+      <HeadingFontProvider>
+        <AppTabs />
+        <UpdateBanner />
+        <RotateNotice />
+      </HeadingFontProvider>
     </AppProviders>
   );
 }

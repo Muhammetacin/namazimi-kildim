@@ -20,6 +20,7 @@ import { SvgIcon } from './SvgIcon';
 import { TextButton } from './TextButton';
 import { Toggle } from './Toggle';
 import { TrackingSquare } from './TrackingSquare';
+import { useHeadingFont } from '../services/fonts';
 
 type Ready = Extract<AppState, { status: 'ready' }>;
 
@@ -37,6 +38,7 @@ type Props = {
  * system permission and scheduling are Epic 08 (NK-052).
  */
 export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const { compact } = useFit();
   const narrow = useWindowDimensions().width < NARROW_WIDTH;
@@ -66,7 +68,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
       )}
       {mode === 'onboarding' && (
         <View style={styles.centre}>
-          <Text accessibilityRole="header" style={styles.heading}>
+          <Text accessibilityRole="header" style={[styles.heading, heading]}>
             {t('notifications.heading')}
           </Text>
           {!compact && (
@@ -196,6 +198,7 @@ const styles = StyleSheet.create({
   heading: {
     color: tokens.colors.text,
     fontSize: 25,
+    lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },

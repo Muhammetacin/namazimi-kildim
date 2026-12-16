@@ -29,6 +29,7 @@ import { FitList, useFit } from './fit';
 import { OnboardingSteps } from './OnboardingSteps';
 import { OptionCard } from './OptionCard';
 import { SvgIcon } from './SvgIcon';
+import { useHeadingFont } from '../services/fonts';
 
 type Ready = Extract<AppState, { status: 'ready' }>;
 
@@ -65,6 +66,7 @@ export function LocationPicker({
   position,
   onDone,
 }: Props) {
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const { compact } = useFit();
   const { settings } = app;
@@ -170,7 +172,7 @@ export function LocationPicker({
         </View>
       )}
       <View style={styles.centre}>
-        <Text accessibilityRole="header" style={styles.heading}>
+        <Text accessibilityRole="header" style={[styles.heading, heading]}>
           {t('location.heading')}
         </Text>
         <Text style={styles.muted}>{t('location.subtitle')}</Text>
@@ -275,6 +277,7 @@ const styles = StyleSheet.create({
   heading: {
     color: tokens.colors.text,
     fontSize: 25,
+    lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },

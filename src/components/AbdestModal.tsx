@@ -8,6 +8,7 @@ import { FitBox, useFit } from './fit';
 import { ABDEST_PANEL_ASPECT, ABDEST_STEPS, AbdestScene } from './AbdestScenes';
 import { ArrowButton } from './ArrowButton';
 import { SvgIcon } from './SvgIcon';
+import { useHeadingFont } from '../services/fonts';
 
 /**
  * "Abdest alıyorum" (owner decisions 2026-12-01 and 2026-12-16, NK-080): a
@@ -29,6 +30,7 @@ export function AbdestModal({
   visible: boolean;
   onClose: () => void;
 }) {
+  const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const { gap, compact } = useFit();
   const [index, setIndex] = useState(0);
@@ -60,7 +62,7 @@ export function AbdestModal({
             </Pressable>
           </View>
           <View style={styles.centre}>
-            <Text accessibilityRole="header" style={styles.title}>
+            <Text accessibilityRole="header" style={[styles.title, heading]}>
               {t('abdest.title')}
             </Text>
             {/* Subtitle: Rabbi yessir as real text, read as Arabic. */}
@@ -155,6 +157,7 @@ const styles = StyleSheet.create({
   title: {
     color: tokens.colors.primary,
     fontSize: 24,
+    lineHeight: 30,
     fontWeight: '700',
     textAlign: 'center',
   },

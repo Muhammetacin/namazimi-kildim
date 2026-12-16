@@ -29,6 +29,7 @@ import { useNow } from '../src/services/clock';
 import { prayerFeedback } from '../src/services/feedback';
 import { diagnoseRequested } from '../src/services/diagnose-launch';
 import { tokens } from '../src/theme/tokens';
+import { useHeadingFont } from '../src/services/fonts';
 
 export default function Home() {
   const app = useApp();
@@ -47,6 +48,7 @@ export default function Home() {
 }
 
 function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
+  const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const now = useNow();
   const { compact } = useFit();
@@ -102,7 +104,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           {/* Equal side slots keep the title centred. */}
           <View style={styles.side} />
           <View style={[styles.centre, styles.titleText]}>
-            <Text accessibilityRole="header" style={styles.title}>
+            <Text accessibilityRole="header" style={[styles.title, heading]}>
               {text.title}
             </Text>
             <Text style={styles.muted}>{text.detail}</Text>
@@ -198,6 +200,7 @@ const styles = StyleSheet.create({
   title: {
     color: tokens.colors.primary,
     fontSize: 25,
+    lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
