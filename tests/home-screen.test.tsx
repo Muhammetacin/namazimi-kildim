@@ -319,3 +319,27 @@ test('"Abdestimi aldım" closes the window and records nothing (NK-082)', async 
   ).toBe(before);
   expect(home().getByText('0/5')).toBeTruthy();
 });
+
+test('abdest steps: eight panels in order with ‹ › (NK-083)', async () => {
+  const { home } = app('2026-11-28T12:00:00Z');
+  await ready();
+  fireEvent.press(home().getByRole('button', { name: 'Abdest rehberi' }));
+  expect(screen.getByTestId('abdest-scene-intention')).toBeTruthy();
+  expect(screen.getByText(/^1\/8 · Niyet ve besmele$/)).toBeTruthy();
+  const previous = screen.getByRole('button', { name: 'Önceki adım' });
+  const next = screen.getByRole('button', { name: 'Sonraki adım' });
+  expect(previous.props.accessibilityState.disabled).toBe(true);
+  for (let i = 0; i < 7; i++) fireEvent.press(next);
+  expect(screen.getByTestId('abdest-scene-feet')).toBeTruthy();
+  expect(screen.getByText(/^8\/8 · Ayaklar$/)).toBeTruthy();
+  expect(
+    screen.getByRole('button', { name: 'Sonraki adım' }).props
+      .accessibilityState.disabled,
+  ).toBe(true);
+  fireEvent.press(screen.getByRole('button', { name: 'Önceki adım' }));
+  expect(screen.getByTestId('abdest-scene-head')).toBeTruthy();
+  // Reopening starts again at the first step.
+  fireEvent.press(screen.getByRole('button', { name: 'Kapat' }));
+  fireEvent.press(home().getByRole('button', { name: 'Abdest rehberi' }));
+  expect(screen.getByTestId('abdest-scene-intention')).toBeTruthy();
+});

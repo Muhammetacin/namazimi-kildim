@@ -29,3 +29,31 @@ help, not a tracker: it keeps no record and has no counter.
 The turquoise button at the bottom of the window (white on `#0E7C86`,
 4.9 : 1) closes it. Owner decision 2026-12-16: there is **no abdest counter**
 and nothing is stored, so there is nothing to back up, delete or undo.
+
+## Steps (NK-083)
+
+Eight comic panels drawn for the owner (2026-12-02, 3 : 4, `assets/abdest/`),
+shown one at a time with ‹ › (in Arabic the arrows follow the reading
+direction). Each panel has a short caption in 8 languages; the drawings are
+decorative and hidden from screen readers, the caption is announced.
+
+| #   | Step             | Diyanet description                                         |
+| --- | ---------------- | ----------------------------------------------------------- |
+| 1   | Niyet ve besmele | Intention, Eûzü-Besmele                                     |
+| 2   | Eller            | Hands to the wrists, three times, between the fingers       |
+| 3   | Ağız             | Water into the mouth with the right hand, three times       |
+| 4   | Burun            | Water into the nose with the right hand, three times        |
+| 5   | Yüz              | Face from hairline to chin and ears, three times            |
+| 6   | Kollar           | Right, then left arm with the elbow, three times            |
+| 7   | Baş ve kulaklar  | Wiping (mesh) at least a quarter of the head, then the ears |
+| 8   | Ayaklar          | Right, then left foot with the heel, three times            |
+
+- Source: Diyanet İşleri Başkanlığı, "Abdest nasıl alınır" (Diyanet's
+  step-by-step description, also republished with video in the Turkish
+  press, e.g. Milliyet "Diyanet adım adım abdest alınışı").
+- Wiping the neck (boyun meshi) is a recommended act (adab) in the Hanafi
+  school and not part of abdest in the other schools; the owner's panel 7
+  shows head and ears only, so the neck is not shown. Open point for the
+  owner if it should be added to the caption.
+- The figures are the owner's own drawings (approved 2026-12-02); they
+  replace the earlier line-icon sketches.
