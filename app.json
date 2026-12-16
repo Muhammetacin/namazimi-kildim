@@ -21,9 +21,7 @@
       [
         "expo-notifications",
         {
-          "sounds": [
-            "./assets/sounds/chime.wav"
-          ],
+          "sounds": ["./assets/sounds/chime.wav"],
           "color": "#086347",
           "icon": "./assets/images/adaptive-monochrome.png"
         }
