@@ -3,7 +3,10 @@ import {
   activePrayerText,
   clockTime,
   kildimButtonState,
+  nextPrayer,
 } from '../src/components/home-text';
+import { localDate, type LocalDate } from '../src/domain/local-date';
+import type { DayPrayerTimes } from '../src/domain/prayer-times';
 import { DEFAULT_SETTINGS } from '../src/domain/settings';
 import {
   formatDialDate,
@@ -11,7 +14,6 @@ import {
   formatLongDate,
   remainingMinutes,
 } from '../src/i18n/format';
-import { localDate } from '../src/domain/local-date';
 import { testI18n } from './support/i18n';
 
 const t = testI18n.t;
@@ -93,4 +95,45 @@ test('12/24-hour clock as in the prototype', () => {
   const evening = new Date('2026-11-28T17:30:00Z');
   expect(clockTime(evening, 'Europe/Brussels', '24h', 'tr')).toBe('18:30');
   expect(clockTime(evening, 'Europe/Brussels', '12h', 'tr')).toBe('6:30 PM');
+});
+
+describe('nextPrayer (NK-088)', () => {
+  const at = (date: string, time: string) => new Date(`${date}T${time}:00Z`);
+  const day = (date: LocalDate): DayPrayerTimes => ({
+    date,
+    fajr: at(date, '05:00'),
+    sunrise: at(date, '07:00'),
+    dhuhr: at(date, '11:30'),
+    asr: at(date, '13:40'),
+    maghrib: at(date, '15:50'),
+    isha: at(date, '17:30'),
+  });
+  const today = localDate('2026-12-16');
+
+  test('the next prayer start; Güneş is skipped', () => {
+    expect(nextPrayer(day, today, at(today, '06:00'))).toEqual({
+      prayer: 'dhuhr',
+      at: at(today, '11:30'),
+    });
+  });
+
+  test('after Yatsı: tomorrow’s Sabah', () => {
+    expect(nextPrayer(day, today, at(today, '20:00'))).toEqual({
+      prayer: 'fajr',
+      at: at('2026-12-17', '05:00'),
+    });
+  });
+
+  test('no known times: null', () => {
+    const none = (date: LocalDate): DayPrayerTimes => ({
+      date,
+      fajr: null,
+      sunrise: null,
+      dhuhr: null,
+      asr: null,
+      maghrib: null,
+      isha: null,
+    });
+    expect(nextPrayer(none, today, at(today, '06:00'))).toBeNull();
+  });
 });

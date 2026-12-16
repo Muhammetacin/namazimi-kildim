@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { useLayoutRtl } from './direction';
 import { SvgIcon } from './SvgIcon';
 
@@ -18,6 +19,8 @@ export function ArrowButton({
   onPress: () => void;
   disabled?: boolean;
 }) {
+  const styles = useStyles();
+  const colors = useColors();
   const rtl = useLayoutRtl();
   // The chevron icon points right; previous points left in LTR.
   const mirrored = (direction === 'previous') !== rtl;
@@ -32,13 +35,13 @@ export function ArrowButton({
       style={[styles.arrow, disabled && styles.disabled]}
     >
       <View style={mirrored ? styles.mirror : undefined}>
-        <SvgIcon name="chevron" size={24} color={tokens.colors.text} />
+        <SvgIcon name="chevron" size={24} color={colors.text} />
       </View>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   arrow: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
@@ -47,4 +50,4 @@ const styles = StyleSheet.create({
   },
   disabled: { opacity: 0.3 },
   mirror: { transform: [{ scaleX: -1 }] },
-});
+}));

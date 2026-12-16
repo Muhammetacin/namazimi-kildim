@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { Chevron } from './Chevron';
 
 type Props = {
@@ -24,6 +25,7 @@ export function OptionCard({
   disabled = false,
   testID,
 }: Props) {
+  const styles = useStyles();
   const radio = selected !== undefined;
   return (
     <Pressable
@@ -64,45 +66,45 @@ export function OptionCard({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   card: {
     minHeight: tokens.touchTarget,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     borderWidth: 1,
-    borderColor: tokens.colors.border,
+    borderColor: c.border,
     borderRadius: 14,
     paddingVertical: 13,
     paddingHorizontal: 14,
-    backgroundColor: tokens.colors.card,
+    backgroundColor: c.card,
   },
   action: {
-    borderColor: tokens.colors.inputBorder,
-    backgroundColor: tokens.colors.activeRow,
+    borderColor: c.inputBorder,
+    backgroundColor: c.activeRow,
   },
   selected: {
-    borderColor: tokens.colors.cityActiveBorder,
-    backgroundColor: tokens.colors.activeRow,
+    borderColor: c.cityActiveBorder,
+    backgroundColor: c.activeRow,
   },
   disabled: { opacity: 0.6 },
   text: { flex: 1, gap: 2 },
-  title: { color: tokens.colors.text, fontSize: 15, fontWeight: '600' },
-  detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
+  title: { color: c.text, fontSize: 15, fontWeight: '600' },
+  detail: { color: c.muted, fontSize: tokens.typography.small },
   radio: {
     width: 22,
     height: 22,
     borderRadius: 11,
     borderWidth: 1.5,
-    borderColor: tokens.colors.stepBorder,
+    borderColor: c.stepBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  radioOn: { borderColor: tokens.colors.primary },
+  radioOn: { borderColor: c.primary },
   dot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: tokens.colors.primary,
+    backgroundColor: c.primary,
   },
-});
+}));

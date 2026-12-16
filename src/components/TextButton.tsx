@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 /** Muted secondary action ("Şimdilik atla"). */
 export function TextButton({
@@ -9,6 +10,7 @@ export function TextButton({
   label: string;
   onPress: () => void;
 }) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -20,11 +22,11 @@ export function TextButton({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   button: {
     minHeight: tokens.touchTarget,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  label: { color: tokens.colors.muted, fontSize: 15 },
-});
+  label: { color: c.muted, fontSize: 15 },
+}));

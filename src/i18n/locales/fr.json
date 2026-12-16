@@ -64,7 +64,10 @@
     "markPrayed": "✓ Prière faite",
     "marked": "✓ Alhamdoulillah, prière faite",
     "notYet": "Pas encore l'heure de la prière",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Prochaine : {{prayer}} {{time}}",
+    "trackerHint": "Touchez un cercle pour cocher une prière déjà accomplie",
+    "trackerHintClose": "Ferme le conseil"
   },
   "times": {
     "title": "Horaires de prière",
@@ -118,8 +121,6 @@
     "hint": "Touche un jour pour voir les détails.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Échelle de couleurs : de 0 à 5 prières",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}} : {{prayed}} prières enregistrées, {{complete}} jours avec les cinq prières. Touche le nom d'un mois pour voir ses jours.",
     "openMonth": "Ouvrir {{month}}",
     "previous": {
@@ -131,6 +132,20 @@
       "week": "Semaine suivante",
       "month": "Mois suivant",
       "year": "Année suivante"
+    },
+    "percent": "{{value}} %",
+    "stats": {
+      "prayed": "Accomplies",
+      "complete": "Jours 5/5",
+      "streak": "Série",
+      "longest": "Plus longue série",
+      "streakLabel": "{{label}}, jours de suite avec les cinq prières",
+      "byPrayer": "Accomplies par prière"
+    },
+    "compare": {
+      "week": "Accomplies {{now}} · semaine précédente {{before}}",
+      "month": "Accomplies {{now}} · mois précédent {{before}}",
+      "year": "Accomplies {{now}} · année précédente {{before}}"
     }
   },
   "settings": {
@@ -167,6 +182,12 @@
       "24h": "24 heures",
       "12h": "12 heures"
     },
+    "theme": "Apparence",
+    "themes": {
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
     "selectHint": "Ouvre les options",
     "restartForDirection": "Le sens d'écriture change à la prochaine ouverture de l'app.",
     "privacy": "Tes prières enregistrées sont personnelles. Aucun compte requis ; tes données restent uniquement sur cet appareil.",
@@ -185,7 +206,12 @@
       "failed": "L'import n'a pas pu être terminé. Les enregistrements déjà ajoutés sont conservés ; tu peux réessayer."
     },
     "version": "Version {{version}}",
-    "privacyPolicy": "Politique de confidentialité"
+    "privacyPolicy": "Politique de confidentialité",
+    "groups": {
+      "prayer": "Prière",
+      "app": "Application",
+      "data": "Données"
+    }
   },
   "onboarding": {
     "steps": {
@@ -364,5 +390,9 @@
         "text": "Laver le pied droit puis le gauche, cheville comprise, trois fois, entre les orteils aussi."
       }
     }
+  },
+  "widget": {
+    "next": "Prochaine",
+    "open": "Ouvrir l’app"
   }
 }

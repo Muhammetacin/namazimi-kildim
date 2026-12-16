@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   createExport,
@@ -14,6 +14,7 @@ import { BackHeader } from '../../src/components/BackHeader';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
 import { Spacer } from '../../src/components/fit';
+import { ResetData } from '../../src/components/ResetData';
 import { Screen } from '../../src/components/Screen';
 import { LinkRow } from '../../src/components/SettingsParts';
 import { TextButton } from '../../src/components/TextButton';
@@ -22,8 +23,12 @@ import { useClock } from '../../src/services/clock';
 import { fileTransfer } from '../../src/services/file-transfer';
 import { privacyPolicyUrl } from '../../src/services/links';
 import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 
-/** Ayarlar → Veri ve gizlilik: privacy, export and import (NK-051, NK-068). */
+/**
+ * Ayarlar → Veri ve gizlilik: privacy, export and import (NK-051, NK-068)
+ * and "Tüm verileri sil" at the bottom (NK-095).
+ */
 export default function SettingsData() {
   const app = useApp();
   const { t } = useTranslation();
@@ -42,6 +47,7 @@ type Ready = Extract<AppState, { status: 'ready' }>;
 type Notice = { text: string; alert?: boolean } | null;
 
 function DataBody({ app }: { app: Ready }) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const router = useRouter();
   const clock = useClock();
@@ -51,8 +57,6 @@ function DataBody({ app }: { app: Ready }) {
     { ok: true }
   > | null>(null);
   const [busy, setBusy] = useState(false);
-  const back = () =>
-    router.canGoBack() ? router.back() : router.replace('/ayarlar');
 
   async function exportAll() {
     setNotice(null);
@@ -160,20 +164,29 @@ function DataBody({ app }: { app: Ready }) {
         </Text>
       )}
       <Spacer />
-      {!pending && <Button label={t('location.done')} onPress={back} />}
+      {/* At the bottom, away from other actions; 5-second confirmation,
+          then onboarding (NK-095). */}
+      {!pending && (
+        <ResetData
+          onReset={async () => {
+            await app.resetAll();
+            router.replace('/onboarding');
+          }}
+        />
+      )}
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  muted: { color: tokens.colors.muted, fontSize: 13 },
-  text: { color: tokens.colors.text, fontSize: 14 },
+const useStyles = makeStyles((c) => ({
+  muted: { color: c.muted, fontSize: 13 },
+  text: { color: c.text, fontSize: 14 },
   confirm: {
     gap: tokens.spacing.sm,
     padding: tokens.spacing.md,
     borderRadius: tokens.radius.card,
-    backgroundColor: tokens.colors.card,
+    backgroundColor: c.card,
     borderWidth: 1,
-    borderColor: tokens.colors.border,
+    borderColor: c.border,
   },
-});
+}));

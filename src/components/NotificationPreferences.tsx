@@ -1,4 +1,4 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { PRAYERS } from '../domain/prayer';
 import {
@@ -8,6 +8,7 @@ import {
 } from '../domain/settings';
 import type { AppState } from '../services/app-context';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { BackHeader } from './BackHeader';
 import { Button } from './Button';
 import { OnboardingSteps } from './OnboardingSteps';
@@ -20,13 +21,15 @@ import { SvgIcon } from './SvgIcon';
 import { TextButton } from './TextButton';
 import { Toggle } from './Toggle';
 import { TrackingSquare } from './TrackingSquare';
+import { useHeadingFont } from '../services/fonts';
 
 type Ready = Extract<AppState, { status: 'ready' }>;
 
 type Props = {
   app: Ready;
   mode: 'onboarding' | 'settings';
-  onDone: () => void;
+  /** Onboarding only: "Hazırım". */
+  onDone?: () => void;
   /** Onboarding only: "Şimdilik atla". */
   onSkip?: () => void;
 };
@@ -36,6 +39,9 @@ type Props = {
  * system permission and scheduling are Epic 08 (NK-052).
  */
 export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const { compact } = useFit();
   const narrow = useWindowDimensions().width < NARROW_WIDTH;
@@ -56,15 +62,16 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
       ) : (
         <OnboardingSteps current={2} />
       )}
-      {!compact && (
+      {/* Big bell and heading only in onboarding; Ayarlar has the plain
+          screen title (NK-096). */}
+      {!compact && mode === 'onboarding' && (
         <View style={styles.icon}>
-          <SvgIcon name="bell" size={56} color={tokens.colors.primary} />
+          <SvgIcon name="bell" size={56} color={colors.primary} />
         </View>
       )}
-      {/* From Ayarlar the back header already names the screen. */}
-      {!(compact && mode === 'settings') && (
+      {mode === 'onboarding' && (
         <View style={styles.centre}>
-          <Text accessibilityRole="header" style={styles.heading}>
+          <Text accessibilityRole="header" style={[styles.heading, heading]}>
             {t('notifications.heading')}
           </Text>
           {!compact && (
@@ -104,6 +111,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
                   {t(`prayers.${prayer}`)}
                 </Text>
                 <TrackingSquare
+                  feedback={false}
                   label={t('notifications.prayer', {
                     prayer: t(`prayers.${prayer}`),
                   })}
@@ -170,38 +178,37 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
           </SettingRow>
         </>
       )}
-      <Spacer />
-      {mode === 'onboarding' ? (
+      {/* From Ayarlar every change is saved at once and the back arrow
+          returns: no "Tamam" (NK-095). */}
+      {mode === 'onboarding' && (
         // "Şimdilik atla" above the green "Hazırım", stacked on every
         // screen (owner decision 2026-12-01).
         <>
+          <Spacer />
           {onSkip && (
             <TextButton label={t('onboarding.skip')} onPress={onSkip} />
           )}
-          <Button label={t('onboarding.ready')} onPress={onDone} />
+          <Button label={t('onboarding.ready')} onPress={() => onDone?.()} />
         </>
-      ) : (
-        // From Ayarlar on short windows the back arrow is enough: the
-        // Android permission rows need the room.
-        !compact && <Button label={t('notifications.done')} onPress={onDone} />
       )}
     </>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   icon: { alignItems: 'center', marginTop: tokens.spacing.sm },
   centre: { alignItems: 'center', gap: 6 },
   heading: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 25,
+    lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
-  muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
+  muted: { color: c.muted, fontSize: 14, textAlign: 'center' },
   five: { flexDirection: 'row' },
   pair: { flexDirection: 'row', gap: tokens.spacing.sm },
   half: { flex: 1 },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: tokens.colors.text, fontSize: 11 },
-});
+  label: { color: c.text, fontSize: 11 },
+}));

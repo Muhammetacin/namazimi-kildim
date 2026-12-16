@@ -9,6 +9,7 @@ import { Platform } from 'react-native';
 import Home from '../app/index';
 import OnboardingNotifications from '../app/onboarding/bildirimler';
 import SettingsNotifications from '../app/ayarlar/bildirimler';
+import SettingsData from '../app/ayarlar/veri';
 import SettingsGeneral from '../app/ayarlar/genel';
 import {
   syncReminders,
@@ -171,7 +172,7 @@ describe('RemindersProvider', () => {
 
   test('after "Tüm verileri sil" no reminder stays scheduled', async () => {
     const env = setup();
-    renderApp(env, <SettingsGeneral />);
+    renderApp(env, <SettingsData />);
     await waitFor(() =>
       expect(env.fake.state.pending.length).toBeGreaterThan(0),
     );

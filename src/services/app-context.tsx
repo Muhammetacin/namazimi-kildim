@@ -17,7 +17,8 @@ import {
 import type { PrayerRecordRepository } from '../application/prayer-record-repository';
 import { createPrayerTracking } from '../application/prayer-tracking';
 import type { LocalDate } from '../domain/local-date';
-import { countByDate } from '../domain/statistics';
+import type { PrayerId } from '../domain/prayer';
+import { prayersByDate } from '../domain/statistics';
 import type { Settings } from '../domain/settings';
 import { isLanguage } from '../i18n';
 import { useClock } from './clock';
@@ -40,6 +41,9 @@ export type AppState =
       /** First-launch onboarding finished (NK-050). */
       onboarded: boolean;
       completeOnboarding(): Promise<void>;
+      /** Show the one-time "tap a circle" tip on Saat (NK-089). */
+      trackerHint: boolean;
+      dismissTrackerHint(): void;
       /**
        * Deletes every record and the settings, and starts onboarding again
        * ("Tüm verileri sil", owner decision 2026-11-30).
@@ -63,6 +67,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
+  const [trackerHint, setTrackerHint] = useState(false);
   const settingsRef = useRef<Settings | null>(null);
   settingsRef.current = settings;
 
@@ -72,7 +77,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!services) return;
     let active = true;
     services.onboarding.get().then(
-      (state) => active && setOnboarded(state.completed),
+      (state) => {
+        if (!active) return;
+        setOnboarded(state.completed);
+        setTrackerHint(!state.trackerHintSeen);
+      },
       () => active && setOnboarded(false),
     );
     services.settings.load().then(
@@ -146,6 +155,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setOnboarded(true);
   }, [services]);
 
+  const dismissTrackerHint = useCallback(() => {
+    setTrackerHint(false);
+    void services?.onboarding.dismissTrackerHint().catch(() => undefined);
+  }, [services]);
+
   const resetAll = useCallback(async () => {
     if (!services || !records) return;
     await services.storage.clearAll();
@@ -156,6 +170,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       isLanguage(i18n.language) ? { ...fresh, language: i18n.language } : fresh,
     );
     setOnboarded(false);
+    setTrackerHint(true);
   }, [services, records, i18n]);
 
   const value: AppState =
@@ -169,6 +184,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           services,
           onboarded,
           completeOnboarding,
+          trackerHint,
+          dismissTrackerHint,
           resetAll,
           reloadSettings,
           updateSettings,
@@ -201,13 +218,14 @@ export function useDayRecords(
 export type RangeCounts = {
   status: 'loading' | 'ready' | 'error';
   counts: ReadonlyMap<LocalDate, number>;
+  /** Which prayers were recorded per day (per-prayer statistics, NK-097). */
+  prayers: ReadonlyMap<LocalDate, ReadonlySet<PrayerId>>;
 };
 
 /**
  * Recorded prayers per day in an inclusive range. The range is read once from
- * storage; days the shared records store knows (every day edited anywhere in
- * the app) override it, so edits show up immediately — also the optimistic
- * state and its revert (NK-042).
+ * storage; days the records store already knows (marked or undone in this
+ * session) override it, so the heatmap follows Kıldım and Geri al at once.
  */
 export function useRangeCounts(
   repository: PrayerRecordRepository,
@@ -215,20 +233,20 @@ export function useRangeCounts(
   from: LocalDate,
   to: LocalDate,
 ): RangeCounts {
-  const [base, setBase] = useState<RangeCounts>({
-    status: 'loading',
-    counts: new Map(),
-  });
+  const [base, setBase] = useState<{
+    status: RangeCounts['status'];
+    prayers: ReadonlyMap<LocalDate, ReadonlySet<PrayerId>>;
+  }>({ status: 'loading', prayers: new Map() });
   const version = useSyncExternalStore(store.subscribe, () => store.version());
   const epoch = store.epoch();
 
   useEffect(() => {
     let active = true;
-    setBase({ status: 'loading', counts: new Map() });
+    setBase({ status: 'loading', prayers: new Map() });
     repository.range(from, to).then(
       (records) =>
-        active && setBase({ status: 'ready', counts: countByDate(records) }),
-      () => active && setBase({ status: 'error', counts: new Map() }),
+        active && setBase({ status: 'ready', prayers: prayersByDate(records) }),
+      () => active && setBase({ status: 'error', prayers: new Map() }),
     );
     return () => {
       active = false;
@@ -236,13 +254,16 @@ export function useRangeCounts(
   }, [repository, from, to, epoch]);
 
   return useMemo(() => {
-    const counts = new Map(base.counts);
+    const prayers = new Map(base.prayers);
     for (const [date, day] of store.known()) {
       if (date < from || date > to || day.status !== 'ready') continue;
-      if (day.prayers.size) counts.set(date, day.prayers.size);
-      else counts.delete(date);
+      if (day.prayers.size) prayers.set(date, day.prayers);
+      else prayers.delete(date);
     }
-    return { status: base.status, counts };
+    const counts = new Map(
+      [...prayers].map(([date, set]) => [date, set.size] as const),
+    );
+    return { status: base.status, counts, prayers };
     // `version` changes whenever the store does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, store, from, to, version]);

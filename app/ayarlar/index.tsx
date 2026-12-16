@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { applyDeviceLocation } from '../../src/application/location';
 import { BackHeader } from '../../src/components/BackHeader';
@@ -8,7 +8,11 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { Spacer } from '../../src/components/fit';
 import { LANGUAGE_OPTIONS } from '../../src/components/languages';
 import { Screen } from '../../src/components/Screen';
-import { LinkRow, SettingRow } from '../../src/components/SettingsParts';
+import {
+  LinkRow,
+  SectionHeading,
+  SettingRow,
+} from '../../src/components/SettingsParts';
 import {
   asrSchoolLabel,
   methodLabel,
@@ -17,7 +21,8 @@ import { Toggle } from '../../src/components/Toggle';
 import { useApp, type AppState } from '../../src/services/app-context';
 import { appVersion } from '../../src/services/app-version';
 import { cityCatalog, deviceLocation } from '../../src/services/cities';
-import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
+import { useHeadingFont } from '../../src/services/fonts';
 
 /**
  * Ayarlar (NK-048): a short menu of groups, each its own screen, so every
@@ -40,6 +45,8 @@ export default function SettingsScreen() {
 type Ready = Extract<AppState, { status: 'ready' }>;
 
 function SettingsMenu({ app }: { app: Ready }) {
+  const styles = useStyles();
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const router = useRouter();
   const { settings } = app;
@@ -84,12 +91,15 @@ function SettingsMenu({ app }: { app: Ready }) {
   return (
     <Screen>
       <BackHeader title={t('settings.title')} fallback="/" />
+      {/* Groups with small icons, so the menu scans quickly (NK-094). */}
+      <SectionHeading>{t('settings.groups.prayer')}</SectionHeading>
       <LinkRow
+        icon="pin"
         label={t('settings.sections.location')}
         detail={settings.location.name}
         onPress={() => router.push('/ayarlar/konum')}
       />
-      <SettingRow label={t('settings.autoLocation')}>
+      <SettingRow icon="locate" label={t('settings.autoLocation')}>
         <Toggle
           label={t('settings.autoLocation')}
           value={settings.autoLocation}
@@ -103,6 +113,7 @@ function SettingsMenu({ app }: { app: Ready }) {
         </Text>
       )}
       <LinkRow
+        icon="clock"
         label={t('settings.sections.times')}
         detail={`${methodLabel(t, settings.method)} · ${asrSchoolLabel(
           t,
@@ -110,7 +121,9 @@ function SettingsMenu({ app }: { app: Ready }) {
         )}`}
         onPress={() => router.push('/ayarlar/vakitler')}
       />
+      <SectionHeading>{t('settings.groups.app')}</SectionHeading>
       <LinkRow
+        icon="bell"
         label={t('settings.sections.notifications')}
         detail={t(
           settings.notifications.enabled ? 'settings.on' : 'settings.off',
@@ -118,18 +131,21 @@ function SettingsMenu({ app }: { app: Ready }) {
         onPress={() => router.push('/ayarlar/bildirimler')}
       />
       <LinkRow
+        icon="sliders"
         label={t('settings.sections.general')}
         detail={`${language} · ${t(`settings.formats.${settings.timeFormat}`)}`}
         onPress={() => router.push('/ayarlar/genel')}
       />
+      <SectionHeading>{t('settings.groups.data')}</SectionHeading>
       <LinkRow
+        icon="shield"
         label={t('settings.sections.data')}
         detail={t('settings.privacyPolicy')}
         onPress={() => router.push('/ayarlar/veri')}
       />
       <Spacer />
       <View style={styles.footer}>
-        <Text style={styles.brand}>{t('app.name')}</Text>
+        <Text style={[styles.brand, heading]}>{t('app.name')}</Text>
         <Text style={styles.muted}>
           {t('settings.version', { version: appVersion() })}
         </Text>
@@ -138,9 +154,14 @@ function SettingsMenu({ app }: { app: Ready }) {
   );
 }
 
-const styles = StyleSheet.create({
-  muted: { color: tokens.colors.muted, fontSize: 13 },
-  text: { color: tokens.colors.text, fontSize: 14 },
+const useStyles = makeStyles((c) => ({
+  muted: { color: c.muted, fontSize: 13 },
+  text: { color: c.text, fontSize: 14 },
   footer: { alignItems: 'center', gap: 2 },
-  brand: { color: tokens.colors.primary, fontSize: 15, fontWeight: '700' },
-});
+  brand: {
+    color: c.primary,
+    fontSize: 15,
+    lineHeight: 19,
+    fontWeight: '700',
+  },
+}));

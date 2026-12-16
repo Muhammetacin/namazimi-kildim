@@ -41,7 +41,11 @@ export function isStorageError(error: unknown): error is StorageError {
   return error instanceof StorageError;
 }
 
-export type OnboardingState = { readonly completed: boolean };
+export type OnboardingState = {
+  readonly completed: boolean;
+  /** The one-time "tap a circle" tip on Saat was closed (NK-089). */
+  readonly trackerHintSeen?: boolean;
+};
 
 export type PutRecordResult = 'created' | 'exists';
 

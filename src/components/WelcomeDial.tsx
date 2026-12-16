@@ -1,5 +1,5 @@
 import Svg, { Circle, Line, Path } from 'react-native-svg';
-import { tokens } from '../theme/tokens';
+import { useColors } from '../theme/theme';
 
 const CX = 170;
 const CY = 153;
@@ -19,7 +19,7 @@ export function WelcomeDial({
   label: string;
   width: number;
 }) {
-  const c = tokens.colors;
+  const c = useColors();
   return (
     <Svg
       viewBox="0 0 340 310"

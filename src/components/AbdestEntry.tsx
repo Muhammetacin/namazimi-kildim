@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { AbdestModal } from './AbdestModal';
 import { SvgIcon } from './SvgIcon';
 
@@ -11,6 +12,8 @@ import { SvgIcon } from './SvgIcon';
  * next to the settings icon. Kıldım stays the only primary button.
  */
 export function AbdestEntry() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   return (
@@ -23,18 +26,18 @@ export function AbdestEntry() {
         hitSlop={4}
         testID="abdest-open"
       >
-        <SvgIcon name="drop" size={24} color={tokens.colors.water} />
+        <SvgIcon name="drop" size={24} color={colors.water} />
       </Pressable>
       <AbdestModal visible={open} onClose={() => setOpen(false)} />
     </>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   button: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ArrowButton } from './ArrowButton';
 import type { LocalDate } from '../domain/local-date';
 import { formatLongDate, formatWeekday } from '../i18n/format';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 type Props = {
   date: LocalDate;
@@ -25,6 +26,7 @@ export function DateNavigator({
   canNext = true,
   large = false,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const arrow = (days: -1 | 1) => (
     <ArrowButton
@@ -50,7 +52,7 @@ export function DateNavigator({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -58,6 +60,6 @@ const styles = StyleSheet.create({
   },
   large: { fontSize: 19 },
   centre: { alignItems: 'center', flex: 1 },
-  date: { color: tokens.colors.text, fontSize: 14, fontWeight: '600' },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-});
+  date: { color: c.text, fontSize: 14, fontWeight: '600' },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
+}));

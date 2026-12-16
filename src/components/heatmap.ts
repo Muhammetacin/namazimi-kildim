@@ -7,26 +7,21 @@ import {
   weekdayIndex,
   type LocalDate,
 } from '../domain/local-date';
-import { tokens } from '../theme/tokens';
+import type { Palette } from '../theme/palette';
 
 export type PeriodKind = 'week' | 'month' | 'year';
 
-const c = tokens.colors;
-export const HEAT_SCALE = [
-  c.heat0,
-  c.heat1,
-  c.heat2,
-  c.heat3,
-  c.heat4,
-  c.heat5,
-] as const;
+/** The six heat colours, light to dark, of a palette (NK-091). */
+export function heatScale(c: Palette): readonly string[] {
+  return [c.heat0, c.heat1, c.heat2, c.heat3, c.heat4, c.heat5];
+}
 
-export function heatColor(count: number): string {
-  return HEAT_SCALE[Math.max(0, Math.min(5, Math.round(count)))];
+export function heatColor(count: number, c: Palette): string {
+  return heatScale(c)[Math.max(0, Math.min(5, Math.round(count)))];
 }
 
 /** Day numbers are white on the two darkest cells (v1.3: count > 3). */
-export function heatTextColor(count: number): string {
+export function heatTextColor(count: number, c: Palette): string {
   return count > 3 ? c.white : c.text;
 }
 

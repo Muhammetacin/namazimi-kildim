@@ -1,5 +1,5 @@
 import { addDays, compareLocalDates, type LocalDate } from './local-date';
-import { PRAYERS } from './prayer';
+import { PRAYERS, type PrayerId } from './prayer';
 import type { PrayerRecord } from './prayer-record';
 
 /** Recorded prayers per local date (0–5). Days without records are absent. */
@@ -50,4 +50,96 @@ export function periodStats(
     elapsedDays += 1;
   }
   return { prayed, completeDays, elapsedDays };
+}
+
+/** Recorded prayers per local date, as sets (per-prayer statistics). */
+export function prayersByDate(
+  records: readonly PrayerRecord[],
+): Map<LocalDate, Set<PrayerId>> {
+  const result = new Map<LocalDate, Set<PrayerId>>();
+  for (const record of records) {
+    const set = result.get(record.date) ?? new Set<PrayerId>();
+    set.add(record.prayer);
+    result.set(record.date, set);
+  }
+  return result;
+}
+
+/**
+ * Share (0–1) of the elapsed days of a period on which each prayer was
+ * recorded (NK-097). Null when no day of the period has passed yet.
+ */
+export function prayerRates(
+  prayers: ReadonlyMap<LocalDate, ReadonlySet<PrayerId>>,
+  from: LocalDate,
+  to: LocalDate,
+  today: LocalDate,
+): Record<PrayerId, number> | null {
+  const last = compareLocalDates(to, today) < 0 ? to : today;
+  const totals = Object.fromEntries(PRAYERS.map((p) => [p, 0])) as Record<
+    PrayerId,
+    number
+  >;
+  let days = 0;
+  for (
+    let date = from;
+    compareLocalDates(date, last) <= 0;
+    date = addDays(date, 1)
+  ) {
+    days += 1;
+    for (const prayer of prayers.get(date) ?? []) totals[prayer] += 1;
+  }
+  if (days === 0) return null;
+  return Object.fromEntries(
+    PRAYERS.map((p) => [p, totals[p] / days]),
+  ) as Record<PrayerId, number>;
+}
+
+/** Share (0–1) of all possible prayers of the elapsed days that were recorded. */
+export function periodRate(stats: PeriodStats): number | null {
+  return stats.elapsedDays === 0
+    ? null
+    : stats.prayed / (stats.elapsedDays * PRAYERS.length);
+}
+
+const complete = (counts: ReadonlyMap<LocalDate, number>, date: LocalDate) =>
+  (counts.get(date) ?? 0) >= PRAYERS.length;
+
+/**
+ * Days with all five prayers in a row up to today (NK-097). Today counts
+ * once it is complete; an unfinished today does not break the streak.
+ */
+export function currentStreak(
+  counts: ReadonlyMap<LocalDate, number>,
+  today: LocalDate,
+  limit = 400,
+): number {
+  let date = complete(counts, today) ? today : addDays(today, -1);
+  let streak = 0;
+  while (streak < limit && complete(counts, date)) {
+    streak += 1;
+    date = addDays(date, -1);
+  }
+  return streak;
+}
+
+/** Longest run of complete days inside a period, up to today (NK-097). */
+export function longestStreak(
+  counts: ReadonlyMap<LocalDate, number>,
+  from: LocalDate,
+  to: LocalDate,
+  today: LocalDate,
+): number {
+  const last = compareLocalDates(to, today) < 0 ? to : today;
+  let best = 0;
+  let run = 0;
+  for (
+    let date = from;
+    compareLocalDates(date, last) <= 0;
+    date = addDays(date, 1)
+  ) {
+    run = complete(counts, date) ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
 }

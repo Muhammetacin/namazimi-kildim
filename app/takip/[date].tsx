@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../src/components/BackHeader';
 import { DailyTracker } from '../../src/components/DailyTracker';
@@ -26,6 +26,7 @@ import {
 } from '../../src/services/app-context';
 import { useNow } from '../../src/services/clock';
 import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 
 export default function DayDetail() {
   const app = useApp();
@@ -51,6 +52,7 @@ function DetailScreen({
   app: Extract<AppState, { status: 'ready' }>;
   param: string | undefined;
 }) {
+  const styles = useStyles();
   const { t, i18n } = useTranslation();
   const { compact } = useFit();
   const now = useNow();
@@ -158,15 +160,15 @@ function DetailScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   item: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: tokens.spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: tokens.colors.rowBorder,
+    borderBottomColor: c.rowBorder,
   },
-  name: { flex: 1, color: tokens.colors.text, fontSize: 15 },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
+  name: { flex: 1, color: c.text, fontSize: 15 },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
-});
+}));

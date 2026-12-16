@@ -19,10 +19,15 @@ name: Record and track
 - tapOn: 'Yıl'
 - assertVisible: 'Bu yıl kılınan: 1 Namaz'
 - takeScreenshot: maestro-track
-# Screenshots for the visual check: Ayarlar and Genel.
+# Screenshots for the visual check: Ayarlar, Genel and Veri.
 - tapOn: 'Ayarlar'
 - assertVisible: 'Genel.*'
 - takeScreenshot: maestro-settings
 - tapOn: 'Genel.*'
-- assertVisible: 'Tüm verileri sil'
+- assertVisible: 'Uygulama dili'
 - takeScreenshot: maestro-general
+# "Tüm verileri sil" lives at the bottom of Veri ve gizlilik (NK-095).
+- tapOn: 'Geri'
+- tapOn: 'Veri ve gizlilik.*'
+- assertVisible: 'Tüm verileri sil'
+- takeScreenshot: maestro-data

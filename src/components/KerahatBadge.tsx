@@ -1,14 +1,9 @@
 import { useEffect } from 'react';
-import {
-  AccessibilityInfo,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { AccessibilityInfo, Pressable, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 
 type Window = {
   /** Formatted end time of the kerahat window. */
@@ -27,6 +22,8 @@ type Props = { endsAt: string; open: boolean; onToggle: () => void };
  * both reading directions.
  */
 export function KerahatBadge({ endsAt, open, onToggle }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const message = t('kerahat.tooltip', { time: endsAt });
   const label = `${t('kerahat.label')}. ${message}`;
@@ -55,16 +52,16 @@ export function KerahatBadge({ endsAt, open, onToggle }: Props) {
             cy={12}
             r={10}
             fill="none"
-            stroke={tokens.colors.danger}
+            stroke={colors.danger}
             strokeWidth={1.6}
           />
           <Path
             d="M12 7v6"
-            stroke={tokens.colors.danger}
+            stroke={colors.danger}
             strokeWidth={2.2}
             strokeLinecap="round"
           />
-          <Circle cx={12} cy={16.6} r={1.25} fill={tokens.colors.danger} />
+          <Circle cx={12} cy={16.6} r={1.25} fill={colors.danger} />
         </Svg>
       </Pressable>
     </View>
@@ -73,6 +70,7 @@ export function KerahatBadge({ endsAt, open, onToggle }: Props) {
 
 /** What the "!" opens: kerahat, how long is left and when it ends. */
 export function KerahatTooltip({ endsAt, minutesLeft }: Window) {
+  const styles = useStyles();
   const { t } = useTranslation();
   return (
     <View style={styles.tooltip} testID="kerahat-tooltip">
@@ -86,7 +84,7 @@ export function KerahatTooltip({ endsAt, minutesLeft }: Window) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   anchor: { zIndex: 10 },
   badge: {
     minWidth: tokens.touchTarget,
@@ -103,14 +101,14 @@ const styles = StyleSheet.create({
     padding: tokens.spacing.sm,
     gap: 2,
     borderRadius: tokens.radius.card,
-    backgroundColor: tokens.colors.card,
+    backgroundColor: c.card,
     borderWidth: 1,
-    borderColor: tokens.colors.danger,
+    borderColor: c.danger,
   },
   tooltipTitle: {
-    color: tokens.colors.danger,
+    color: c.danger,
     fontSize: 14,
     fontWeight: '700',
   },
-  tooltipText: { color: tokens.colors.text, fontSize: 13, lineHeight: 18 },
-});
+  tooltipText: { color: c.text, fontSize: 13, lineHeight: 18 },
+}));

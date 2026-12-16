@@ -185,6 +185,26 @@ for (const [language, width, height] of RUNS)
     });
   });
 
+// Dark mode (NK-091): the device setting turns every screen dark, and the
+// dark texts fit just like the light ones.
+for (const [width, height] of [
+  [320, 568],
+  [390, 844],
+] as const)
+  test.describe(`dark ${width}×${height}`, () => {
+    test.skip(({ browserName }) => browserName !== 'chromium', 'layout only');
+    test.use({ viewport: { width, height }, colorScheme: 'dark' });
+    test('every screen fits and is dark', async ({ page }) => {
+      test.setTimeout(180_000);
+      const failures = await walk(page, `${width}x${height}`, 'tr-dark');
+      expect(failures).toEqual([]);
+      const background = await page.evaluate(
+        () => getComputedStyle(document.body).backgroundColor,
+      );
+      expect(background).toBe('rgb(17, 26, 22)');
+    });
+  });
+
 test.describe('phone in landscape', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'layout only');
   test.use({

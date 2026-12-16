@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { Button } from './Button';
 import { FitBox, useFit } from './fit';
 import { ABDEST_PANEL_ASPECT, ABDEST_STEPS, AbdestScene } from './AbdestScenes';
 import { ArrowButton } from './ArrowButton';
 import { SvgIcon } from './SvgIcon';
+import { useHeadingFont } from '../services/fonts';
 
 /**
  * "Abdest alıyorum" (owner decisions 2026-12-01 and 2026-12-16, NK-080): a
@@ -29,6 +31,9 @@ export function AbdestModal({
   visible: boolean;
   onClose: () => void;
 }) {
+  const styles = useStyles();
+  const colors = useColors();
+  const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const { gap, compact } = useFit();
   const [index, setIndex] = useState(0);
@@ -56,11 +61,11 @@ export function AbdestModal({
               onPress={onClose}
               style={styles.close}
             >
-              <SvgIcon name="close" size={26} color={tokens.colors.text} />
+              <SvgIcon name="close" size={26} color={colors.text} />
             </Pressable>
           </View>
           <View style={styles.centre}>
-            <Text accessibilityRole="header" style={styles.title}>
+            <Text accessibilityRole="header" style={[styles.title, heading]}>
               {t('abdest.title')}
             </Text>
             {/* Subtitle: Rabbi yessir as real text, read as Arabic. */}
@@ -122,8 +127,8 @@ export function AbdestModal({
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: tokens.colors.background },
+const useStyles = makeStyles((c) => ({
+  safe: { flex: 1, backgroundColor: c.background },
   body: {
     flex: 1,
     width: '100%',
@@ -145,21 +150,22 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   stepText: { flex: 1, alignItems: 'center', gap: 2 },
-  stepTitle: { color: tokens.colors.text, fontSize: 16, fontWeight: '700' },
+  stepTitle: { color: c.text, fontSize: 16, fontWeight: '700' },
   stepBody: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 14,
     lineHeight: 19,
     textAlign: 'center',
   },
   title: {
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: 24,
+    lineHeight: 30,
     fontWeight: '700',
     textAlign: 'center',
   },
   arabic: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 22,
     lineHeight: 36,
     textAlign: 'center',
@@ -167,10 +173,10 @@ const styles = StyleSheet.create({
   },
   arabicCompact: { fontSize: 18, lineHeight: 30 },
   reading: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 14,
     fontStyle: 'italic',
     textAlign: 'center',
   },
-  meaning: { color: tokens.colors.muted, fontSize: 13, textAlign: 'center' },
-});
+  meaning: { color: c.muted, fontSize: 13, textAlign: 'center' },
+}));

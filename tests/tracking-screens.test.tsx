@@ -118,6 +118,36 @@ describe('Takip screen', () => {
     });
   });
 
+  test('streak, share per prayer and the previous month (NK-097)', async () => {
+    const backend = createMemoryBackend();
+    seed(backend, '2026-11-27', PRAYERS);
+    seed(backend, '2026-11-28', PRAYERS);
+    seed(backend, '2026-11-29', ['fajr']); // today, not finished yet
+    seed(backend, '2026-10-31', PRAYERS); // previous month
+    renderApp(<Tracking />, backend);
+
+    await waitFor(() =>
+      expect(screen.getByLabelText(/^Seri, /).props.accessibilityLabel).toBe(
+        'Seri, art arda beş vakit: 2 Gün',
+      ),
+    );
+    // 11 prayers over 29 elapsed days; October: 5 of 155.
+    expect(
+      screen.getByLabelText(
+        'Vakit bazında kılınan: Sabah %10, Öğle %7, İkindi %7, Akşam %7, Yatsı %7',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('Kılınan %8 · önceki ay %3 ▲')).toBeTruthy();
+
+    // A past month shows its longest streak instead.
+    fireEvent.press(screen.getByLabelText('Önceki ay'));
+    await waitFor(() =>
+      expect(
+        screen.getByLabelText(/^En uzun seri, /).props.accessibilityLabel,
+      ).toBe('En uzun seri, art arda beş vakit: 1 Gün'),
+    );
+  });
+
   test('month cells are capped in height so the totals stay on screen', async () => {
     renderApp(<Tracking />);
     const grid = await screen.findByTestId('heat-grid');

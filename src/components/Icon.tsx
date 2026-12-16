@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { useColors } from '../theme/theme';
 import {
   ICON_GRID,
   iconShapes,
@@ -29,9 +30,11 @@ type Props = {
 export function Icon({
   name,
   label,
-  color = tokens.colors.primary,
+  color: colorProp,
   size = ICON_GRID,
 }: Props) {
+  const colors = useColors();
+  const color = colorProp ?? colors.primary;
   const accessibility = {
     accessible: Boolean(label),
     accessibilityElementsHidden: !label,

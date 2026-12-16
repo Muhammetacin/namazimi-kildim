@@ -64,7 +64,10 @@
     "markPrayed": "✓ Pregato",
     "marked": "✓ Alhamdulillah, pregato",
     "notYet": "Non è ancora ora di pregare",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Prossima: {{prayer}} {{time}}",
+    "trackerHint": "Tocca un cerchio per segnare una preghiera già compiuta",
+    "trackerHintClose": "Chiude il suggerimento"
   },
   "times": {
     "title": "Orari di preghiera",
@@ -118,8 +121,6 @@
     "hint": "Tocca un giorno per vedere i dettagli.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Scala di colori: da 0 a 5 preghiere",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} preghiere registrate, {{complete}} giorni con tutte e cinque le preghiere. Tocca il nome di un mese per vederne i giorni.",
     "openMonth": "Apri {{month}}",
     "previous": {
@@ -131,6 +132,20 @@
       "week": "Settimana successiva",
       "month": "Mese successivo",
       "year": "Anno successivo"
+    },
+    "percent": "{{value}}%",
+    "stats": {
+      "prayed": "Compiute",
+      "complete": "Giorni 5/5",
+      "streak": "Serie",
+      "longest": "Serie più lunga",
+      "streakLabel": "{{label}}, giorni di fila con tutte e cinque le preghiere",
+      "byPrayer": "Compiute per preghiera"
+    },
+    "compare": {
+      "week": "Compiute {{now}} · settimana precedente {{before}}",
+      "month": "Compiute {{now}} · mese precedente {{before}}",
+      "year": "Compiute {{now}} · anno precedente {{before}}"
     }
   },
   "settings": {
@@ -167,6 +182,12 @@
       "24h": "24 ore",
       "12h": "12 ore"
     },
+    "theme": "Aspetto",
+    "themes": {
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
     "selectHint": "Apre le opzioni",
     "restartForDirection": "La direzione del testo cambia alla prossima apertura dell'app.",
     "privacy": "Le tue preghiere registrate sono personali. Nessun account richiesto; i tuoi dati restano solo su questo dispositivo.",
@@ -185,7 +206,12 @@
       "failed": "Impossibile completare l'importazione. Le registrazioni già aggiunte restano salvate; puoi riprovare."
     },
     "version": "Versione {{version}}",
-    "privacyPolicy": "Informativa sulla privacy"
+    "privacyPolicy": "Informativa sulla privacy",
+    "groups": {
+      "prayer": "Preghiera",
+      "app": "App",
+      "data": "Dati"
+    }
   },
   "onboarding": {
     "steps": {
@@ -364,5 +390,9 @@
         "text": "Lavare il piede destro, poi il sinistro, caviglia compresa, tre volte, anche tra le dita."
       }
     }
+  },
+  "widget": {
+    "next": "Prossima",
+    "open": "Apri l’app"
   }
 }

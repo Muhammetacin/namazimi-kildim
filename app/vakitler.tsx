@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { DateNavigator } from '../src/components/DateNavigator';
 import { EmptyState } from '../src/components/EmptyState';
@@ -17,6 +17,8 @@ import {
 } from '../src/services/app-context';
 import { useNow } from '../src/services/clock';
 import { tokens } from '../src/theme/tokens';
+import { makeStyles } from '../src/theme/theme';
+import { useHeadingFont } from '../src/services/fonts';
 
 export default function Times() {
   const app = useApp();
@@ -32,6 +34,8 @@ export default function Times() {
 }
 
 function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
+  const styles = useStyles();
+  const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const now = useNow();
   const { compact } = useFit();
@@ -52,7 +56,7 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       <ScreenHeader location={settings.location.name} />
       <Text
         accessibilityRole="header"
-        style={[styles.title, compact && styles.compactTitle]}
+        style={[styles.title, compact && styles.compactTitle, heading]}
       >
         {t('times.title')}
       </Text>
@@ -87,12 +91,17 @@ function TimesScreen({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   );
 }
 
-const styles = StyleSheet.create({
-  title: { color: tokens.colors.text, fontSize: 25, fontWeight: '600' },
-  compactTitle: { fontSize: 20 },
+const useStyles = makeStyles((c) => ({
+  title: {
+    color: c.text,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '600',
+  },
+  compactTitle: { fontSize: 20, lineHeight: 25 },
   method: {
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: tokens.typography.small,
     textAlign: 'center',
   },
-});
+}));

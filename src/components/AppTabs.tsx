@@ -2,7 +2,8 @@ import type { TFunction } from 'i18next';
 import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { tokens } from '../theme/tokens';
+import { palette, type Palette } from '../theme/palette';
+import { useColors } from '../theme/theme';
 import { useLayoutRtl } from './direction';
 import { useFit } from './fit';
 import { Icon } from './Icon';
@@ -12,8 +13,10 @@ export function AppTabs() {
   const rtl = useLayoutRtl();
   const { bottom } = useSafeAreaInsets();
   const { compact } = useFit();
+  const colors = useColors();
   return appTabs(t, {
     rtl,
+    colors,
     bottomInset: bottom,
     height: compact ? TAB_BAR_HEIGHT_COMPACT : TAB_BAR_HEIGHT,
   });
@@ -30,23 +33,29 @@ export function appTabs(
     rtl = false,
     bottomInset = 0,
     height = TAB_BAR_HEIGHT,
-  }: { rtl?: boolean; bottomInset?: number; height?: number } = {},
+    colors = palette,
+  }: {
+    rtl?: boolean;
+    bottomInset?: number;
+    height?: number;
+    colors?: Palette;
+  } = {},
 ) {
   // A line between neighbouring tabs shows where each one can be tapped
   // (owner feedback 2026-12-01). The first tab has none; in Arabic the
   // tabs run right to left.
   const separator = {
     [rtl ? 'borderRightWidth' : 'borderLeftWidth']: 1,
-    [rtl ? 'borderRightColor' : 'borderLeftColor']: tokens.colors.rowBorder,
+    [rtl ? 'borderRightColor' : 'borderLeftColor']: colors.rowBorder,
   };
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: tokens.colors.primary,
-        tabBarInactiveTintColor: tokens.colors.muted,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: tokens.colors.background,
+          backgroundColor: colors.background,
           // Room for the label's descenders ("p" in Takip was cut off on
           // iPhone, owner feedback 2026-12-01).
           height: height + bottomInset,

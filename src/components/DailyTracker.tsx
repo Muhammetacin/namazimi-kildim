@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { LocalDate } from '../domain/local-date';
 import { PRAYERS, type PrayerId } from '../domain/prayer';
 import { formatLongDate } from '../i18n/format';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { TrackingSquare } from './TrackingSquare';
 
 type Props = {
@@ -13,6 +14,10 @@ type Props = {
   disabled?: boolean;
   /** "Bugün n/5" row above the squares (Saat screen). */
   showCount?: boolean;
+  /** Empty circles as open rings with "+" (Saat screen, NK-089). */
+  inviting?: boolean;
+  /** One-time tip under the circles; tapping it closes it (NK-089). */
+  hint?: { text: string; onDismiss: () => void } | null;
   /**
    * Day detail repeats the squares in labelled rows below; screen readers
    * get those rows only, so each control is announced once.
@@ -27,8 +32,11 @@ export function DailyTracker({
   onToggle,
   disabled = false,
   showCount = true,
+  inviting = false,
+  hint = null,
   accessibilityHidden = false,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const dateText = formatLongDate(t, date);
   return (
@@ -59,6 +67,7 @@ export function DailyTracker({
                 date: dateText,
               })}
               recorded={recorded.has(prayer)}
+              inviting={inviting}
               onPress={() => onToggle(prayer)}
               disabled={disabled}
             />
@@ -72,20 +81,42 @@ export function DailyTracker({
           </View>
         ))}
       </View>
+      {hint && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityHint={t('home.trackerHintClose')}
+          onPress={hint.onDismiss}
+          style={styles.hint}
+        >
+          <Text style={styles.hintText}>{hint.text}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   wrap: { gap: tokens.spacing.xs },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  count: { color: tokens.colors.primary, fontSize: tokens.typography.small },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
+  count: { color: c.primary, fontSize: tokens.typography.small },
   five: { flexDirection: 'row' },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: tokens.colors.text, fontSize: 11, textAlign: 'center' },
-});
+  label: { color: c.text, fontSize: 11, textAlign: 'center' },
+  hint: {
+    alignSelf: 'center',
+    paddingHorizontal: tokens.spacing.sm,
+    paddingVertical: 2,
+    borderRadius: tokens.radius.small,
+    backgroundColor: c.selected,
+  },
+  hintText: {
+    color: c.text,
+    fontSize: tokens.typography.small,
+    textAlign: 'center',
+  },
+}));

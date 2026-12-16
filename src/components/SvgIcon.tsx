@@ -1,5 +1,5 @@
 import Svg, { Circle, Path } from 'react-native-svg';
-import { tokens } from '../theme/tokens';
+import { useColors } from '../theme/theme';
 
 /** Line icons from Final Design v1.3 (24 grid, 1.5 stroke). */
 const shapes = {
@@ -48,6 +48,29 @@ const shapes = {
   bell: { paths: ['M5 17h14l-2-4V8a5 5 0 0 0-10 0v5ZM10 20h4'], circles: [] },
   search: { paths: ['m20 20-3.5-3.5'], circles: [[11, 11, 7]] },
   chevron: { paths: ['m9 5 7 7-7 7'], circles: [] },
+  // Ayarlar rows (NK-094), same line style as the tab icons.
+  clock: { paths: ['M12 7v5l3 2'], circles: [[12, 12, 9]] },
+  locate: {
+    paths: ['M12 2v3m0 14v3M2 12h3m14 0h3'],
+    circles: [
+      [12, 12, 7],
+      [12, 12, 2],
+    ],
+  },
+  sliders: {
+    paths: ['M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20'],
+    circles: [
+      [16, 7, 2],
+      [8, 17, 2],
+    ],
+  },
+  shield: {
+    paths: [
+      'M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6Z',
+      'm9 12 2 2 4-4',
+    ],
+    circles: [],
+  },
 } as const;
 
 export type SvgIconName = keyof typeof shapes;
@@ -55,11 +78,9 @@ export type SvgIconName = keyof typeof shapes;
 type Props = { name: SvgIconName; size?: number; color?: string };
 
 /** Decorative: hidden from screen readers; the surrounding text carries meaning. */
-export function SvgIcon({
-  name,
-  size = 22,
-  color = tokens.colors.muted,
-}: Props) {
+export function SvgIcon({ name, size = 22, color: colorProp }: Props) {
+  const colors = useColors();
+  const color = colorProp ?? colors.muted;
   const shape = shapes[name];
   return (
     <Svg

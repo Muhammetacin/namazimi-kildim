@@ -17,6 +17,10 @@ app.name = `${app.name} (test)`;
 app.scheme = `${app.scheme}-preview`;
 app.android.package = `${app.android.package}.preview`;
 app.ios.bundleIdentifier = `${app.ios.bundleIdentifier}.preview`;
+// The widget reads its data from the App Group of the app's own id (NK-093).
+app.ios.entitlements['com.apple.security.application-groups'] = [
+  `group.${app.ios.bundleIdentifier}`,
+];
 app.experiments.baseUrl = `${app.experiments.baseUrl.replace(/\/$/, '')}/preview`;
 fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
 console.log(

@@ -1,5 +1,8 @@
 import type { TFunction } from 'i18next';
 import type { ActivePeriod } from '../domain/active-period';
+import { addDays, type LocalDate } from '../domain/local-date';
+import { PRAYERS, type PrayerId } from '../domain/prayer';
+import type { DayPrayerTimes } from '../domain/prayer-times';
 import type { TimeFormat } from '../domain/settings';
 import { formatClockTime } from '../domain/time-format';
 import { formatDuration } from '../i18n/format';
@@ -73,4 +76,23 @@ export function clockTime(
 ): string {
   const locale = timeFormat === '12h' && language === 'tr' ? 'en-US' : language;
   return formatClockTime(instant, timeZone, timeFormat, locale);
+}
+
+/**
+ * The next prayer to start after `now` (NK-088): Güneş is skipped, and after
+ * Yatsı it is tomorrow's Sabah. Null when no time is known (polar regions).
+ */
+export function nextPrayer(
+  day: (date: LocalDate) => DayPrayerTimes,
+  today: LocalDate,
+  now: Date,
+): { prayer: PrayerId; at: Date } | null {
+  for (const date of [today, addDays(today, 1), addDays(today, 2)]) {
+    const times = day(date);
+    for (const prayer of PRAYERS) {
+      const at = times[prayer];
+      if (at && at.getTime() > now.getTime()) return { prayer, at };
+    }
+  }
+  return null;
 }

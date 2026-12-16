@@ -64,7 +64,10 @@
     "markPrayed": "✓ Prayed",
     "marked": "✓ Alhamdulillah, prayed",
     "notYet": "Not prayer time yet",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Next: {{prayer}} {{time}}",
+    "trackerHint": "Tap a circle to mark a prayer you prayed earlier",
+    "trackerHintClose": "Closes the tip"
   },
   "times": {
     "title": "Prayer Times",
@@ -118,8 +121,6 @@
     "hint": "Tap a day to see the details.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Colour scale: 0 to 5 prayers",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} prayers recorded, {{complete}} days with all five prayers. Tap a month name to see its days.",
     "openMonth": "Open {{month}}",
     "previous": {
@@ -131,6 +132,20 @@
       "week": "Next week",
       "month": "Next month",
       "year": "Next year"
+    },
+    "percent": "{{value}}%",
+    "stats": {
+      "prayed": "Prayed",
+      "complete": "5/5 days",
+      "streak": "Streak",
+      "longest": "Longest streak",
+      "streakLabel": "{{label}}, days in a row with all five prayers",
+      "byPrayer": "Prayed per prayer time"
+    },
+    "compare": {
+      "week": "Prayed {{now}} · last week {{before}}",
+      "month": "Prayed {{now}} · last month {{before}}",
+      "year": "Prayed {{now}} · last year {{before}}"
     }
   },
   "settings": {
@@ -167,6 +182,12 @@
       "24h": "24-hour",
       "12h": "12-hour"
     },
+    "theme": "Appearance",
+    "themes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "selectHint": "Opens the options",
     "restartForDirection": "The text direction changes when the app is reopened.",
     "privacy": "Your prayer records are personal. No account needed; your data is stored only on this device.",
@@ -185,7 +206,12 @@
       "failed": "The import could not be completed. Records already added are kept; you can try again."
     },
     "version": "Version {{version}}",
-    "privacyPolicy": "Privacy policy"
+    "privacyPolicy": "Privacy policy",
+    "groups": {
+      "prayer": "Prayer",
+      "app": "App",
+      "data": "Data"
+    }
   },
   "onboarding": {
     "steps": {
@@ -364,5 +390,9 @@
         "text": "Wash the right, then the left foot, with the ankle, three times, between the toes too."
       }
     }
+  },
+  "widget": {
+    "next": "Next",
+    "open": "Open the app"
   }
 }

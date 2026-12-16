@@ -1,7 +1,7 @@
-import { Platform, StyleSheet, Text } from 'react-native';
+import { Platform, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useReminders } from '../services/reminders';
-import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { LinkRow, SettingRow } from './SettingsParts';
 
 /**
@@ -10,6 +10,7 @@ import { LinkRow, SettingRow } from './SettingsParts';
  * no reminders (NK-057).
  */
 export function ReminderStatus({ enabled }: { enabled: boolean }) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const reminders = useReminders();
   const { permission, exactAlarm } = reminders;
@@ -60,6 +61,6 @@ export function ReminderStatus({ enabled }: { enabled: boolean }) {
   );
 }
 
-const styles = StyleSheet.create({
-  info: { color: tokens.colors.muted, fontSize: 13 },
-});
+const useStyles = makeStyles((c) => ({
+  info: { color: c.muted, fontSize: 13 },
+}));

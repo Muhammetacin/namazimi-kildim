@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 type Props = {
   label: string;
@@ -15,6 +16,7 @@ export function Button({
   disabled = false,
   tone = 'primary',
 }: Props) {
+  const styles = useStyles();
   const labelStyle = [styles.label, disabled && styles.disabledLabel];
   const buttonStyle = [
     styles.button,
@@ -37,23 +39,23 @@ export function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   button: {
     minHeight: tokens.touchTarget,
-    backgroundColor: tokens.colors.primary,
+    backgroundColor: c.primary,
     borderRadius: tokens.radius.small,
     padding: tokens.spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  danger: { backgroundColor: tokens.colors.danger },
-  water: { backgroundColor: tokens.colors.water },
-  disabled: { backgroundColor: tokens.colors.inactive },
+  danger: { backgroundColor: c.danger },
+  water: { backgroundColor: c.water },
+  disabled: { backgroundColor: c.inactive },
   pressed: { opacity: 0.85 },
   label: {
-    color: tokens.colors.white,
+    color: c.white,
     fontSize: tokens.typography.body,
     fontWeight: '600',
   },
-  disabledLabel: { color: tokens.colors.text },
-});
+  disabledLabel: { color: c.text },
+}));

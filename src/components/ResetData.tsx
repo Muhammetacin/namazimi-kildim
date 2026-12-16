@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { Button } from './Button';
 import { TextButton } from './TextButton';
 
@@ -16,6 +17,7 @@ type ResetProps = { onReset(): Promise<void> };
  * anything.
  */
 export function ResetData({ onReset }: ResetProps) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [seconds, setSeconds] = useState(RESET_DELAY_SECONDS);
@@ -95,7 +97,7 @@ export function ResetData({ onReset }: ResetProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   // Red outline button (owner decision 2026-12-01).
   action: {
     minHeight: tokens.touchTarget,
@@ -104,10 +106,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: tokens.spacing.md,
     borderRadius: tokens.radius.small,
     borderWidth: 1.5,
-    borderColor: tokens.colors.danger,
+    borderColor: c.danger,
   },
   actionLabel: {
-    color: tokens.colors.danger,
+    color: c.danger,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -121,12 +123,12 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '100%',
     maxWidth: 420,
-    backgroundColor: tokens.colors.background,
+    backgroundColor: c.background,
     borderRadius: tokens.radius.card,
     padding: tokens.spacing.md,
     gap: tokens.spacing.sm,
   },
-  title: { color: tokens.colors.text, fontSize: 17, fontWeight: '700' },
-  body: { color: tokens.colors.text, fontSize: 14, lineHeight: 20 },
-  failed: { color: tokens.colors.danger, fontSize: 14 },
-});
+  title: { color: c.text, fontSize: 17, fontWeight: '700' },
+  body: { color: c.text, fontSize: 14, lineHeight: 20 },
+  failed: { color: c.danger, fontSize: 14 },
+}));

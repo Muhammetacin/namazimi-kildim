@@ -1,7 +1,7 @@
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { usePwa } from '../services/pwa';
-import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { LinkRow, SectionHeading } from './SettingsParts';
 
 /**
@@ -9,6 +9,7 @@ import { LinkRow, SectionHeading } from './SettingsParts';
  * Nothing in the native apps or an installed PWA.
  */
 export function InstallApp() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { install } = usePwa();
   if (install.kind === 'none') return null;
@@ -28,6 +29,6 @@ export function InstallApp() {
   );
 }
 
-const styles = StyleSheet.create({
-  text: { color: tokens.colors.text, fontSize: 14 },
-});
+const useStyles = makeStyles((c) => ({
+  text: { color: c.text, fontSize: 14 },
+}));

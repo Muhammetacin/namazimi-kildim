@@ -1,8 +1,9 @@
 import { NavigationContext } from '@react-navigation/native';
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { useFit } from './fit';
 
 /**
@@ -26,6 +27,7 @@ function useScreenFocused(): boolean {
 }
 
 export function Screen({ children }: { children: ReactNode }) {
+  const styles = useStyles();
   const focused = useScreenFocused();
   const root = useRef<View>(null);
   const fit = useFit();
@@ -66,8 +68,8 @@ export function Screen({ children }: { children: ReactNode }) {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: tokens.colors.background },
+const useStyles = makeStyles((c) => ({
+  safe: { flex: 1, backgroundColor: c.background },
   fill: { flex: 1 },
   scroll: {
     flexGrow: 1,
@@ -78,4 +80,4 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: tokens.contentWidth,
   },
-});
+}));

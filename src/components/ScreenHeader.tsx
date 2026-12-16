@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { Icon } from './Icon';
 import { SvgIcon } from './SvgIcon';
+import { useHeadingFont } from '../services/fonts';
 
 type Props = {
   /** Muted location line (Saat, Vakitler). */
@@ -22,13 +24,15 @@ type Props = {
  * sliders). Shared by Saat, Vakitler and Takip.
  */
 export function ScreenHeader({ location, pin = false, title, action }: Props) {
+  const styles = useStyles();
+  const heading = useHeadingFont();
   const { t } = useTranslation();
   const router = useRouter();
   return (
     <View style={styles.row}>
       <View style={styles.start}>
         {title ? (
-          <Text accessibilityRole="header" style={styles.title}>
+          <Text accessibilityRole="header" style={[styles.title, heading]}>
             {title}
           </Text>
         ) : (
@@ -54,7 +58,7 @@ export function ScreenHeader({ location, pin = false, title, action }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -63,12 +67,17 @@ const styles = StyleSheet.create({
   },
   start: { flex: 1 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  title: { color: tokens.colors.text, fontSize: 25, fontWeight: '600' },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
+  title: {
+    color: c.text,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '600',
+  },
   settings: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

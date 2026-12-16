@@ -1,5 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { Button } from './Button';
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
  * (loading, no times for a polar date, storage errors); texts come from i18n.
  */
 export function EmptyState({ title, body, action, tone = 'info' }: Props) {
+  const styles = useStyles();
   return (
     <View
       style={styles.box}
@@ -30,21 +32,21 @@ export function EmptyState({ title, body, action, tone = 'info' }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   box: {
     gap: tokens.spacing.sm,
     alignItems: 'center',
     paddingVertical: tokens.spacing.lg,
   },
   title: {
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: tokens.typography.heading,
     fontWeight: '600',
     textAlign: 'center',
   },
   body: {
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: tokens.typography.caption,
     textAlign: 'center',
   },
-});
+}));

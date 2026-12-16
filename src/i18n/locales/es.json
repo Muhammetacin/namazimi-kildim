@@ -64,7 +64,10 @@
     "markPrayed": "✓ Rezada",
     "marked": "✓ Alhamdulillah, rezada",
     "notYet": "Aún no es hora de rezar",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Siguiente: {{prayer}} {{time}}",
+    "trackerHint": "Toca un círculo para marcar una oración que ya hiciste",
+    "trackerHintClose": "Cierra el consejo"
   },
   "times": {
     "title": "Horarios de oración",
@@ -118,8 +121,6 @@
     "hint": "Toca un día para ver los detalles.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Escala de colores: de 0 a 5 oraciones",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} oraciones registradas, {{complete}} días con las cinco oraciones. Toca el nombre de un mes para ver sus días.",
     "openMonth": "Abrir {{month}}",
     "previous": {
@@ -131,6 +132,20 @@
       "week": "Semana siguiente",
       "month": "Mes siguiente",
       "year": "Año siguiente"
+    },
+    "percent": "{{value}} %",
+    "stats": {
+      "prayed": "Realizadas",
+      "complete": "Días 5/5",
+      "streak": "Racha",
+      "longest": "Racha más larga",
+      "streakLabel": "{{label}}, días seguidos con las cinco oraciones",
+      "byPrayer": "Realizadas por oración"
+    },
+    "compare": {
+      "week": "Realizadas {{now}} · semana anterior {{before}}",
+      "month": "Realizadas {{now}} · mes anterior {{before}}",
+      "year": "Realizadas {{now}} · año anterior {{before}}"
     }
   },
   "settings": {
@@ -167,6 +182,12 @@
       "24h": "24 horas",
       "12h": "12 horas"
     },
+    "theme": "Apariencia",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
     "selectHint": "Abre las opciones",
     "restartForDirection": "La dirección del texto cambia al volver a abrir la app.",
     "privacy": "Tus oraciones registradas son personales. No necesitas cuenta; tus datos se guardan solo en este dispositivo.",
@@ -185,7 +206,12 @@
       "failed": "No se ha podido completar la importación. Los registros ya añadidos se conservan; puedes volver a intentarlo."
     },
     "version": "Versión {{version}}",
-    "privacyPolicy": "Política de privacidad"
+    "privacyPolicy": "Política de privacidad",
+    "groups": {
+      "prayer": "Oración",
+      "app": "Aplicación",
+      "data": "Datos"
+    }
   },
   "onboarding": {
     "steps": {
@@ -364,5 +390,9 @@
         "text": "Lavar el pie derecho y luego el izquierdo, con el tobillo, tres veces, también entre los dedos."
       }
     }
+  },
+  "widget": {
+    "next": "Siguiente",
+    "open": "Abrir la app"
   }
 }

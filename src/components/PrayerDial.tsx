@@ -8,7 +8,7 @@ import {
   type DayPrayerTimes,
   type TimeEvent,
 } from '../domain/prayer-times';
-import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import {
   arcPath,
   DIAL,
@@ -35,14 +35,16 @@ type Props = {
   width?: number;
 };
 
+/** Active prayer arc: thicker and emerald, so it reads at a glance (NK-087). */
+export const ARC_WIDTH = 8;
+
 /** Kerahat arcs run just outside the ring, inside the labels. */
-const KERAHAT_RADIUS = DIAL.ring + 7;
+const KERAHAT_RADIUS = DIAL.ring + 9;
 
 /** Width / height of the dial, for FitBox. */
 export const DIAL_ASPECT = DIAL.width / DIAL.height;
 
 const TICKS = ticks();
-const c = tokens.colors;
 
 /** The span of the active period in local minutes, or null. */
 export function activeSpan(period: ActivePeriod, timeZone: string) {
@@ -55,6 +57,8 @@ export function activeSpan(period: ActivePeriod, timeZone: string) {
 
 /** 24-hour dial of Final Design v1.3, drawn with react-native-svg. */
 export function PrayerDial(props: Props) {
+  const styles = useStyles();
+  const c = useColors();
   const { day, period, now, timeZone } = props;
   const nowMinute = localMinutes(now, timeZone);
   const span = activeSpan(period, timeZone);
@@ -138,14 +142,14 @@ export function PrayerDial(props: Props) {
             <Path
               d={arcPath(span.start, span.end)}
               stroke={c.dialArcTrack}
-              strokeWidth={5}
+              strokeWidth={ARC_WIDTH}
               fill="none"
               strokeLinecap="round"
             />
             <Path
               d={arcPath(span.start, unwrap(span.start, nowMinute))}
               stroke={c.primary}
-              strokeWidth={5}
+              strokeWidth={ARC_WIDTH}
               fill="none"
               strokeLinecap="round"
             />
@@ -163,10 +167,10 @@ export function PrayerDial(props: Props) {
         <Circle
           cx={marker.x}
           cy={marker.y}
-          r={5}
+          r={7}
           fill={c.background}
           stroke={c.primary}
-          strokeWidth={2}
+          strokeWidth={3}
         />
       </Svg>
       {/*
@@ -244,7 +248,7 @@ function DialText({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   layer: { ...StyleSheet.absoluteFillObject, direction: 'ltr' },
   full: { width: '100%' },
-});
+}));

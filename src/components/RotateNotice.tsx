@@ -9,6 +9,7 @@ import {
 import Svg, { Path, Rect } from 'react-native-svg';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 
 /** Landscape windows lower than this on a touch screen are phones. */
 export const PHONE_LANDSCAPE_HEIGHT = 500;
@@ -43,6 +44,8 @@ function useTouchScreen() {
  * cannot be locked, so a sideways phone shows this notice instead.
  */
 export function RotateNotice() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
   const touch = useTouchScreen();
@@ -62,13 +65,13 @@ export function RotateNotice() {
           height={18}
           rx={2}
           fill="none"
-          stroke={tokens.colors.primary}
+          stroke={colors.primary}
           strokeWidth={1.6}
         />
         <Path
           d="M3 14a9 9 0 0 0 5 7m-1 0h1v-1"
           fill="none"
-          stroke={tokens.colors.primary}
+          stroke={colors.primary}
           strokeWidth={1.6}
           strokeLinecap="round"
         />
@@ -79,7 +82,7 @@ export function RotateNotice() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 100,
@@ -87,13 +90,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: tokens.spacing.sm,
     padding: tokens.spacing.lg,
-    backgroundColor: tokens.colors.background,
+    backgroundColor: c.background,
   },
   title: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 20,
     fontWeight: '600',
     textAlign: 'center',
   },
-  body: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
-});
+  body: { color: c.muted, fontSize: 14, textAlign: 'center' },
+}));

@@ -383,10 +383,13 @@ describe('location (NK-046)', () => {
 });
 
 describe('notifications (NK-047)', () => {
-  test('preferences are saved; settings mode has Tamam and no stepper or skip', async () => {
+  test('preferences are saved; settings mode has a plain header, no Tamam, stepper or skip', async () => {
     const backend = createMemoryBackend();
     renderWith(<SettingsNotifications />, backend);
-    expect(await screen.findByText('Tamam')).toBeTruthy();
+    expect(await screen.findByText('Bildirimler')).toBeTruthy();
+    // Big bell heading only in onboarding (NK-096); saved at once (NK-095).
+    expect(screen.queryByText('Vaktini hatırlatalım.')).toBeNull();
+    expect(screen.queryByText('Tamam')).toBeNull();
     expect(screen.queryByText('Şimdilik atla')).toBeNull();
     expect(screen.queryByLabelText('3. Başla')).toBeNull();
     fireEvent.press(screen.getByLabelText('Yatsı bildirimi'));
@@ -474,8 +477,8 @@ describe('Ayarlar (NK-048, NK-051)', () => {
         asrSchool: 'hanafi',
       }),
     );
-    fireEvent.press(screen.getByText('Tamam'));
-    expect(mockRouter.back).toHaveBeenCalled();
+    // Saved at once; the back arrow returns (NK-095).
+    expect(screen.queryByText('Tamam')).toBeNull();
   });
 
   test('Genel: 12/24 h and language are saved; onboarding stays done', async () => {
@@ -493,6 +496,9 @@ describe('Ayarlar (NK-048, NK-051)', () => {
     fireEvent.press(await screen.findByLabelText('Deutsch'));
     expect(await screen.findByText('Allgemein')).toBeTruthy();
     expect(backend.preferences.get('onboarding')).toEqual({ completed: true });
+    // No Tamam and no "Tüm verileri sil" here any more (NK-095).
+    expect(screen.queryByText('Fertig')).toBeNull();
+    expect(screen.queryByText('Alle Daten löschen')).toBeNull();
   });
 
   test('Tüm verileri sil: 5-second countdown, cancel keeps everything', async () => {
@@ -503,7 +509,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
       prayer: 'fajr',
       recordedAt: '2026-11-28T06:30:00.000Z',
     });
-    renderWith(<SettingsGeneral />, backend);
+    renderWith(<SettingsData />, backend);
     const action = await screen.findByText('Tüm verileri sil');
     jest.useFakeTimers();
     try {
@@ -531,7 +537,7 @@ describe('Ayarlar (NK-048, NK-051)', () => {
       prayer: 'fajr',
       recordedAt: '2026-11-28T06:30:00.000Z',
     });
-    renderWith(<SettingsGeneral />, backend);
+    renderWith(<SettingsData />, backend);
     const action = await screen.findByText('Tüm verileri sil');
     jest.useFakeTimers();
     try {

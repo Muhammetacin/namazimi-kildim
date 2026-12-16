@@ -64,7 +64,10 @@
     "markPrayed": "✓ Gebeden",
     "marked": "✓ Alhamdulillah, gebeden",
     "notYet": "Nog geen gebedstijd",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Volgende: {{prayer}} {{time}}",
+    "trackerHint": "Tik op een cirkel om een eerder verricht gebed aan te vinken",
+    "trackerHintClose": "Sluit de tip"
   },
   "times": {
     "title": "Gebedstijden",
@@ -118,8 +121,6 @@
     "hint": "Tik op een dag voor de details.",
     "cell": "{{date}}, {{count}}/5",
     "legend": "Kleurschaal: 0 tot 5 gebeden",
-    "legendLow": "0",
-    "legendHigh": "5",
     "yearSummary": "{{year}}: {{prayed}} gebeden geregistreerd, {{complete}} dagen met alle vijf gebeden. Tik op een maandnaam om de dagen te zien.",
     "openMonth": "{{month}} openen",
     "previous": {
@@ -131,6 +132,20 @@
       "week": "Volgende week",
       "month": "Volgende maand",
       "year": "Volgend jaar"
+    },
+    "percent": "{{value}}%",
+    "stats": {
+      "prayed": "Gebeden",
+      "complete": "5/5 dagen",
+      "streak": "Reeks",
+      "longest": "Langste reeks",
+      "streakLabel": "{{label}}, dagen op rij met alle vijf gebeden",
+      "byPrayer": "Gebeden per gebedstijd"
+    },
+    "compare": {
+      "week": "Gebeden {{now}} · vorige week {{before}}",
+      "month": "Gebeden {{now}} · vorige maand {{before}}",
+      "year": "Gebeden {{now}} · vorig jaar {{before}}"
     }
   },
   "settings": {
@@ -167,6 +182,12 @@
       "24h": "24 uur",
       "12h": "12 uur"
     },
+    "theme": "Weergave",
+    "themes": {
+      "system": "Systeem",
+      "light": "Licht",
+      "dark": "Donker"
+    },
     "selectHint": "Opent de keuzes",
     "restartForDirection": "De schrijfrichting verandert wanneer de app opnieuw wordt geopend.",
     "privacy": "Je gebedsregistraties zijn persoonlijk. Geen account nodig; je gegevens staan alleen op dit toestel.",
@@ -185,7 +206,12 @@
       "failed": "Het importeren kon niet worden voltooid. Al toegevoegde registraties blijven bewaard; je kunt het opnieuw proberen."
     },
     "version": "Versie {{version}}",
-    "privacyPolicy": "Privacybeleid"
+    "privacyPolicy": "Privacybeleid",
+    "groups": {
+      "prayer": "Gebed",
+      "app": "App",
+      "data": "Gegevens"
+    }
   },
   "onboarding": {
     "steps": {
@@ -364,5 +390,9 @@
         "text": "Was de rechter-, dan de linkervoet, met de enkel, drie keer, ook tussen de tenen."
       }
     }
+  },
+  "widget": {
+    "next": "Volgende",
+    "open": "Open de app"
   }
 }
