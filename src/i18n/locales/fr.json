@@ -129,6 +129,20 @@
       "week": "Semaine suivante",
       "month": "Mois suivant",
       "year": "Année suivante"
+    },
+    "percent": "{{value}} %",
+    "stats": {
+      "prayed": "Accomplies",
+      "complete": "Jours 5/5",
+      "streak": "Série",
+      "longest": "Plus longue série",
+      "streakLabel": "{{label}}, jours de suite avec les cinq prières",
+      "byPrayer": "Accomplies par prière"
+    },
+    "compare": {
+      "week": "Accomplies {{now}} · semaine précédente {{before}}",
+      "month": "Accomplies {{now}} · mois précédent {{before}}",
+      "year": "Accomplies {{now}} · année précédente {{before}}"
     }
   },
   "settings": {

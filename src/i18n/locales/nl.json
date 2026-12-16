@@ -129,6 +129,20 @@
       "week": "Volgende week",
       "month": "Volgende maand",
       "year": "Volgend jaar"
+    },
+    "percent": "{{value}}%",
+    "stats": {
+      "prayed": "Gebeden",
+      "complete": "5/5 dagen",
+      "streak": "Reeks",
+      "longest": "Langste reeks",
+      "streakLabel": "{{label}}, dagen op rij met alle vijf gebeden",
+      "byPrayer": "Gebeden per gebedstijd"
+    },
+    "compare": {
+      "week": "Gebeden {{now}} · vorige week {{before}}",
+      "month": "Gebeden {{now}} · vorige maand {{before}}",
+      "year": "Gebeden {{now}} · vorig jaar {{before}}"
     }
   },
   "settings": {

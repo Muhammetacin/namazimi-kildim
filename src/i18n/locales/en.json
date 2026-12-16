@@ -129,6 +129,20 @@
       "week": "Next week",
       "month": "Next month",
       "year": "Next year"
+    },
+    "percent": "{{value}}%",
+    "stats": {
+      "prayed": "Prayed",
+      "complete": "5/5 days",
+      "streak": "Streak",
+      "longest": "Longest streak",
+      "streakLabel": "{{label}}, days in a row with all five prayers",
+      "byPrayer": "Prayed per prayer time"
+    },
+    "compare": {
+      "week": "Prayed {{now}} · last week {{before}}",
+      "month": "Prayed {{now}} · last month {{before}}",
+      "year": "Prayed {{now}} · last year {{before}}"
     }
   },
   "settings": {

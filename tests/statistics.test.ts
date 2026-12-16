@@ -1,7 +1,15 @@
 import { addDays, localDate, type LocalDate } from '../src/domain/local-date';
 import { PRAYERS } from '../src/domain/prayer';
 import type { PrayerRecord } from '../src/domain/prayer-record';
-import { countByDate, periodStats } from '../src/domain/statistics';
+import {
+  countByDate,
+  currentStreak,
+  longestStreak,
+  periodRate,
+  periodStats,
+  prayerRates,
+  prayersByDate,
+} from '../src/domain/statistics';
 
 const d = localDate;
 const record = (
@@ -96,5 +104,79 @@ test('counts above five are capped', () => {
   ).toMatchObject({
     prayed: 5,
     completeDays: 1,
+  });
+});
+
+describe('streaks and per-prayer rates (NK-097)', () => {
+  const counts = countByDate([
+    ...full('2026-11-01'),
+    ...full('2026-11-02'),
+    record('2026-11-03', 'fajr'),
+    ...full('2026-11-04'),
+    ...full('2026-11-05'),
+    ...full('2026-11-06'),
+  ]);
+
+  test('current streak runs back from today; unfinished today keeps it', () => {
+    expect(currentStreak(counts, d('2026-11-06'))).toBe(3);
+    expect(currentStreak(counts, d('2026-11-07'))).toBe(3);
+    expect(currentStreak(counts, d('2026-11-08'))).toBe(0);
+    expect(currentStreak(new Map(), d('2026-11-08'))).toBe(0);
+  });
+
+  test('current streak stops at its limit', () => {
+    expect(currentStreak(counts, d('2026-11-06'), 2)).toBe(2);
+  });
+
+  test('longest streak inside a period, future days excluded', () => {
+    expect(
+      longestStreak(counts, d('2026-11-01'), d('2026-11-30'), d('2026-11-30')),
+    ).toBe(3);
+    expect(
+      longestStreak(counts, d('2026-11-01'), d('2026-11-30'), d('2026-11-02')),
+    ).toBe(2);
+    expect(
+      longestStreak(counts, d('2026-11-03'), d('2026-11-03'), d('2026-11-30')),
+    ).toBe(0);
+  });
+
+  test('rates per prayer over the elapsed days', () => {
+    const prayers = prayersByDate([
+      record('2026-11-01', 'fajr'),
+      record('2026-11-01', 'dhuhr'),
+      record('2026-11-02', 'fajr'),
+      record('2026-11-05', 'fajr'),
+    ]);
+    const rates = prayerRates(
+      prayers,
+      d('2026-11-01'),
+      d('2026-11-30'),
+      d('2026-11-04'),
+    );
+    expect(rates).toEqual({
+      fajr: 0.5,
+      dhuhr: 0.25,
+      asr: 0,
+      maghrib: 0,
+      isha: 0,
+    });
+    expect(
+      prayerRates(prayers, d('2026-12-01'), d('2026-12-31'), d('2026-11-30')),
+    ).toBeNull();
+  });
+
+  test('period rate: recorded share of all possible prayers', () => {
+    const stats = periodStats(
+      counts,
+      d('2026-11-01'),
+      d('2026-11-30'),
+      d('2026-11-06'),
+    );
+    expect(periodRate(stats)).toBeCloseTo(26 / 30);
+    expect(
+      periodRate(
+        periodStats(counts, d('2026-12-01'), d('2026-12-31'), d('2026-11-30')),
+      ),
+    ).toBeNull();
   });
 });

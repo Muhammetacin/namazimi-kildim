@@ -129,6 +129,20 @@
       "week": "Sonraki hafta",
       "month": "Sonraki ay",
       "year": "Sonraki yıl"
+    },
+    "percent": "%{{value}}",
+    "stats": {
+      "prayed": "Kılınan",
+      "complete": "5/5 gün",
+      "streak": "Seri",
+      "longest": "En uzun seri",
+      "streakLabel": "{{label}}, art arda beş vakit",
+      "byPrayer": "Vakit bazında kılınan"
+    },
+    "compare": {
+      "week": "Kılınan {{now}} · önceki hafta {{before}}",
+      "month": "Kılınan {{now}} · önceki ay {{before}}",
+      "year": "Kılınan {{now}} · önceki yıl {{before}}"
     }
   },
   "settings": {

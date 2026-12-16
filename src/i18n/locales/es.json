@@ -129,6 +129,20 @@
       "week": "Semana siguiente",
       "month": "Mes siguiente",
       "year": "Año siguiente"
+    },
+    "percent": "{{value}} %",
+    "stats": {
+      "prayed": "Realizadas",
+      "complete": "Días 5/5",
+      "streak": "Racha",
+      "longest": "Racha más larga",
+      "streakLabel": "{{label}}, días seguidos con las cinco oraciones",
+      "byPrayer": "Realizadas por oración"
+    },
+    "compare": {
+      "week": "Realizadas {{now}} · semana anterior {{before}}",
+      "month": "Realizadas {{now}} · mes anterior {{before}}",
+      "year": "Realizadas {{now}} · año anterior {{before}}"
     }
   },
   "settings": {

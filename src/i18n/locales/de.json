@@ -129,6 +129,20 @@
       "week": "Nächste Woche",
       "month": "Nächster Monat",
       "year": "Nächstes Jahr"
+    },
+    "percent": "{{value}} %",
+    "stats": {
+      "prayed": "Gebetet",
+      "complete": "5/5 Tage",
+      "streak": "Serie",
+      "longest": "Längste Serie",
+      "streakLabel": "{{label}}, Tage in Folge mit allen fünf Gebeten",
+      "byPrayer": "Gebetet je Gebetszeit"
+    },
+    "compare": {
+      "week": "Gebetet {{now}} · Vorwoche {{before}}",
+      "month": "Gebetet {{now}} · Vormonat {{before}}",
+      "year": "Gebetet {{now}} · Vorjahr {{before}}"
     }
   },
   "settings": {

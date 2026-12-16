@@ -17,7 +17,8 @@ import {
 import type { PrayerRecordRepository } from '../application/prayer-record-repository';
 import { createPrayerTracking } from '../application/prayer-tracking';
 import type { LocalDate } from '../domain/local-date';
-import { countByDate } from '../domain/statistics';
+import type { PrayerId } from '../domain/prayer';
+import { prayersByDate } from '../domain/statistics';
 import type { Settings } from '../domain/settings';
 import { isLanguage } from '../i18n';
 import { useClock } from './clock';
@@ -201,13 +202,14 @@ export function useDayRecords(
 export type RangeCounts = {
   status: 'loading' | 'ready' | 'error';
   counts: ReadonlyMap<LocalDate, number>;
+  /** Which prayers were recorded per day (per-prayer statistics, NK-097). */
+  prayers: ReadonlyMap<LocalDate, ReadonlySet<PrayerId>>;
 };
 
 /**
  * Recorded prayers per day in an inclusive range. The range is read once from
- * storage; days the shared records store knows (every day edited anywhere in
- * the app) override it, so edits show up immediately — also the optimistic
- * state and its revert (NK-042).
+ * storage; days the records store already knows (marked or undone in this
+ * session) override it, so the heatmap follows Kıldım and Geri al at once.
  */
 export function useRangeCounts(
   repository: PrayerRecordRepository,
@@ -215,20 +217,20 @@ export function useRangeCounts(
   from: LocalDate,
   to: LocalDate,
 ): RangeCounts {
-  const [base, setBase] = useState<RangeCounts>({
-    status: 'loading',
-    counts: new Map(),
-  });
+  const [base, setBase] = useState<{
+    status: RangeCounts['status'];
+    prayers: ReadonlyMap<LocalDate, ReadonlySet<PrayerId>>;
+  }>({ status: 'loading', prayers: new Map() });
   const version = useSyncExternalStore(store.subscribe, () => store.version());
   const epoch = store.epoch();
 
   useEffect(() => {
     let active = true;
-    setBase({ status: 'loading', counts: new Map() });
+    setBase({ status: 'loading', prayers: new Map() });
     repository.range(from, to).then(
       (records) =>
-        active && setBase({ status: 'ready', counts: countByDate(records) }),
-      () => active && setBase({ status: 'error', counts: new Map() }),
+        active && setBase({ status: 'ready', prayers: prayersByDate(records) }),
+      () => active && setBase({ status: 'error', prayers: new Map() }),
     );
     return () => {
       active = false;
@@ -236,13 +238,16 @@ export function useRangeCounts(
   }, [repository, from, to, epoch]);
 
   return useMemo(() => {
-    const counts = new Map(base.counts);
+    const prayers = new Map(base.prayers);
     for (const [date, day] of store.known()) {
       if (date < from || date > to || day.status !== 'ready') continue;
-      if (day.prayers.size) counts.set(date, day.prayers.size);
-      else counts.delete(date);
+      if (day.prayers.size) prayers.set(date, day.prayers);
+      else prayers.delete(date);
     }
-    return { status: base.status, counts };
+    const counts = new Map(
+      [...prayers].map(([date, set]) => [date, set.size] as const),
+    );
+    return { status: base.status, counts, prayers };
     // `version` changes whenever the store does.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base, store, from, to, version]);

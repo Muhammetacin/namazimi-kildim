@@ -20,11 +20,19 @@ import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { SegmentedControl } from '../../src/components/SegmentedControl';
 import { YearHeatmap } from '../../src/components/YearHeatmap';
 import {
+  addDays,
   compareLocalDates,
   formatLocalDate,
   type LocalDate,
 } from '../../src/domain/local-date';
-import { periodStats } from '../../src/domain/statistics';
+import { PRAYERS } from '../../src/domain/prayer';
+import {
+  currentStreak,
+  longestStreak,
+  periodRate,
+  periodStats,
+  prayerRates,
+} from '../../src/domain/statistics';
 import {
   useApp,
   useRangeCounts,
@@ -59,18 +67,46 @@ function TrackingScreen({
   const now = useNow();
   const today = app.schedule.today(now);
   // Six month rows must leave the totals visible on short phones.
-  const monthCell = useWindowDimensions().height < 760 ? 26 : 40;
+  const height = useWindowDimensions().height;
+  const tiny = height < 600;
+  const monthCell = tiny ? 22 : height < 760 ? 26 : 40;
   const { compact } = useFit();
   // Default "Ay" (v1.3); a null anchor follows today across midnight.
   const [view, setView] = useState<TrackView>({ kind: 'month', anchor: null });
   const period = periodOf(view.kind, view.anchor ?? today);
-  const { counts, status } = useRangeCounts(
+  const { counts, prayers, status } = useRangeCounts(
     app.repository,
     app.records,
     period.from,
     period.to,
   );
   const stats = periodStats(counts, period.from, period.to, today);
+  // Previous week, month or year for the comparison line (NK-097).
+  const before = periodOf(view.kind, addDays(period.from, -1));
+  const previous = useRangeCounts(
+    app.repository,
+    app.records,
+    before.from,
+    before.to,
+  );
+  // The current streak can reach back past the shown period.
+  const history = useRangeCounts(
+    app.repository,
+    app.records,
+    addDays(today, -STREAK_DAYS),
+    today,
+  );
+  const current = compareLocalDates(period.to, today) >= 0;
+  const streak = current
+    ? currentStreak(history.counts, today, STREAK_DAYS)
+    : longestStreak(counts, period.from, period.to, today);
+  const rates = prayerRates(prayers, period.from, period.to, today);
+  const rate = periodRate(stats);
+  const previousRate = periodRate(
+    periodStats(previous.counts, before.from, before.to, today),
+  );
+  const percent = (value: number) =>
+    t('tracking.percent', { value: Math.round(value * 100) });
   const year = Number(period.from.slice(0, 4));
   const open = (date: LocalDate) =>
     router.push({ pathname: '/takip/[date]', params: { date } });
@@ -141,19 +177,74 @@ function TrackingScreen({
         />
       )}
       <HeatLegend />
-      <View style={styles.line} />
+      {/* Very short windows (< 600) drop the rule and the share bars, so
+          everything fits without scrolling. */}
+      {!tiny && <View style={styles.line} />}
+      {/* Three short figures, per-prayer shares and the previous period
+          (NK-097). Never a "missed" figure: unrecorded is not missed. */}
       <View style={styles.row}>
         <Stat
-          label={t(`tracking.prayed.${view.kind}`)}
+          label={t('tracking.stats.prayed')}
+          accessibilityLabel={t(`tracking.prayed.${view.kind}`)}
           value={stats.prayed}
           unit={t('tracking.prayedUnit')}
         />
         <Stat
-          label={t(`tracking.complete.${view.kind}`)}
+          label={t('tracking.stats.complete')}
+          accessibilityLabel={t(`tracking.complete.${view.kind}`)}
           value={stats.completeDays}
           unit={t('tracking.completeUnit')}
         />
+        <Stat
+          label={t(
+            current ? 'tracking.stats.streak' : 'tracking.stats.longest',
+          )}
+          accessibilityLabel={t('tracking.stats.streakLabel', {
+            label: t(
+              current ? 'tracking.stats.streak' : 'tracking.stats.longest',
+            ),
+          })}
+          value={streak}
+          unit={t('tracking.completeUnit')}
+        />
       </View>
+      {rates && (
+        <View
+          style={styles.rates}
+          accessible
+          accessibilityLabel={`${t('tracking.stats.byPrayer')}: ${PRAYERS.map(
+            (prayer) => `${t(`prayers.${prayer}`)} ${percent(rates[prayer])}`,
+          ).join(', ')}`}
+        >
+          {PRAYERS.map((prayer) => (
+            <View key={prayer} style={styles.rate}>
+              <Text style={styles.muted} numberOfLines={1}>
+                {t(`prayers.${prayer}`)}
+              </Text>
+              {!tiny && (
+                <View style={styles.bar}>
+                  <View
+                    style={[
+                      styles.barFill,
+                      { width: `${Math.round(rates[prayer] * 100)}%` },
+                    ]}
+                  />
+                </View>
+              )}
+              <Text style={styles.rateValue}>{percent(rates[prayer])}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+      {rate !== null && previousRate !== null && (
+        <Text style={[styles.muted, styles.centre]}>
+          {t(`tracking.compare.${view.kind}`, {
+            now: percent(rate),
+            before: percent(previousRate),
+          })}
+          {rate > previousRate ? ' ▲' : rate < previousRate ? ' ▼' : ''}
+        </Text>
+      )}
       {!compact && (
         <Text style={[styles.muted, styles.centre]}>{t('tracking.hint')}</Text>
       )}
@@ -163,27 +254,60 @@ function TrackingScreen({
 
 function Stat({
   label,
+  accessibilityLabel,
   value,
   unit,
 }: {
   label: string;
+  /** Longer spoken label ("Bu ay kılınan"). */
+  accessibilityLabel?: string;
   value: number;
   unit: string;
 }) {
+  const { compact } = useFit();
   return (
     <View
       style={styles.stat}
       accessible
-      accessibilityLabel={`${label}: ${value} ${unit}`}
+      accessibilityLabel={`${accessibilityLabel ?? label}: ${value} ${unit}`}
     >
       <Text style={styles.muted}>{label}</Text>
-      <Text style={styles.number}>{value}</Text>
-      <Text style={styles.muted}>{unit}</Text>
+      {/* Short windows: number and unit on one line, so the three figures,
+          the shares per prayer and the comparison fit (NK-097). */}
+      {compact ? (
+        <Text style={styles.muted}>
+          <Text style={[styles.number, styles.numberCompact]}>{value}</Text>{' '}
+          {unit}
+        </Text>
+      ) : (
+        <>
+          <Text style={styles.number}>{value}</Text>
+          <Text style={styles.muted}>{unit}</Text>
+        </>
+      )}
     </View>
   );
 }
 
+/** How far back the current streak is counted. */
+const STREAK_DAYS = 400;
+
 const styles = StyleSheet.create({
+  rates: { flexDirection: 'row', gap: tokens.spacing.sm },
+  rate: { flex: 1, gap: 3, alignItems: 'flex-start' },
+  bar: {
+    alignSelf: 'stretch',
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: tokens.colors.inactive,
+    overflow: 'hidden',
+  },
+  barFill: { height: 4, backgroundColor: tokens.colors.primary },
+  rateValue: {
+    color: tokens.colors.text,
+    fontSize: tokens.typography.small,
+    fontWeight: '700',
+  },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -198,4 +322,5 @@ const styles = StyleSheet.create({
   // Start-aligned children, so numbers follow the reading direction (RTL).
   stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
   number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
+  numberCompact: { fontSize: 22 },
 });
