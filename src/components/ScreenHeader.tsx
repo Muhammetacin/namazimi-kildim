@@ -7,6 +7,7 @@ import { makeStyles } from '../theme/theme';
 import { Icon } from './Icon';
 import { SvgIcon } from './SvgIcon';
 import { useHeadingFont } from '../services/fonts';
+import { useFit } from './fit';
 
 type Props = {
   /** Muted location line (Saat, Vakitler). */
@@ -26,13 +27,18 @@ type Props = {
 export function ScreenHeader({ location, pin = false, title, action }: Props) {
   const styles = useStyles();
   const heading = useHeadingFont();
+  // Same title as Vakitler: smaller on short windows (NK-107).
+  const { compact } = useFit();
   const { t } = useTranslation();
   const router = useRouter();
   return (
     <View style={styles.row}>
       <View style={styles.start}>
         {title ? (
-          <Text accessibilityRole="header" style={[styles.title, heading]}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.title, compact && styles.compactTitle, heading]}
+          >
             {title}
           </Text>
         ) : (
@@ -74,6 +80,7 @@ const useStyles = makeStyles((c) => ({
     lineHeight: 31,
     fontWeight: '600',
   },
+  compactTitle: { fontSize: 20, lineHeight: 25 },
   settings: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
