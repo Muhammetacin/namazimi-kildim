@@ -1,6 +1,7 @@
 # NK-084: the abdest guide on Saat (continues after onboarding.yaml).
 # Opening it, stepping through the panels and "Abdestimi aldım", which
-# closes the window and records nothing.
+# closes the window and records nothing. The step caption is one accessible
+# element (title and text), so iOS reads it as one label: match its start.
 appId: com.namazimikildim.app
 name: Abdest guide
 ---
@@ -10,13 +11,13 @@ name: Abdest guide
     timeout: 20000
 - tapOn: 'Abdest rehberi'
 - assertVisible: 'Abdest alıyorum'
-- assertVisible: '1/8 · Niyet ve besmele'
+- assertVisible: '(?s)1/8 · Niyet ve besmele.*'
 - tapOn: 'Sonraki adım'
 - tapOn: 'Sonraki adım'
-- assertVisible: '3/8 · Ağız'
+- assertVisible: '(?s)3/8 · Ağız.*'
 - takeScreenshot: maestro-abdest
 - tapOn: 'Önceki adım'
-- assertVisible: '2/8 · Eller'
+- assertVisible: '(?s)2/8 · Eller.*'
 - tapOn: 'Abdestimi aldım'
 - assertNotVisible: 'Abdest alıyorum'
 - assertVisible: 'Bugün'
