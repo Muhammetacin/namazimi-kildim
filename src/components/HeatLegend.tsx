@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
-import { HEAT_SCALE, heatTextColor } from './heatmap';
+import { makeStyles, useColors } from '../theme/theme';
+import { heatScale, heatTextColor } from './heatmap';
 
 /** Legend square size: readable digits inside (NK-098). */
 export const LEGEND_SWATCH = 20;
@@ -11,6 +12,8 @@ export const LEGEND_SWATCH = 20;
  * in the same text colours as the day cells (NK-098).
  */
 export function HeatLegend() {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   return (
     <View
@@ -19,13 +22,13 @@ export function HeatLegend() {
       accessibilityRole="image"
       accessibilityLabel={t('tracking.legend')}
     >
-      {HEAT_SCALE.map((color, count) => (
+      {heatScale(colors).map((color, count) => (
         <View
           key={color}
           testID={`legend-${count}`}
           style={[styles.swatch, { backgroundColor: color }]}
         >
-          <Text style={[styles.digit, { color: heatTextColor(count) }]}>
+          <Text style={[styles.digit, { color: heatTextColor(count, colors) }]}>
             {count}
           </Text>
         </View>
@@ -34,7 +37,7 @@ export function HeatLegend() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   row: {
     flexDirection: 'row',
     gap: 4,
@@ -49,4 +52,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   digit: { fontSize: tokens.typography.small, fontWeight: '700' },
-});
+}));

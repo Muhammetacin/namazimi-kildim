@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 
 type Props = {
   count: number;
@@ -31,6 +31,8 @@ export function DayRing({
   accessibilityLabel,
   size = DAY_RING_SIZE,
 }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const dash = ringDash(count);
   const scale = size / DAY_RING_SIZE;
   return (
@@ -46,7 +48,7 @@ export function DayRing({
           cy={90}
           r={RADIUS}
           fill="none"
-          stroke={tokens.colors.inactive}
+          stroke={colors.inactive}
           strokeWidth={5}
         />
         {dash && (
@@ -56,7 +58,7 @@ export function DayRing({
             cy={90}
             r={RADIUS}
             fill="none"
-            stroke={tokens.colors.primary}
+            stroke={colors.primary}
             strokeWidth={5}
             strokeLinecap="round"
             strokeDasharray={dash}
@@ -85,7 +87,7 @@ export function DayRing({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   wrap: { alignSelf: 'center' },
   // Same placement as the v1.3 SVG text: count around the centre, label below.
   centre: {
@@ -93,6 +95,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  count: { color: tokens.colors.text },
-  label: { color: tokens.colors.muted },
-});
+  count: { color: c.text },
+  label: { color: c.muted },
+}));

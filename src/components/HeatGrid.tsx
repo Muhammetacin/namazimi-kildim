@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
 import { formatLongDate } from '../i18n/format';
-import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { heatColor, heatTextColor } from './heatmap';
 
 type Props = {
@@ -31,6 +31,8 @@ export function HeatGrid({
   today,
   onSelect,
 }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const [width, setWidth] = useState(0);
   const square = (width - 6 * GAP) / 7;
@@ -101,12 +103,17 @@ export function HeatGrid({
                   styles.cell,
                   cellSize,
                   styles.day,
-                  { backgroundColor: heatColor(count) },
+                  { backgroundColor: heatColor(count, colors) },
                   isToday && styles.today,
                   future && styles.future,
                 ]}
               >
-                <Text style={[styles.number, { color: heatTextColor(count) }]}>
+                <Text
+                  style={[
+                    styles.number,
+                    { color: heatTextColor(count, colors) },
+                  ]}
+                >
                   {Number(date.slice(8))}
                 </Text>
               </Pressable>
@@ -120,19 +127,19 @@ export function HeatGrid({
 
 const GAP = 4;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   grid: { gap: 4 },
   row: { flexDirection: 'row', gap: 4 },
   weekday: {
     flex: 1,
     textAlign: 'center',
     fontSize: 10,
-    color: tokens.colors.muted,
+    color: c.muted,
   },
   cell: { flex: 1 },
   square: { aspectRatio: 1 },
   day: { borderRadius: 3, alignItems: 'center', justifyContent: 'center' },
-  today: { borderWidth: 2, borderColor: tokens.colors.text },
+  today: { borderWidth: 2, borderColor: c.text },
   future: { opacity: 0.4 },
   number: { fontSize: 12 },
-});
+}));

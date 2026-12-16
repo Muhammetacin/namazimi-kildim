@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Linking,
   Platform,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -23,6 +22,7 @@ import {
 } from '../application/location';
 import type { AppState } from '../services/app-context';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { BackHeader } from './BackHeader';
 import { Button } from './Button';
 import { FitList, useFit } from './fit';
@@ -66,6 +66,8 @@ export function LocationPicker({
   position,
   onDone,
 }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const heading = useHeadingFont();
   const { t } = useTranslation();
   const { compact } = useFit();
@@ -168,7 +170,7 @@ export function LocationPicker({
       {/* While searching, the results need the room (no scrolling). */}
       {!compact && trimmed.length === 0 && (
         <View style={styles.icon}>
-          <SvgIcon name="pin" size={64} color={tokens.colors.primary} />
+          <SvgIcon name="pin" size={64} color={colors.primary} />
         </View>
       )}
       <View style={styles.centre}>
@@ -183,7 +185,7 @@ export function LocationPicker({
           value={query}
           onChangeText={setQuery}
           placeholder={t('location.search')}
-          placeholderTextColor={tokens.colors.muted}
+          placeholderTextColor={colors.muted}
           accessibilityLabel={t('location.search')}
           autoCorrect={false}
           autoCapitalize="none"
@@ -202,7 +204,7 @@ export function LocationPicker({
               ? t('location.locating')
               : t('location.useDeviceDetail')
           }
-          icon={<SvgIcon name="pin" size={20} color={tokens.colors.primary} />}
+          icon={<SvgIcon name="pin" size={20} color={colors.primary} />}
           disabled={gps === 'locating'}
           onPress={useDevice}
         />
@@ -271,30 +273,30 @@ export function LocationPicker({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   icon: { alignItems: 'center', marginTop: tokens.spacing.sm },
   centre: { alignItems: 'center', gap: 6 },
   heading: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 25,
     lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
-  muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
+  muted: { color: c.muted, fontSize: 14, textAlign: 'center' },
   centreText: { textAlign: 'center' },
   search: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     borderWidth: 1,
-    borderColor: tokens.colors.inputBorder,
+    borderColor: c.inputBorder,
     borderRadius: 10,
     paddingHorizontal: 13,
   },
   // The whole field shows focus (emerald border) instead of the browser ring.
   searchFocused: {
-    borderColor: tokens.colors.primary,
+    borderColor: c.primary,
     borderWidth: 2,
     paddingHorizontal: 12,
   },
@@ -303,7 +305,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: tokens.touchTarget,
     fontSize: 16,
-    color: tokens.colors.text,
+    color: c.text,
     // Web only: CSS `outline-style: none` (not in the native style types).
     ...(Platform.OS === 'web'
       ? ({ outlineStyle: 'none' } as unknown as TextStyle)
@@ -311,6 +313,6 @@ const styles = StyleSheet.create({
   },
   // Takes the height left over; results never scroll (FitList).
   cards: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: 8 },
-  alert: { color: tokens.colors.text, fontSize: 14 },
-  link: { color: tokens.colors.primary, fontSize: 14, fontWeight: '600' },
-});
+  alert: { color: c.text, fontSize: 14 },
+  link: { color: c.primary, fontSize: 14, fontWeight: '600' },
+}));

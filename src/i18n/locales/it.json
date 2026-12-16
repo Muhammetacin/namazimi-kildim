@@ -182,6 +182,12 @@
       "24h": "24 ore",
       "12h": "12 ore"
     },
+    "theme": "Aspetto",
+    "themes": {
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
     "selectHint": "Apre le opzioni",
     "restartForDirection": "La direzione del testo cambia alla prossima apertura dell'app.",
     "privacy": "Le tue preghiere registrate sono personali. Nessun account richiesto; i tuoi dati restano solo su questo dispositivo.",

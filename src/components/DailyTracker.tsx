@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { LocalDate } from '../domain/local-date';
 import { PRAYERS, type PrayerId } from '../domain/prayer';
 import { formatLongDate } from '../i18n/format';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { TrackingSquare } from './TrackingSquare';
 
 type Props = {
@@ -35,6 +36,7 @@ export function DailyTracker({
   hint = null,
   accessibilityHidden = false,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const dateText = formatLongDate(t, date);
   return (
@@ -93,28 +95,28 @@ export function DailyTracker({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   wrap: { gap: tokens.spacing.xs },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-  count: { color: tokens.colors.primary, fontSize: tokens.typography.small },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
+  count: { color: c.primary, fontSize: tokens.typography.small },
   five: { flexDirection: 'row' },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: tokens.colors.text, fontSize: 11, textAlign: 'center' },
+  label: { color: c.text, fontSize: 11, textAlign: 'center' },
   hint: {
     alignSelf: 'center',
     paddingHorizontal: tokens.spacing.sm,
     paddingVertical: 2,
     borderRadius: tokens.radius.small,
-    backgroundColor: tokens.colors.selected,
+    backgroundColor: c.selected,
   },
   hintText: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: tokens.typography.small,
     textAlign: 'center',
   },
-});
+}));

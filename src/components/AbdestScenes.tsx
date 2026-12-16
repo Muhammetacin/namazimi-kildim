@@ -1,5 +1,6 @@
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 /**
  * The abdest steps in the order of the owner's drawing (2026-12-02, second
@@ -44,6 +45,7 @@ export function AbdestScene({
   step: AbdestStep;
   width: number;
 }) {
+  const styles = useStyles();
   return (
     <View
       style={[styles.frame, { width, height: width / ABDEST_PANEL_ASPECT }]}
@@ -62,13 +64,13 @@ export function AbdestScene({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   frame: {
-    backgroundColor: tokens.colors.white,
+    backgroundColor: c.white,
     borderWidth: 2,
-    borderColor: tokens.colors.text,
+    borderColor: c.text,
     borderRadius: tokens.radius.small,
     overflow: 'hidden',
   },
   image: { width: '100%', height: '100%' },
-});
+}));

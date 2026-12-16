@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import {
   createExport,
@@ -23,6 +23,7 @@ import { useClock } from '../../src/services/clock';
 import { fileTransfer } from '../../src/services/file-transfer';
 import { privacyPolicyUrl } from '../../src/services/links';
 import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 
 /**
  * Ayarlar → Veri ve gizlilik: privacy, export and import (NK-051, NK-068)
@@ -46,6 +47,7 @@ type Ready = Extract<AppState, { status: 'ready' }>;
 type Notice = { text: string; alert?: boolean } | null;
 
 function DataBody({ app }: { app: Ready }) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const router = useRouter();
   const clock = useClock();
@@ -176,15 +178,15 @@ function DataBody({ app }: { app: Ready }) {
   );
 }
 
-const styles = StyleSheet.create({
-  muted: { color: tokens.colors.muted, fontSize: 13 },
-  text: { color: tokens.colors.text, fontSize: 14 },
+const useStyles = makeStyles((c) => ({
+  muted: { color: c.muted, fontSize: 13 },
+  text: { color: c.text, fontSize: 14 },
   confirm: {
     gap: tokens.spacing.sm,
     padding: tokens.spacing.md,
     borderRadius: tokens.radius.card,
-    backgroundColor: tokens.colors.card,
+    backgroundColor: c.card,
     borderWidth: 1,
-    borderColor: tokens.colors.border,
+    borderColor: c.border,
   },
-});
+}));

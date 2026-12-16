@@ -246,8 +246,10 @@ Not covered by any job:
 | NK-093 | Widget snapshot: two days of prayer starts (no Güneş), local day bounds across DST, today's n/5 only (no record times); written by the app                                                                                           | Jest (`tests/widget-snapshot.test.ts`, `tests/widget-sync.test.tsx`); native code compiled by the Android and iOS smoke builds |
 | NK-097 | Takip: current streak (unfinished today keeps it; past periods show the longest streak), share per prayer, comparison with the previous week/month/year; no "missed" figure; fits from 320 × 568 (bars and rule hidden below 600 pt) | Jest (`tests/statistics.test.ts`, `tests/tracking-screens.test.tsx`), Playwright `e2e/fit.spec.ts`                             |
 
+| NK-091 | Dark mode: Ayarlar → Genel → Görünüm (Sistem / Açık / Koyu, default Sistem); dark palette meets AA for text, muted, emerald, button ink and heatmap digits; every screen switches at once and fits; status bar, root view, browser theme colour and splash follow | Jest (`tests/theme.test.tsx`, `tests/palette.test.ts`), Playwright `e2e/fit.spec.ts` (dark 320 × 568 and 390 × 844) |
 Not covered by any job:
 
 - NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.
 - NK-099: heading fonts with very large system text sizes (Dynamic Type / font scale) on a phone. Owner device test.
+- NK-091: dark mode following the phone's setting while the app is open, the dark splash screen and status bar on an iPhone and an Android phone. Owner device test.
 - NK-093: the widgets themselves (adding them, the countdown, the switch at a prayer start and at midnight, after Kıldım, dark mode, Arabic) on an iPhone (home screen and Lock Screen) and an Android phone. Owner device test; the cloud session has no phone.

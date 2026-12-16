@@ -27,6 +27,8 @@ export const LANGUAGES = [
   'es',
 ] as const;
 export const TIME_FORMATS = ['24h', '12h'] as const;
+/** Light, dark or following the system (NK-091). */
+export const THEMES = ['system', 'light', 'dark'] as const;
 export const NOTIFICATION_LEAD_MINUTES = [0, 5, 15, 30] as const;
 export const NOTIFICATION_SOUNDS = ['soft', 'default', 'silent'] as const;
 
@@ -35,6 +37,7 @@ export type AsrSchool = (typeof ASR_SCHOOLS)[number];
 export type HighLatitudeRule = (typeof HIGH_LATITUDE_RULES)[number];
 export type Language = (typeof LANGUAGES)[number];
 export type TimeFormat = (typeof TIME_FORMATS)[number];
+export type Theme = (typeof THEMES)[number];
 export type NotificationLeadMinutes =
   (typeof NOTIFICATION_LEAD_MINUTES)[number];
 export type NotificationSound = (typeof NOTIFICATION_SOUNDS)[number];
@@ -68,6 +71,7 @@ export type Settings = {
   readonly notifications: NotificationSettings;
   readonly language: Language;
   readonly timeFormat: TimeFormat;
+  readonly theme: Theme;
 };
 
 /**
@@ -95,6 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   language: 'tr',
   timeFormat: '24h',
+  theme: 'system',
 };
 
 export type SettingsIssue = { readonly field: string };
@@ -284,6 +289,11 @@ export function decodeSettings(value: unknown): Decoded<Settings> {
         'timeFormat',
         issues,
       ),
+      // Settings saved before 3.0 have no theme: the default, no issue.
+      theme:
+        raw.theme === undefined
+          ? d.theme
+          : oneOf(THEMES, raw.theme, d.theme, 'theme', issues),
     },
     issues,
   };

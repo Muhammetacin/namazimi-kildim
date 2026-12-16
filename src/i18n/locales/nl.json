@@ -182,6 +182,12 @@
       "24h": "24 uur",
       "12h": "12 uur"
     },
+    "theme": "Weergave",
+    "themes": {
+      "system": "Systeem",
+      "light": "Licht",
+      "dark": "Donker"
+    },
     "selectHint": "Opent de keuzes",
     "restartForDirection": "De schrijfrichting verandert wanneer de app opnieuw wordt geopend.",
     "privacy": "Je gebedsregistraties zijn persoonlijk. Geen account nodig; je gegevens staan alleen op dit toestel.",

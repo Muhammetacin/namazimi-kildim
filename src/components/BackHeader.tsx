@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { useLayoutRtl } from './direction';
 import { SvgIcon } from './SvgIcon';
 
@@ -9,6 +10,8 @@ type Props = { title: string; fallback: string };
 
 /** "‹ Title" bar for sub-screens (Gün Detayı; later Konum, Bildirimler). */
 export function BackHeader({ title, fallback }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const router = useRouter();
   const rtl = useLayoutRtl();
@@ -25,7 +28,7 @@ export function BackHeader({ title, fallback }: Props) {
         {/* A drawn chevron at a visible size (owner feedback 2026-11-30);
             it points left, or right in RTL. */}
         <View style={rtl ? undefined : styles.mirror}>
-          <SvgIcon name="chevron" size={28} color={tokens.colors.text} />
+          <SvgIcon name="chevron" size={28} color={colors.text} />
         </View>
       </Pressable>
       <Text accessibilityRole="header" style={styles.title}>
@@ -36,7 +39,7 @@ export function BackHeader({ title, fallback }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -49,5 +52,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mirror: { transform: [{ scaleX: -1 }] },
-  title: { color: tokens.colors.text, fontSize: 14, fontWeight: '700' },
-});
+  title: { color: c.text, fontSize: 14, fontWeight: '700' },
+}));

@@ -9,6 +9,10 @@ import { onboardingSteps } from '../src/components/onboarding-navigation';
 import { testI18n } from './support/i18n';
 import { tokens } from '../src/theme/tokens';
 
+jest.mock('../src/theme/theme', () =>
+  jest.requireActual('./support/plain-theme').plainTheme(),
+);
+
 const labels = onboardingSteps.map((s) => testI18n.t(`onboarding.steps.${s}`));
 
 type El = { props: { children?: unknown; style?: unknown } };

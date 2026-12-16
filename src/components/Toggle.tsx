@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 type Props = {
   value: boolean;
@@ -10,6 +11,7 @@ type Props = {
 
 /** v1.3 toggle (41×24, emerald when on) with a 48 pt touch target. */
 export function Toggle({ value, onChange, label, disabled = false }: Props) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="switch"
@@ -30,7 +32,7 @@ export function Toggle({ value, onChange, label, disabled = false }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   target: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
@@ -42,16 +44,16 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 15,
     padding: 3,
-    backgroundColor: tokens.colors.toggleOff,
+    backgroundColor: c.toggleOff,
     flexDirection: 'row',
     justifyContent: 'flex-start',
   },
-  on: { backgroundColor: tokens.colors.primary, justifyContent: 'flex-end' },
+  on: { backgroundColor: c.primary, justifyContent: 'flex-end' },
   disabled: { opacity: 0.5 },
   knob: {
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: tokens.colors.white,
+    backgroundColor: c.white,
   },
-});
+}));

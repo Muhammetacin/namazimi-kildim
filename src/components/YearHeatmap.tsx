@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareLocalDates, type LocalDate } from '../domain/local-date';
-import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { heatColor, YEAR_CELL, YEAR_GAP, yearLayout } from './heatmap';
 
 type Props = {
@@ -48,6 +48,8 @@ export function YearHeatmap({
   onOpenMonth,
   onSelect,
 }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const { t } = useTranslation();
   const layout = yearLayout(year);
   const months = t('tracking.monthsShort', { returnObjects: true }) as string[];
@@ -109,7 +111,12 @@ export function YearHeatmap({
                     style={[
                       styles.cell,
                       size,
-                      { backgroundColor: heatColor(counts.get(date) ?? 0) },
+                      {
+                        backgroundColor: heatColor(
+                          counts.get(date) ?? 0,
+                          colors,
+                        ),
+                      },
                       date === today && styles.today,
                       future && styles.future,
                     ]}
@@ -124,7 +131,7 @@ export function YearHeatmap({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   hidden: {
     position: 'absolute',
     width: 1,
@@ -138,9 +145,9 @@ const styles = StyleSheet.create({
     height: LABEL_HEIGHT,
     justifyContent: 'center',
   },
-  monthText: { fontSize: 10, color: tokens.colors.muted },
+  monthText: { fontSize: 10, color: c.muted },
   columns: { flexDirection: 'row' },
   cell: { borderRadius: 2 },
-  today: { borderWidth: 1.5, borderColor: tokens.colors.text },
+  today: { borderWidth: 1.5, borderColor: c.text },
   future: { opacity: 0.4 },
-});
+}));

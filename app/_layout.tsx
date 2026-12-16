@@ -4,6 +4,7 @@ import { RotateNotice } from '../src/components/RotateNotice';
 import { UpdateBanner } from '../src/components/UpdateBanner';
 import { AppProviders } from '../src/services/app-providers';
 import { HeadingFontProvider } from '../src/services/fonts';
+import { AppThemeProvider } from '../src/services/theme';
 import { WidgetSync } from '../src/services/widget';
 import { registerServiceWorker } from '../src/services/pwa';
 
@@ -12,13 +13,16 @@ export default function RootLayout() {
   useEffect(() => registerServiceWorker(), []);
   return (
     <AppProviders>
-      {/* Brand font for headings: El Messiri, Amiri in Arabic (NK-099). */}
-      <HeadingFontProvider>
-        <AppTabs />
-        <UpdateBanner />
-        <RotateNotice />
-        <WidgetSync />
-      </HeadingFontProvider>
+      {/* Light or dark colours (NK-091). */}
+      <AppThemeProvider>
+        {/* Brand font for headings: El Messiri, Amiri in Arabic (NK-099). */}
+        <HeadingFontProvider>
+          <AppTabs />
+          <UpdateBanner />
+          <RotateNotice />
+          <WidgetSync />
+        </HeadingFontProvider>
+      </AppThemeProvider>
     </AppProviders>
   );
 }

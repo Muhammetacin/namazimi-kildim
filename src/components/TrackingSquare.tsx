@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { prayerFeedback, useReducedMotion } from '../services/feedback';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 type Props = {
   label: string;
@@ -25,6 +26,7 @@ export function TrackingSquare({
   feedback = true,
   inviting = false,
 }: Props) {
+  const styles = useStyles();
   const reduced = useReducedMotion();
   // 0 → 1 while the circle fills and the tick appears.
   const fill = useRef(new Animated.Value(recorded ? 1 : 0)).current;
@@ -89,7 +91,7 @@ export function TrackingSquare({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   target: {
     minWidth: tokens.touchTarget,
     minHeight: tokens.touchTarget,
@@ -101,7 +103,7 @@ const styles = StyleSheet.create({
     height: 28,
     // Round boxes (owner feedback 2026-11-30).
     borderRadius: 14,
-    backgroundColor: tokens.colors.inactive,
+    backgroundColor: c.inactive,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -111,10 +113,10 @@ const styles = StyleSheet.create({
   open: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: tokens.colors.muted,
+    borderColor: c.muted,
   },
   plus: {
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: 16,
     lineHeight: 18,
     fontWeight: '600',
@@ -122,9 +124,9 @@ const styles = StyleSheet.create({
   fill: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 14,
-    backgroundColor: tokens.colors.primary,
+    backgroundColor: c.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mark: { color: tokens.colors.white, fontWeight: '600' },
-});
+  mark: { color: c.white, fontWeight: '600' },
+}));

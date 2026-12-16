@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AbdestEntry } from '../src/components/AbdestEntry';
 import { Button } from '../src/components/Button';
@@ -30,6 +30,7 @@ import { useNow } from '../src/services/clock';
 import { prayerFeedback } from '../src/services/feedback';
 import { diagnoseRequested } from '../src/services/diagnose-launch';
 import { tokens } from '../src/theme/tokens';
+import { makeStyles } from '../src/theme/theme';
 import { useHeadingFont } from '../src/services/fonts';
 
 export default function Home() {
@@ -49,6 +50,7 @@ export default function Home() {
 }
 
 function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
+  const styles = useStyles();
   const heading = useHeadingFont();
   const { t, i18n } = useTranslation();
   const now = useNow();
@@ -206,7 +208,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   // Fixed at the bottom with a steady gap above the tab bar (NK-087).
   action: { paddingTop: tokens.spacing.sm, paddingBottom: tokens.spacing.lg },
   actionCompact: {
@@ -214,7 +216,7 @@ const styles = StyleSheet.create({
     paddingBottom: tokens.spacing.sm,
   },
   next: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: tokens.typography.caption,
     fontWeight: '600',
     textAlign: 'center',
@@ -224,15 +226,15 @@ const styles = StyleSheet.create({
   titleText: { flex: 1 },
   side: { width: tokens.touchTarget, alignItems: 'flex-end' },
   title: {
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: 25,
     lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
   muted: {
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: tokens.typography.small,
     textAlign: 'center',
   },
-});
+}));

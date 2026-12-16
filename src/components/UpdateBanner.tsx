@@ -1,13 +1,15 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { usePwa } from '../services/pwa';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 /**
  * Web only (NK-060): a new version is installed by the service worker; the
  * user decides when to reload, so nothing is lost while tapping.
  */
 export function UpdateBanner() {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { updateReady, applyUpdate } = usePwa();
   if (!updateReady) return null;
@@ -25,7 +27,7 @@ export function UpdateBanner() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   wrap: {
     position: 'absolute',
     left: tokens.spacing.md,
@@ -36,13 +38,13 @@ const styles = StyleSheet.create({
     gap: tokens.spacing.sm,
     paddingStart: tokens.spacing.md,
     borderRadius: tokens.radius.card,
-    backgroundColor: tokens.colors.text,
+    backgroundColor: c.text,
   },
-  text: { flex: 1, color: tokens.colors.white, fontSize: 14 },
+  text: { flex: 1, color: c.white, fontSize: 14 },
   button: {
     minHeight: tokens.touchTarget,
     paddingHorizontal: tokens.spacing.md,
     justifyContent: 'center',
   },
-  action: { color: tokens.colors.progress, fontSize: 15, fontWeight: '700' },
-});
+  action: { color: c.progress, fontSize: 15, fontWeight: '700' },
+}));

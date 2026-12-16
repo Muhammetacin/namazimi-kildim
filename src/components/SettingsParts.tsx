@@ -2,19 +2,20 @@ import type { ReactNode } from 'react';
 import {
   Platform,
   Pressable,
-  StyleSheet,
   Text,
   useWindowDimensions,
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { Chevron } from './Chevron';
 import { SvgIcon, type SvgIconName } from './SvgIcon';
 import { useFit } from './fit';
 
 /** Uppercase section heading ("KONUM") with even spacing (v1.3). */
 export function SectionHeading({ children }: { children: string }) {
+  const styles = useStyles();
   const { i18n } = useTranslation();
   return (
     <Text accessibilityRole="header" style={styles.heading}>
@@ -44,6 +45,7 @@ export function SettingRow({
   icon?: SvgIconName;
   children?: ReactNode;
 }) {
+  const styles = useStyles();
   const { width } = useWindowDimensions();
   const { compact } = useFit();
   const stacked = select && width < NARROW_WIDTH;
@@ -84,6 +86,7 @@ export function LinkRow({
   icon?: SvgIconName;
   onPress: () => void;
 }) {
+  const styles = useStyles();
   return (
     <Pressable
       accessibilityRole="button"
@@ -111,25 +114,27 @@ export function LinkRow({
 
 /** Icon in a tinted rounded square, so the menu scans quickly (NK-094). */
 function RowIcon({ name }: { name: SvgIconName }) {
+  const styles = useStyles();
+  const colors = useColors();
   return (
     <View style={styles.icon}>
-      <SvgIcon name={name} size={18} color={tokens.colors.primary} />
+      <SvgIcon name={name} size={18} color={colors.primary} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   icon: {
     width: 30,
     height: 30,
     borderRadius: 8,
-    backgroundColor: tokens.colors.selected,
+    backgroundColor: c.selected,
     alignItems: 'center',
     justifyContent: 'center',
   },
   heading: {
     marginTop: tokens.spacing.sm,
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: 11,
     fontWeight: '600',
     letterSpacing: 1.2,
@@ -141,7 +146,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 6,
     borderBottomWidth: 1,
-    borderBottomColor: tokens.colors.rowBorder,
+    borderBottomColor: c.rowBorder,
   },
   text: { flex: 1, gap: 2 },
   stacked: {
@@ -154,6 +159,6 @@ const styles = StyleSheet.create({
   stackedCompact: { gap: 2, paddingVertical: 4 },
   stackedText: { gap: 2 },
   stackedControl: { alignSelf: 'stretch' },
-  label: { color: tokens.colors.text, fontSize: 15 },
-  detail: { color: tokens.colors.muted, fontSize: tokens.typography.small },
-});
+  label: { color: c.text, fontSize: 15 },
+  detail: { color: c.muted, fontSize: tokens.typography.small },
+}));

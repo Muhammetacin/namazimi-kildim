@@ -1,5 +1,5 @@
 import Svg, { Circle, Path } from 'react-native-svg';
-import { tokens } from '../theme/tokens';
+import { useColors } from '../theme/theme';
 
 /** Line icons from Final Design v1.3 (24 grid, 1.5 stroke). */
 const shapes = {
@@ -78,11 +78,9 @@ export type SvgIconName = keyof typeof shapes;
 type Props = { name: SvgIconName; size?: number; color?: string };
 
 /** Decorative: hidden from screen readers; the surrounding text carries meaning. */
-export function SvgIcon({
-  name,
-  size = 22,
-  color = tokens.colors.muted,
-}: Props) {
+export function SvgIcon({ name, size = 22, color: colorProp }: Props) {
+  const colors = useColors();
+  const color = colorProp ?? colors.muted;
   const shape = shapes[name];
   return (
     <Svg

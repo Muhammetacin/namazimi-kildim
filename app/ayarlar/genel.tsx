@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Platform, StyleSheet, Text } from 'react-native';
+import { Platform, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { BackHeader } from '../../src/components/BackHeader';
 import { EmptyState } from '../../src/components/EmptyState';
@@ -9,16 +9,18 @@ import { LANGUAGE_OPTIONS } from '../../src/components/languages';
 import { Screen } from '../../src/components/Screen';
 import { Select } from '../../src/components/Select';
 import { SettingRow } from '../../src/components/SettingsParts';
-import { TIME_FORMATS, type Language } from '../../src/domain/settings';
+import { THEMES, TIME_FORMATS, type Language } from '../../src/domain/settings';
 import { isRtl } from '../../src/i18n';
 import { useApp } from '../../src/services/app-context';
-import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 
 /**
- * Ayarlar → Genel: language, 12/24 h and installing the web app (NK-048).
+ * Ayarlar → Genel: language, 12/24 h, light/dark (NK-091) and installing
+ * the web app (NK-048).
  * Changes are saved at once; "Tüm verileri sil" lives in Veri (NK-095).
  */
 export default function SettingsGeneral() {
+  const styles = useStyles();
   const app = useApp();
   const { t } = useTranslation();
   const [notice, setNotice] = useState<string | null>(null);
@@ -75,6 +77,21 @@ export default function SettingsGeneral() {
           }
         />
       </SettingRow>
+      <SettingRow label={t('settings.theme')} select>
+        <Select
+          label={t('settings.theme')}
+          value={settings.theme}
+          options={THEMES.map((theme) => ({
+            value: theme,
+            label: t(`settings.themes.${theme}`),
+          }))}
+          onChange={(theme) =>
+            void app
+              .updateSettings((current) => ({ ...current, theme }))
+              .catch(() => undefined)
+          }
+        />
+      </SettingRow>
       {notice && (
         <Text accessibilityLiveRegion="polite" style={styles.text}>
           {notice}
@@ -85,6 +102,6 @@ export default function SettingsGeneral() {
   );
 }
 
-const styles = StyleSheet.create({
-  text: { color: tokens.colors.text, fontSize: 14 },
-});
+const useStyles = makeStyles((c) => ({
+  text: { color: c.text, fontSize: 14 },
+}));

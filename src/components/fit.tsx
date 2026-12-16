@@ -6,6 +6,7 @@ import {
   type LayoutChangeEvent,
 } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 /**
  * Every screen fits the window without scrolling (owner decision
@@ -50,6 +51,7 @@ export function FitBox({
   align?: 'centre' | 'top';
   children: (width: number) => ReactNode;
 }) {
+  const styles = useStyles();
   const [box, setBox] = useState<{ width: number; height: number } | null>(
     null,
   );
@@ -83,10 +85,11 @@ export function FitBox({
 
 /** Takes the height left on the screen (pushes what follows down). */
 export function Spacer() {
+  const styles = useStyles();
   return <View style={styles.spacer} />;
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   box: {
     flexGrow: 1,
     flexShrink: 1,
@@ -103,7 +106,7 @@ const styles = StyleSheet.create({
   top: { justifyContent: 'flex-start' },
   spacer: { flexGrow: 1 },
   list: { flexGrow: 1, flexShrink: 1, flexBasis: 0, overflow: 'hidden' },
-});
+}));
 
 /**
  * Shows as many items as fit in the height left on the screen, never a
@@ -120,6 +123,7 @@ export function FitList<T>({
   renderItem: (item: T) => ReactNode;
   more?: ReactNode;
 }) {
+  const styles = useStyles();
   const [height, setHeight] = useState<number | null>(null);
   // Measured heights per shown item: titles can wrap to two lines.
   const [heights, setHeights] = useState<Record<number, number>>({});

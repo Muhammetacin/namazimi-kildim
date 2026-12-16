@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { tokens } from '../theme/tokens';
+import { Pressable, Text, View } from 'react-native';
+import { makeStyles } from '../theme/theme';
 
 type Option<T extends string> = { value: T; label: string };
 type Props<T extends string> = {
@@ -14,6 +14,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
 }: Props<T>) {
+  const styles = useStyles();
   return (
     <View style={styles.track} accessibilityRole="tablist">
       {options.map((option) => {
@@ -37,10 +38,10 @@ export function SegmentedControl<T extends string>({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   track: {
     flexDirection: 'row',
-    backgroundColor: tokens.colors.segment,
+    backgroundColor: c.segment,
     borderRadius: 8,
     padding: 3,
     gap: 3,
@@ -52,7 +53,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: tokens.colors.background },
-  label: { color: tokens.colors.text, fontSize: 14 },
-  selectedLabel: { color: tokens.colors.primary, fontWeight: '600' },
-});
+  selected: { backgroundColor: c.background },
+  label: { color: c.text, fontSize: 14 },
+  selectedLabel: { color: c.primary, fontWeight: '600' },
+}));

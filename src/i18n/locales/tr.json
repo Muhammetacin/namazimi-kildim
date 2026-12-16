@@ -182,6 +182,12 @@
       "24h": "24 saat",
       "12h": "12 saat"
     },
+    "theme": "Görünüm",
+    "themes": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
     "selectHint": "Seçenekleri açar",
     "restartForDirection": "Yazı yönü uygulama yeniden açıldığında değişir.",
     "privacy": "İbadet kayıtları kişiseldir. Üyelik gerekmez; verilerin yalnızca bu cihazda saklanır.",

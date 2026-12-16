@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../src/components/Button';
 import { EmptyState } from '../../src/components/EmptyState';
@@ -12,11 +12,12 @@ import {
   WelcomeDial,
 } from '../../src/components/WelcomeDial';
 import { useApp } from '../../src/services/app-context';
-import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 import { useHeadingFont } from '../../src/services/fonts';
 
 /** Karşılama (NK-044) with the language choice (NK-045), step 1/3. */
 export default function Welcome() {
+  const styles = useStyles();
   const heading = useHeadingFont();
   const app = useApp();
   const router = useRouter();
@@ -70,16 +71,16 @@ export default function Welcome() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   centre: { alignItems: 'center', gap: 6 },
   title: {
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: 25,
     lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
   centreText: { textAlign: 'center' },
-  tagline: { color: tokens.colors.text, fontSize: 16, fontWeight: '700' },
-  muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
-});
+  tagline: { color: c.text, fontSize: 16, fontWeight: '700' },
+  muted: { color: c.muted, fontSize: 14, textAlign: 'center' },
+}));

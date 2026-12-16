@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { Screen } from '../src/components/Screen';
 import { checkCitySearch } from '../src/domain/city-self-test';
 import { runSelfTest } from '../src/domain/self-test';
 import { cityCatalog } from '../src/services/cities';
 import { tokens } from '../src/theme/tokens';
+import { makeStyles } from '../src/theme/theme';
 
 /**
  * Hidden "diagnose" screen (deep link namazimikildim://diagnose), not reachable
@@ -12,6 +13,7 @@ import { tokens } from '../src/theme/tokens';
  * Adhan and the lazily loaded city dataset on Hermes. No personal data.
  */
 export default function Diagnose() {
+  const styles = useStyles();
   const result = runSelfTest();
   const [cities, setCities] = useState<'loading' | 'ok' | 'failed'>('loading');
 
@@ -49,6 +51,6 @@ export default function Diagnose() {
   );
 }
 
-const styles = StyleSheet.create({
-  text: { color: tokens.colors.text, fontSize: tokens.typography.heading },
-});
+const useStyles = makeStyles((c) => ({
+  text: { color: c.text, fontSize: tokens.typography.heading },
+}));

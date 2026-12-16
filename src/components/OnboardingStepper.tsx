@@ -1,10 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { normalizeStep } from './stepper-state';
 
 type Props = { steps: readonly string[]; current: number };
 
 export function OnboardingStepper({ steps, current }: Props) {
+  const styles = useStyles();
   if (steps.length === 0) return null;
   const active = normalizeStep(current, steps.length);
 
@@ -53,11 +55,11 @@ export function OnboardingStepper({ steps, current }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   row: { flexDirection: 'row' },
   step: { flex: 1, alignItems: 'center', gap: tokens.spacing.xs },
   track: { flexDirection: 'row', alignItems: 'center', width: '100%' },
-  line: { flex: 1, height: 1, backgroundColor: tokens.colors.stepLine },
+  line: { flex: 1, height: 1, backgroundColor: c.stepLine },
   hidden: { opacity: 0 },
   circle: {
     minWidth: 32,
@@ -65,26 +67,26 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1.5,
     paddingHorizontal: tokens.spacing.xs,
-    borderColor: tokens.colors.stepBorder,
+    borderColor: c.stepBorder,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: tokens.colors.background,
+    backgroundColor: c.background,
   },
   circleDone: {
-    backgroundColor: tokens.colors.progress,
-    borderColor: tokens.colors.progress,
+    backgroundColor: c.progress,
+    borderColor: c.progress,
   },
   circleActive: {
-    backgroundColor: tokens.colors.primary,
-    borderColor: tokens.colors.primary,
+    backgroundColor: c.primary,
+    borderColor: c.primary,
   },
-  number: { color: tokens.colors.muted, fontWeight: '600' },
-  numberDone: { color: tokens.colors.primary },
-  numberActive: { color: tokens.colors.white },
+  number: { color: c.muted, fontWeight: '600' },
+  numberDone: { color: c.primary },
+  numberActive: { color: c.white },
   label: {
-    color: tokens.colors.muted,
+    color: c.muted,
     fontSize: tokens.typography.caption,
     textAlign: 'center',
   },
-  labelActive: { color: tokens.colors.primary, fontWeight: '600' },
-});
+  labelActive: { color: c.primary, fontWeight: '600' },
+}));

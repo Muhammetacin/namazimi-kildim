@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { tokens } from '../theme/tokens';
+import { useColors } from '../theme/theme';
 import { useLayoutRtl } from './direction';
 import { SvgIcon } from './SvgIcon';
 
@@ -8,10 +8,11 @@ import { SvgIcon } from './SvgIcon';
  * of the visible label (axe label-content-name-mismatch). Mirrored in RTL.
  */
 export function Chevron() {
+  const colors = useColors();
   const rtl = useLayoutRtl();
   return (
     <View style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
-      <SvgIcon name="chevron" size={18} color={tokens.colors.muted} />
+      <SvgIcon name="chevron" size={18} color={colors.muted} />
     </View>
   );
 }

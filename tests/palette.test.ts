@@ -1,5 +1,5 @@
-import { HEAT_SCALE, heatTextColor } from '../src/components/heatmap';
-import { palette } from '../src/theme/palette';
+import { heatScale, heatTextColor } from '../src/components/heatmap';
+import { darkPalette, palette } from '../src/theme/palette';
 
 test('preserves approved primary design tokens', () => {
   expect(palette.background).toBe('#F5EEE3');
@@ -74,7 +74,41 @@ test.each([0, 1, 2, 3, 4, 5])(
   'heatmap digit on scale step %i meets WCAG AA (NK-098)',
   (count) => {
     expect(
-      contrast(heatTextColor(count), HEAT_SCALE[count]),
+      contrast(heatTextColor(count, palette), heatScale(palette)[count]),
     ).toBeGreaterThanOrEqual(4.5);
   },
 );
+
+describe('dark palette (NK-091)', () => {
+  const d = darkPalette;
+  test('has the same colour names as the light palette', () => {
+    expect(Object.keys(d).sort()).toEqual(Object.keys(palette).sort());
+  });
+  test.each([d.background, d.card, d.activeRow])(
+    'text, muted and emerald meet WCAG AA on %s',
+    (surface) => {
+      expect(contrast(d.text, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(d.muted, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(d.primary, surface)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+  test('button ink meets WCAG AA on emerald and water', () => {
+    expect(contrast(d.white, d.primary)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(d.white, d.water)).toBeGreaterThanOrEqual(4.5);
+  });
+  test('kerahat, water and danger reach 3:1 on the dark surfaces', () => {
+    for (const surface of [d.background, d.card]) {
+      expect(contrast(d.kerahat, surface)).toBeGreaterThanOrEqual(3);
+      expect(contrast(d.water, surface)).toBeGreaterThanOrEqual(3);
+      expect(contrast(d.danger, surface)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+  test.each([0, 1, 2, 3, 4, 5])(
+    'heatmap digit on dark step %i meets WCAG AA',
+    (count) => {
+      expect(
+        contrast(heatTextColor(count, d), heatScale(d)[count]),
+      ).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+});

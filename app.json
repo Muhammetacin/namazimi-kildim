@@ -3,7 +3,7 @@
     "name": "Namazımı Kıldım!",
     "slug": "namazimi-kildim",
     "scheme": "namazimikildim",
-    "version": "2.12.0",
+    "version": "2.13.0",
     "orientation": "portrait",
     "plugins": [
       "expo-router",
@@ -32,7 +32,11 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 180,
           "backgroundColor": "#F5EEE3",
-          "resizeMode": "contain"
+          "resizeMode": "contain",
+          "dark": {
+            "image": "./assets/images/splash-icon.png",
+            "backgroundColor": "#111A16"
+          }
         }
       ],
       "expo-font",
@@ -73,7 +77,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "icon": "./assets/images/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "experiments": {
       "baseUrl": "/namazimi-kildim"
     },

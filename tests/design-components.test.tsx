@@ -9,6 +9,10 @@ import { TrackingSquare } from '../src/components/TrackingSquare';
 import { prayerFeedback } from '../src/services/feedback';
 import { tokens } from '../src/theme/tokens';
 
+jest.mock('../src/theme/theme', () =>
+  jest.requireActual('./support/plain-theme').plainTheme(),
+);
+
 jest.mock('../src/services/feedback', () => ({
   ...jest.requireActual('../src/services/feedback'),
   prayerFeedback: { confirm: jest.fn() },

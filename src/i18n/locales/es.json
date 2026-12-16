@@ -182,6 +182,12 @@
       "24h": "24 horas",
       "12h": "12 horas"
     },
+    "theme": "Apariencia",
+    "themes": {
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
     "selectHint": "Abre las opciones",
     "restartForDirection": "La dirección del texto cambia al volver a abrir la app.",
     "privacy": "Tus oraciones registradas son personales. No necesitas cuenta; tus datos se guardan solo en este dispositivo.",

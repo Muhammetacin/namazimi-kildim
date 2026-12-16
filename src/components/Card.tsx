@@ -1,17 +1,19 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 
 export function Card({ children }: { children: ReactNode }) {
+  const styles = useStyles();
   return <View style={styles.card}>{children}</View>;
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   card: {
     borderWidth: 1,
-    borderColor: tokens.colors.border,
+    borderColor: c.border,
     borderRadius: tokens.radius.card,
     padding: tokens.spacing.md,
     gap: tokens.spacing.sm,
   },
-});
+}));

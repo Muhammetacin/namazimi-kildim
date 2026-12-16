@@ -182,6 +182,12 @@
       "24h": "24 heures",
       "12h": "12 heures"
     },
+    "theme": "Apparence",
+    "themes": {
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
     "selectHint": "Ouvre les options",
     "restartForDirection": "Le sens d'écriture change à la prochaine ouverture de l'app.",
     "privacy": "Tes prières enregistrées sont personnelles. Aucun compte requis ; tes données restent uniquement sur cet appareil.",

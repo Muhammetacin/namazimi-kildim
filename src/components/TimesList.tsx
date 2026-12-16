@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { LocalDate } from '../domain/local-date';
 import { isPrayerId, type PrayerId } from '../domain/prayer';
@@ -9,6 +9,7 @@ import {
 } from '../domain/prayer-times';
 import { formatLongDate } from '../i18n/format';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { useFit } from './fit';
 
 import { SvgIcon } from './SvgIcon';
@@ -61,6 +62,7 @@ export function TimesList({
   onToggle,
   date,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   // Lower rows on short windows, so the six rows fit without scrolling.
   const { compact } = useFit();
@@ -124,36 +126,36 @@ export function TimesList({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   list: { gap: 10 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     borderWidth: 1,
-    borderColor: tokens.colors.rowBorder,
+    borderColor: c.rowBorder,
     borderRadius: tokens.radius.card,
     paddingHorizontal: 14,
     paddingVertical: 4,
-    backgroundColor: tokens.colors.card,
+    backgroundColor: c.card,
     minHeight: TIME_ROW_HEIGHT,
   },
   compactRow: { minHeight: COMPACT_ROW_HEIGHT, paddingVertical: 1 },
   compactList: { gap: 4 },
   compactMeta: { height: 11, lineHeight: 11, fontSize: 10 },
   activeRow: {
-    backgroundColor: tokens.colors.activeRow,
-    borderColor: tokens.colors.activeRowBorder,
+    backgroundColor: c.activeRow,
+    borderColor: c.activeRowBorder,
   },
   labels: { flex: 1, justifyContent: 'center' },
   balance: { height: META_LINE },
-  name: { color: tokens.colors.text, fontSize: 14, fontWeight: '600' },
+  name: { color: c.text, fontSize: 14, fontWeight: '600' },
   meta: {
     height: META_LINE,
     lineHeight: META_LINE,
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: 11,
   },
-  time: { color: tokens.colors.text, fontSize: 14, fontWeight: '700' },
+  time: { color: c.text, fontSize: 14, fontWeight: '700' },
   placeholder: { width: tokens.touchTarget },
-});
+}));

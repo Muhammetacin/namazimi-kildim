@@ -2,7 +2,7 @@ import {
   datesOf,
   heatColor,
   heatTextColor,
-  HEAT_SCALE,
+  heatScale,
   leadingBlanks,
   periodLabel,
   periodOf,
@@ -17,6 +17,9 @@ import { testI18n } from './support/i18n';
 const d = localDate;
 const t = testI18n.t;
 
+const HEAT_SCALE = heatScale(tokens.colors);
+const c = tokens.colors;
+
 describe('colour scale', () => {
   test('six steps from 0 to 5 in v1.3 colours', () => {
     expect(HEAT_SCALE).toEqual([
@@ -27,15 +30,17 @@ describe('colour scale', () => {
       '#36835A',
       '#086347',
     ]);
-    [0, 1, 2, 3, 4, 5].forEach((n) => expect(heatColor(n)).toBe(HEAT_SCALE[n]));
-    expect(heatColor(-1)).toBe(HEAT_SCALE[0]);
-    expect(heatColor(7)).toBe(HEAT_SCALE[5]);
+    [0, 1, 2, 3, 4, 5].forEach((n) =>
+      expect(heatColor(n, c)).toBe(HEAT_SCALE[n]),
+    );
+    expect(heatColor(-1, c)).toBe(HEAT_SCALE[0]);
+    expect(heatColor(7, c)).toBe(HEAT_SCALE[5]);
   });
   test('day number is white on the two darkest cells', () => {
-    expect([0, 1, 2, 3].map(heatTextColor)).toEqual(
+    expect([0, 1, 2, 3].map((n) => heatTextColor(n, c))).toEqual(
       Array(4).fill(tokens.colors.text),
     );
-    expect([4, 5].map(heatTextColor)).toEqual([
+    expect([4, 5].map((n) => heatTextColor(n, c))).toEqual([
       tokens.colors.white,
       tokens.colors.white,
     ]);

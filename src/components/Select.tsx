@@ -3,12 +3,12 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   useWindowDimensions,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { tokens } from '../theme/tokens';
+import { makeStyles } from '../theme/theme';
 import { NARROW_WIDTH } from './SettingsParts';
 import { useFit } from './fit';
 import { useLayoutRtl } from './direction';
@@ -37,6 +37,7 @@ export function Select<T extends string>({
   options,
   onChange,
 }: Props<T>) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   // On narrow phones the row stacks and the select takes the full width.
@@ -124,7 +125,7 @@ export function Select<T extends string>({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   box: {
     // Equal width for every select (v1.3); proportional so the label next to
     // it keeps room on 320 pt phones.
@@ -135,13 +136,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     borderWidth: 1,
-    borderColor: tokens.colors.inputBorder,
+    borderColor: c.inputBorder,
     borderRadius: 10,
     paddingHorizontal: 10,
   },
   fill: { width: '100%', maxWidth: '100%' },
-  value: { flex: 1, color: tokens.colors.text, fontSize: 12 },
-  caret: { color: tokens.colors.muted, fontSize: 12 },
+  value: { flex: 1, color: c.text, fontSize: 12 },
+  caret: { color: c.muted, fontSize: 12 },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(64,54,43,0.35)',
@@ -154,24 +155,24 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '100%',
-    backgroundColor: tokens.colors.background,
+    backgroundColor: c.background,
     borderRadius: tokens.radius.card,
     padding: tokens.spacing.md,
     gap: tokens.spacing.sm,
   },
-  title: { color: tokens.colors.text, fontSize: 17, fontWeight: '700' },
+  title: { color: c.text, fontSize: 17, fontWeight: '700' },
   option: {
     minHeight: tokens.touchTarget,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     borderBottomWidth: 1,
-    borderBottomColor: tokens.colors.rowBorder,
+    borderBottomColor: c.rowBorder,
   },
   optionLabel: {
     flex: 1,
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: tokens.typography.body,
   },
-  radio: { color: tokens.colors.primary, fontSize: 16 },
-});
+  radio: { color: c.primary, fontSize: 16 },
+}));

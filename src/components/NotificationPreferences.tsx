@@ -1,4 +1,4 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { PRAYERS } from '../domain/prayer';
 import {
@@ -8,6 +8,7 @@ import {
 } from '../domain/settings';
 import type { AppState } from '../services/app-context';
 import { tokens } from '../theme/tokens';
+import { makeStyles, useColors } from '../theme/theme';
 import { BackHeader } from './BackHeader';
 import { Button } from './Button';
 import { OnboardingSteps } from './OnboardingSteps';
@@ -38,6 +39,8 @@ type Props = {
  * system permission and scheduling are Epic 08 (NK-052).
  */
 export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
+  const styles = useStyles();
+  const colors = useColors();
   const heading = useHeadingFont();
   const { t } = useTranslation();
   const { compact } = useFit();
@@ -63,7 +66,7 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
           screen title (NK-096). */}
       {!compact && mode === 'onboarding' && (
         <View style={styles.icon}>
-          <SvgIcon name="bell" size={56} color={tokens.colors.primary} />
+          <SvgIcon name="bell" size={56} color={colors.primary} />
         </View>
       )}
       {mode === 'onboarding' && (
@@ -192,20 +195,20 @@ export function NotificationPreferences({ app, mode, onDone, onSkip }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   icon: { alignItems: 'center', marginTop: tokens.spacing.sm },
   centre: { alignItems: 'center', gap: 6 },
   heading: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: 25,
     lineHeight: 31,
     fontWeight: '600',
     textAlign: 'center',
   },
-  muted: { color: tokens.colors.muted, fontSize: 14, textAlign: 'center' },
+  muted: { color: c.muted, fontSize: 14, textAlign: 'center' },
   five: { flexDirection: 'row' },
   pair: { flexDirection: 'row', gap: tokens.spacing.sm },
   half: { flex: 1 },
   column: { flex: 1, alignItems: 'center' },
-  label: { color: tokens.colors.text, fontSize: 11 },
-});
+  label: { color: c.text, fontSize: 11 },
+}));

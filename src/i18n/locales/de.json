@@ -182,6 +182,12 @@
       "24h": "24 Stunden",
       "12h": "12 Stunden"
     },
+    "theme": "Darstellung",
+    "themes": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
     "selectHint": "Öffnet die Auswahl",
     "restartForDirection": "Die Schreibrichtung ändert sich beim nächsten Öffnen der App.",
     "privacy": "Deine Gebetseinträge sind persönlich. Kein Konto nötig; deine Daten bleiben nur auf diesem Gerät.",

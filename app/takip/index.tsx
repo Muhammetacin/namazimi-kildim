@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { ArrowButton } from '../../src/components/ArrowButton';
 import { EmptyState } from '../../src/components/EmptyState';
@@ -40,6 +40,7 @@ import {
 } from '../../src/services/app-context';
 import { useNow } from '../../src/services/clock';
 import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 
 export default function Tracking() {
   const app = useApp();
@@ -62,6 +63,7 @@ function TrackingScreen({
 }: {
   app: Extract<AppState, { status: 'ready' }>;
 }) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const router = useRouter();
   const now = useNow();
@@ -264,6 +266,7 @@ function Stat({
   value: number;
   unit: string;
 }) {
+  const styles = useStyles();
   const { compact } = useFit();
   return (
     <View
@@ -300,19 +303,19 @@ const DOWN = '\u00A0\u25BC';
 /** How far back the current streak is counted. */
 const STREAK_DAYS = 400;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles((c) => ({
   rates: { flexDirection: 'row', gap: tokens.spacing.sm },
   rate: { flex: 1, gap: 3, alignItems: 'flex-start' },
   bar: {
     alignSelf: 'stretch',
     height: 4,
     borderRadius: 2,
-    backgroundColor: tokens.colors.inactive,
+    backgroundColor: c.inactive,
     overflow: 'hidden',
   },
-  barFill: { height: 4, backgroundColor: tokens.colors.primary },
+  barFill: { height: 4, backgroundColor: c.primary },
   rateValue: {
-    color: tokens.colors.text,
+    color: c.text,
     fontSize: tokens.typography.small,
     fontWeight: '700',
   },
@@ -323,12 +326,12 @@ const styles = StyleSheet.create({
     gap: tokens.spacing.sm,
   },
   period: { flex: 1, alignItems: 'center' },
-  bold: { color: tokens.colors.text, fontSize: 15, fontWeight: '700' },
-  muted: { color: tokens.colors.muted, fontSize: tokens.typography.small },
+  bold: { color: c.text, fontSize: 15, fontWeight: '700' },
+  muted: { color: c.muted, fontSize: tokens.typography.small },
   centre: { textAlign: 'center' },
-  line: { height: 1, backgroundColor: tokens.colors.rowBorder },
+  line: { height: 1, backgroundColor: c.rowBorder },
   // Start-aligned children, so numbers follow the reading direction (RTL).
   stat: { flex: 1, gap: 2, alignItems: 'flex-start' },
-  number: { color: tokens.colors.primary, fontSize: 28, fontWeight: '700' },
+  number: { color: c.primary, fontSize: 28, fontWeight: '700' },
   numberCompact: { fontSize: 22 },
-});
+}));

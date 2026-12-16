@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { applyDeviceLocation } from '../../src/application/location';
 import { BackHeader } from '../../src/components/BackHeader';
@@ -21,7 +21,7 @@ import { Toggle } from '../../src/components/Toggle';
 import { useApp, type AppState } from '../../src/services/app-context';
 import { appVersion } from '../../src/services/app-version';
 import { cityCatalog, deviceLocation } from '../../src/services/cities';
-import { tokens } from '../../src/theme/tokens';
+import { makeStyles } from '../../src/theme/theme';
 import { useHeadingFont } from '../../src/services/fonts';
 
 /**
@@ -45,6 +45,7 @@ export default function SettingsScreen() {
 type Ready = Extract<AppState, { status: 'ready' }>;
 
 function SettingsMenu({ app }: { app: Ready }) {
+  const styles = useStyles();
   const heading = useHeadingFont();
   const { t } = useTranslation();
   const router = useRouter();
@@ -153,14 +154,14 @@ function SettingsMenu({ app }: { app: Ready }) {
   );
 }
 
-const styles = StyleSheet.create({
-  muted: { color: tokens.colors.muted, fontSize: 13 },
-  text: { color: tokens.colors.text, fontSize: 14 },
+const useStyles = makeStyles((c) => ({
+  muted: { color: c.muted, fontSize: 13 },
+  text: { color: c.text, fontSize: 14 },
   footer: { alignItems: 'center', gap: 2 },
   brand: {
-    color: tokens.colors.primary,
+    color: c.primary,
     fontSize: 15,
     lineHeight: 19,
     fontWeight: '700',
   },
-});
+}));
