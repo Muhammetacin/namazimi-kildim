@@ -23,3 +23,9 @@ help, not a tracker: it keeps no record and has no counter.
   Diyanet meaning. In the Arabic interface the prayer is its own meaning, so
   the Latin reading and the gloss are left out.
 - On short windows the meaning is left out so the window never scrolls.
+
+## "Abdestimi aldım" (NK-082)
+
+The turquoise button at the bottom of the window (white on `#0E7C86`,
+4.9 : 1) closes it. Owner decision 2026-12-16: there is **no abdest counter**
+and nothing is stored, so there is nothing to back up, delete or undo.
