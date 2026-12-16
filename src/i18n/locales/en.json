@@ -64,7 +64,10 @@
     "markPrayed": "✓ Prayed",
     "marked": "✓ Alhamdulillah, prayed",
     "notYet": "Not prayer time yet",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Next: {{prayer}} {{time}}",
+    "trackerHint": "Tap a circle to mark a prayer you prayed earlier",
+    "trackerHintClose": "Closes the tip"
   },
   "times": {
     "title": "Prayer Times",

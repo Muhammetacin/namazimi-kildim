@@ -64,7 +64,10 @@
     "markPrayed": "✓ Prière faite",
     "marked": "✓ Alhamdoulillah, prière faite",
     "notYet": "Pas encore l'heure de la prière",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Prochaine : {{prayer}} {{time}}",
+    "trackerHint": "Touchez un cercle pour cocher une prière déjà accomplie",
+    "trackerHintClose": "Ferme le conseil"
   },
   "times": {
     "title": "Horaires de prière",

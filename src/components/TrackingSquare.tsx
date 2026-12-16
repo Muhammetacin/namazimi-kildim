@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { prayerFeedback, useReducedMotion } from '../services/feedback';
 import { tokens } from '../theme/tokens';
 
@@ -10,6 +10,8 @@ type Props = {
   disabled?: boolean;
   /** Haptic tap when marking; off for settings that reuse the circle. */
   feedback?: boolean;
+  /** Open ring with "+", so an empty circle looks tappable (NK-089). */
+  inviting?: boolean;
 };
 
 /** Confirmation animation length (NK-086: at most 400 ms). */
@@ -21,6 +23,7 @@ export function TrackingSquare({
   onPress,
   disabled = false,
   feedback = true,
+  inviting = false,
 }: Props) {
   const reduced = useReducedMotion();
   // 0 → 1 while the circle fills and the tick appears.
@@ -60,7 +63,19 @@ export function TrackingSquare({
       }}
       style={styles.target}
     >
-      <View style={[styles.square, !recorded && styles.open]}>
+      <View
+        style={[styles.square, !recorded && inviting && styles.open]}
+        testID={!recorded && inviting ? 'tracking-open' : undefined}
+      >
+        {!recorded && inviting && (
+          <Text
+            style={styles.plus}
+            importantForAccessibility="no"
+            accessibilityElementsHidden
+          >
+            +
+          </Text>
+        )}
         {recorded && (
           <Animated.View
             testID="tracking-fill"
@@ -91,7 +106,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  open: {},
+  // Muted ring (4.5 : 1 on paper) on the page colour instead of a filled
+  // disc, with a "+": tapping marks a missed prayer (NK-089).
+  open: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: tokens.colors.muted,
+  },
+  plus: {
+    color: tokens.colors.muted,
+    fontSize: 16,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
   fill: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 14,

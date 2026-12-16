@@ -64,7 +64,10 @@
     "markPrayed": "✓ صلّيت",
     "marked": "✓ الحمد لله، صلّيت",
     "notYet": "لم يحن وقت الصلاة بعد",
-    "dialLabel": "{{title}}، {{detail}}"
+    "dialLabel": "{{title}}، {{detail}}",
+    "nextPrayer": "التالية: {{prayer}} {{time}}",
+    "trackerHint": "المس دائرة لتسجيل صلاة أديتها من قبل",
+    "trackerHintClose": "يغلق التلميح"
   },
   "times": {
     "title": "مواقيت الصلاة",

@@ -343,3 +343,26 @@ test('abdest steps: eight panels in order with ‹ › (NK-083)', async () => {
   fireEvent.press(home().getByRole('button', { name: 'Abdest rehberi' }));
   expect(screen.getByTestId('abdest-scene-intention')).toBeTruthy();
 });
+
+test('next prayer line; after Yatsı tomorrow’s Sabah (NK-088)', async () => {
+  const { home } = app('2026-11-28T12:00:00Z'); // 13:00 Brussels, Öğle
+  await ready();
+  expect(home().getByText(/^Sonraki: İkindi \d\d:\d\d$/)).toBeTruthy();
+});
+
+test('open circles with "+" and a one-time tip that a tap closes (NK-089)', async () => {
+  const { home, backend } = app('2026-11-28T12:00:00Z');
+  await ready();
+  expect(home().getAllByTestId('tracking-open')).toHaveLength(5);
+  const tip = 'Daha önce kıldığın bir vakti işaretlemek için daireye dokun';
+  expect(home().getByText(tip)).toBeTruthy();
+  fireEvent.press(home().getByLabelText('Sabah, 28 Kasım 2026'));
+  await waitFor(() => expect(home().queryByText(tip)).toBeNull());
+  await waitFor(() =>
+    expect(backend.preferences.get('onboarding')).toEqual({
+      completed: true,
+      trackerHintSeen: true,
+    }),
+  );
+  expect(home().getAllByTestId('tracking-open')).toHaveLength(4);
+});

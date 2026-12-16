@@ -64,7 +64,10 @@
     "markPrayed": "✓ Gebetet",
     "marked": "✓ Alhamdulillah, gebetet",
     "notYet": "Noch keine Gebetszeit",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Nächstes: {{prayer}} {{time}}",
+    "trackerHint": "Tippe auf einen Kreis, um ein früher verrichtetes Gebet einzutragen",
+    "trackerHintClose": "Schließt den Hinweis"
   },
   "times": {
     "title": "Gebetszeiten",

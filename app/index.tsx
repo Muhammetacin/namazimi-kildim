@@ -11,6 +11,7 @@ import {
   activePrayerText,
   clockTime,
   kildimButtonState,
+  nextPrayer,
 } from '../src/components/home-text';
 import { FitBox, useFit } from '../src/components/fit';
 import { KerahatBadge, KerahatTooltip } from '../src/components/KerahatBadge';
@@ -94,6 +95,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   ) as Record<TimeEvent, string>;
   const city = settings.location.name.split(',')[0] || settings.location.name;
   const ignore = () => undefined; // failures revert the optimistic update
+  const next = nextPrayer(schedule.day, today, now);
 
   return (
     <Screen>
@@ -129,7 +131,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
         />
       )}
       {/* The dial takes the height left over, so the screen never scrolls. */}
-      <FitBox aspect={DIAL_ASPECT} minHeight={160} grow={3} align="top">
+      <FitBox aspect={DIAL_ASPECT} minHeight={compact ? 112 : 160}>
         {(width) => (
           <PrayerDial
             width={width}
@@ -156,13 +158,36 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           />
         )}
       </FitBox>
+      {/* "Sonraki: İkindi 14:29" (NK-088); after Yatsı tomorrow's Sabah. */}
+      {next && (
+        <Text style={styles.next} accessibilityLiveRegion="polite">
+          {t('home.nextPrayer', {
+            prayer: t(`prayers.${next.prayer}`),
+            time: clockTime(
+              next.at,
+              settings.timeZone,
+              settings.timeFormat,
+              language,
+            ),
+          })}
+        </Text>
+      )}
       <DailyTracker
         date={today}
         recorded={todayRecords.prayers}
-        onToggle={(prayer) => records.toggle(today, prayer).catch(ignore)}
+        inviting
+        hint={
+          app.trackerHint
+            ? { text: t('home.trackerHint'), onDismiss: app.dismissTrackerHint }
+            : null
+        }
+        onToggle={(prayer) => {
+          if (app.trackerHint) app.dismissTrackerHint();
+          records.toggle(today, prayer).catch(ignore);
+        }}
       />
-      {/* Room around Kıldım and above the tab bar, so the button has the
-          focus (owner feedback 2026-11-30); the dial gives up the height. */}
+      {/* Kıldım at the bottom, just above the tab bar in thumb reach (owner
+          decision 2026-12-16, NK-087); the dial takes the room above. */}
       <View style={compact ? styles.actionCompact : styles.action}>
         {/* Short pulse and a haptic tap when Kıldım is pressed (NK-086). */}
         <ConfirmPulse active={button.disabled && period.kind === 'prayer'}>
@@ -182,16 +207,17 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
 }
 
 const styles = StyleSheet.create({
-  // Takes a share of the leftover height with Kıldım in its middle.
-  action: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingVertical: tokens.spacing.lg,
-  },
+  // Fixed at the bottom with a steady gap above the tab bar (NK-087).
+  action: { paddingTop: tokens.spacing.sm, paddingBottom: tokens.spacing.lg },
   actionCompact: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingVertical: tokens.spacing.sm,
+    paddingTop: tokens.spacing.xs,
+    paddingBottom: tokens.spacing.sm,
+  },
+  next: {
+    color: tokens.colors.text,
+    fontSize: tokens.typography.caption,
+    fontWeight: '600',
+    textAlign: 'center',
   },
   centre: { alignItems: 'center', gap: 5 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', zIndex: 10 },

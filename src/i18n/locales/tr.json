@@ -64,7 +64,10 @@
     "markPrayed": "✓ Kıldım",
     "marked": "✓ Elhamdülillah, kıldım",
     "notYet": "Henüz namaz vakti değil",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Sonraki: {{prayer}} {{time}}",
+    "trackerHint": "Daha önce kıldığın bir vakti işaretlemek için daireye dokun",
+    "trackerHintClose": "İpucunu kapatır"
   },
   "times": {
     "title": "Namaz Vakitleri",

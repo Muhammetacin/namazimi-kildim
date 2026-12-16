@@ -182,11 +182,21 @@ describe('OnboardingRepository', () => {
   test('is not completed until completed', async () => {
     const backend = createMemoryBackend();
     const repository = createOnboardingRepository(createMemoryStorage(backend));
-    await expect(repository.get()).resolves.toEqual({ completed: false });
+    await expect(repository.get()).resolves.toEqual({
+      completed: false,
+      trackerHintSeen: false,
+    });
     await repository.complete();
     await expect(
       createOnboardingRepository(createMemoryStorage(backend)).get(),
-    ).resolves.toEqual({ completed: true });
+    ).resolves.toEqual({ completed: true, trackerHintSeen: false });
+    // The one-time Saat tip is remembered next to it (NK-089).
+    await createOnboardingRepository(
+      createMemoryStorage(backend),
+    ).dismissTrackerHint();
+    await expect(
+      createOnboardingRepository(createMemoryStorage(backend)).get(),
+    ).resolves.toEqual({ completed: true, trackerHintSeen: true });
   });
 
   test('unreadable state counts as not completed', async () => {
@@ -194,6 +204,6 @@ describe('OnboardingRepository', () => {
     backend.preferences.set('onboarding', 'yes');
     await expect(
       createOnboardingRepository(createMemoryStorage(backend)).get(),
-    ).resolves.toEqual({ completed: false });
+    ).resolves.toEqual({ completed: false, trackerHintSeen: false });
   });
 });

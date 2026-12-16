@@ -64,7 +64,10 @@
     "markPrayed": "✓ Pregato",
     "marked": "✓ Alhamdulillah, pregato",
     "notYet": "Non è ancora ora di pregare",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Prossima: {{prayer}} {{time}}",
+    "trackerHint": "Tocca un cerchio per segnare una preghiera già compiuta",
+    "trackerHintClose": "Chiude il suggerimento"
   },
   "times": {
     "title": "Orari di preghiera",

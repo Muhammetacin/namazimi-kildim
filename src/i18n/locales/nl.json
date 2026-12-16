@@ -64,7 +64,10 @@
     "markPrayed": "✓ Gebeden",
     "marked": "✓ Alhamdulillah, gebeden",
     "notYet": "Nog geen gebedstijd",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Volgende: {{prayer}} {{time}}",
+    "trackerHint": "Tik op een cirkel om een eerder verricht gebed aan te vinken",
+    "trackerHintClose": "Sluit de tip"
   },
   "times": {
     "title": "Gebedstijden",

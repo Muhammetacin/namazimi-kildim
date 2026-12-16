@@ -41,6 +41,9 @@ export type AppState =
       /** First-launch onboarding finished (NK-050). */
       onboarded: boolean;
       completeOnboarding(): Promise<void>;
+      /** Show the one-time "tap a circle" tip on Saat (NK-089). */
+      trackerHint: boolean;
+      dismissTrackerHint(): void;
       /**
        * Deletes every record and the settings, and starts onboarding again
        * ("Tüm verileri sil", owner decision 2026-11-30).
@@ -64,6 +67,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
+  const [trackerHint, setTrackerHint] = useState(false);
   const settingsRef = useRef<Settings | null>(null);
   settingsRef.current = settings;
 
@@ -73,7 +77,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!services) return;
     let active = true;
     services.onboarding.get().then(
-      (state) => active && setOnboarded(state.completed),
+      (state) => {
+        if (!active) return;
+        setOnboarded(state.completed);
+        setTrackerHint(!state.trackerHintSeen);
+      },
       () => active && setOnboarded(false),
     );
     services.settings.load().then(
@@ -147,6 +155,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setOnboarded(true);
   }, [services]);
 
+  const dismissTrackerHint = useCallback(() => {
+    setTrackerHint(false);
+    void services?.onboarding.dismissTrackerHint().catch(() => undefined);
+  }, [services]);
+
   const resetAll = useCallback(async () => {
     if (!services || !records) return;
     await services.storage.clearAll();
@@ -157,6 +170,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       isLanguage(i18n.language) ? { ...fresh, language: i18n.language } : fresh,
     );
     setOnboarded(false);
+    setTrackerHint(true);
   }, [services, records, i18n]);
 
   const value: AppState =
@@ -170,6 +184,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           services,
           onboarded,
           completeOnboarding,
+          trackerHint,
+          dismissTrackerHint,
           resetAll,
           reloadSettings,
           updateSettings,

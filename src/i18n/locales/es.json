@@ -64,7 +64,10 @@
     "markPrayed": "✓ Rezada",
     "marked": "✓ Alhamdulillah, rezada",
     "notYet": "Aún no es hora de rezar",
-    "dialLabel": "{{title}}, {{detail}}"
+    "dialLabel": "{{title}}, {{detail}}",
+    "nextPrayer": "Siguiente: {{prayer}} {{time}}",
+    "trackerHint": "Toca un círculo para marcar una oración que ya hiciste",
+    "trackerHintClose": "Cierra el consejo"
   },
   "times": {
     "title": "Horarios de oración",
