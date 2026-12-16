@@ -118,6 +118,13 @@ async function walk(page: Page, size: string, language: string) {
   ]) {
     await page.goto(route || './');
     await check(route || 'saat');
+    if (route === '') {
+      // EPIC 11: the abdest window with its tallest content (first panel).
+      await page.getByTestId('abdest-open').click();
+      await check('abdest');
+      await page.keyboard.press('Escape');
+      await page.goto('./');
+    }
     if (route === 'takip') {
       // Hafta / Ay / Yıl come before the tab bar's tabs.
       const tabs = page.getByRole('tab').locator('visible=true');
@@ -133,6 +140,30 @@ async function walk(page: Page, size: string, language: string) {
       await page.keyboard.press('Escape');
     }
   }
+  // EPIC 11: Saat during a kerahat time with the tooltip open. The dial's
+  // label lists the windows in the location's time; move the clock to ten
+  // minutes into the last one (before Akşam).
+  await page.clock.setFixedTime(NOW);
+  await page.goto('./');
+  const label =
+    (await page
+      .locator('[aria-label*="–"]')
+      .first()
+      .getAttribute('aria-label')) ?? '';
+  const minutes = (hhmm: string) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const starts = [...label.matchAll(/(\d{1,2}:\d{2})–/g)].map((m) => m[1]);
+  const clock = await page
+    .getByText(/^\d{1,2}:\d{2}$/)
+    .first()
+    .innerText();
+  const delta = minutes(starts[starts.length - 1]) + 10 - minutes(clock);
+  await page.clock.setFixedTime(new Date(NOW.getTime() + delta * 60_000));
+  await page.goto('./');
+  await page.getByTestId('kerahat-badge').click();
+  await check('saat-kerahat');
   return failures;
 }
 

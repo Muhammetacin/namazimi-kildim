@@ -213,3 +213,19 @@ Not covered by any job:
 | No reminder stays scheduled after deleting                                                                                               | Jest (fake notifications)                                                  |
 
 Not covered by any job: deleting on a real device (expo-sqlite) and in Safari: owner device test NK-076.
+
+## EPIC 11: kerahat times and abdest guide (2.0.0)
+
+| Check                                                                                                                       | Where                                                          |
+| --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Kerahat windows: boundaries, DST day, Tromsø June/December/April; every Diyanet reference row within ±2 min, four seasons   | Jest (`tests/kerahat*.test.ts`)                                |
+| Three red arcs always on the dial, clockwise also in Arabic; listed in the dial's accessible text; 3 : 1 against paper      | Jest, Playwright screenshots (`e2e/fit.spec.ts`)               |
+| "!" only inside a window; tooltip with minutes left and end time; announced once                                            | Jest, Playwright (`e2e/flows.spec.ts`, all three engines)      |
+| Abdest window: drop icon, Rabbi yessir marked as Arabic, eight panels with ‹ ›, "Abdestimi aldım" closes and stores nothing | Jest, Playwright, Maestro (`maestro/abdest.yaml`, Android/iOS) |
+| Saat with the open kerahat tooltip and the abdest window fit without scrolling at every size, in German and Arabic          | Playwright, Chromium (`e2e/fit.spec.ts`)                       |
+| No serious or critical axe findings in the abdest window and with the kerahat tooltip open                                  | Playwright + axe (`e2e/flows.spec.ts`)                         |
+
+Not covered by any job:
+
+- VoiceOver/TalkBack reading the Arabic prayer with an Arabic voice and the one-time kerahat announcement: owner device test.
+- Translations of the new texts are Claude's; native-speaker review stays an open item (as for 1.0).

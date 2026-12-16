@@ -22,12 +22,13 @@ latest_log() {
   find "$HOME/.maestro/tests" -name maestro.log 2>/dev/null | sort | tail -1
 }
 
-# One flow at a time (record.yaml continues where onboarding.yaml ends).
+# One flow at a time (record.yaml and abdest.yaml continue where
+# onboarding.yaml ends).
 # A flow is run again only when the device went offline, never when a check
 # in the flow failed.
 cd /tmp/maestro
 status=0
-for flow in onboarding record; do
+for flow in onboarding record abdest; do
   for attempt in 1 2; do
     wait_device
     result=0

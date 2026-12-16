@@ -14,6 +14,8 @@ Record each run below: date, device, OS, app version / build, result, findings (
 - [ ] Reminders arrive on time on iPhone and Android (with sound "Hafif ses", lead time, end reminder; after travel to another time zone; around a DST change).
 - [ ] Android: "Tam zamanında hatırlatma" on → reminders on the minute.
 - [ ] Backup: export, share/save, import on another device.
+- [ ] EPIC 11 (2.0.0): red kerahat arcs on the dial match the times; during a kerahat time the red "!" appears and its tooltip counts down; it disappears at the end.
+- [ ] EPIC 11: the drop icon on Saat opens "Abdest alıyorum"; the Arabic prayer is read with an Arabic voice (VoiceOver/TalkBack); ‹ › through the eight panels (mirrored in Arabic); "Abdestimi aldım" closes, nothing is stored; Android back button closes the window.
 
 ## Runs
 
