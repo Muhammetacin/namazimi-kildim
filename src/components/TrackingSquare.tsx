@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { prayerFeedback, useReducedMotion } from '../services/feedback';
 import { tokens } from '../theme/tokens';
 
 type Props = {
@@ -8,12 +10,39 @@ type Props = {
   disabled?: boolean;
 };
 
+/** Confirmation animation length (NK-086: at most 400 ms). */
+export const CONFIRM_MS = 320;
+
 export function TrackingSquare({
   label,
   recorded,
   onPress,
   disabled = false,
 }: Props) {
+  const reduced = useReducedMotion();
+  // 0 → 1 while the circle fills and the tick appears.
+  const fill = useRef(new Animated.Value(recorded ? 1 : 0)).current;
+  const previous = useRef(recorded);
+  useEffect(() => {
+    const was = previous.current;
+    previous.current = recorded;
+    if (was === recorded) return;
+    if (!recorded || reduced) {
+      fill.setValue(recorded ? 1 : 0);
+      return;
+    }
+    fill.setValue(0);
+    Animated.timing(fill, {
+      toValue: 1,
+      duration: CONFIRM_MS,
+      useNativeDriver: false,
+    }).start();
+  }, [recorded, reduced, fill]);
+
+  const scale = fill.interpolate({
+    inputRange: [0, 0.6, 1],
+    outputRange: [0.3, 1.15, 1],
+  });
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -22,11 +51,21 @@ export function TrackingSquare({
       aria-checked={recorded}
       aria-disabled={disabled}
       disabled={disabled}
-      onPress={onPress}
+      onPress={() => {
+        if (!recorded) prayerFeedback.confirm();
+        onPress();
+      }}
       style={styles.target}
     >
-      <View style={[styles.square, recorded && styles.recorded]}>
-        {recorded && <Text style={styles.mark}>✓</Text>}
+      <View style={[styles.square, !recorded && styles.open]}>
+        {recorded && (
+          <Animated.View
+            testID="tracking-fill"
+            style={[styles.fill, { opacity: fill, transform: [{ scale }] }]}
+          >
+            <Animated.Text style={styles.mark}>✓</Animated.Text>
+          </Animated.View>
+        )}
       </View>
     </Pressable>
   );
@@ -47,7 +86,15 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colors.inactive,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
-  recorded: { backgroundColor: tokens.colors.primary },
+  open: {},
+  fill: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: 14,
+    backgroundColor: tokens.colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   mark: { color: tokens.colors.white, fontWeight: '600' },
 });

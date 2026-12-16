@@ -1,3 +1,4 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { Button } from '../src/components/Button';
 import { Icon } from '../src/components/Icon';
@@ -5,7 +6,15 @@ import { iconShapes } from '../src/components/icon-shapes';
 import { LanguageFlag } from '../src/components/LanguageFlag';
 import { OnboardingStepper } from '../src/components/OnboardingStepper';
 import { TrackingSquare } from '../src/components/TrackingSquare';
+import { prayerFeedback } from '../src/services/feedback';
 import { tokens } from '../src/theme/tokens';
+
+jest.mock('../src/services/feedback', () => ({
+  ...jest.requireActual('../src/services/feedback'),
+  prayerFeedback: { confirm: jest.fn() },
+}));
+
+beforeEach(() => jest.clearAllMocks());
 
 test('button exposes its disabled state and minimum touch height', () => {
   const button = Button({ label: 'İleri', onPress: jest.fn(), disabled: true });
@@ -18,15 +27,17 @@ test('button exposes its disabled state and minimum touch height', () => {
 
 test('tracking square exposes recorded and disabled state', () => {
   const onPress = jest.fn();
-  const square = TrackingSquare({ label: 'Sabah', recorded: true, onPress });
-  expect(square.props.accessibilityRole).toBe('checkbox');
+  render(<TrackingSquare label="Sabah" recorded onPress={onPress} />);
+  const square = screen.getByRole('checkbox');
   expect(square.props.accessibilityLabel).toBe('Sabah');
   expect(square.props.accessibilityState).toEqual({
     checked: true,
     disabled: false,
   });
-  square.props.onPress();
+  fireEvent.press(square);
   expect(onPress).toHaveBeenCalledTimes(1);
+  // Undoing a prayer gives no confirmation tap.
+  expect(prayerFeedback.confirm).not.toHaveBeenCalled();
   const style = StyleSheet.flatten(square.props.style);
   expect(style.minWidth).toBeGreaterThanOrEqual(tokens.touchTarget);
 });
@@ -58,13 +69,15 @@ test('empty onboarding steps render nothing', () => {
 });
 
 test('unrecorded disabled tracking square exposes both states', () => {
-  const square = TrackingSquare({
-    label: 'Sabah',
-    recorded: false,
-    disabled: true,
-    onPress: jest.fn(),
-  });
-  expect(square.props.disabled).toBe(true);
+  render(
+    <TrackingSquare
+      label="Sabah"
+      recorded={false}
+      disabled
+      onPress={jest.fn()}
+    />,
+  );
+  const square = screen.getByRole('checkbox');
   expect(square.props.accessibilityState).toEqual({
     checked: false,
     disabled: true,

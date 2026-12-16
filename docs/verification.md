@@ -229,3 +229,13 @@ Not covered by any job:
 
 - VoiceOver/TalkBack reading the Arabic prayer with an Arabic voice and the one-time kerahat announcement: owner device test.
 - Translations of the new texts are Claude's; native-speaker review stays an open item (as for 1.0).
+
+## Epic 12 coverage and gaps
+
+| Ticket | Check                                                                                                                        | Where                                                                       |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| NK-086 | Haptic tap only when marking (not when undoing); circle fills with tick in ≤ 400 ms; "reduce motion" shows the state at once | Jest (`tests/kildim-feedback.test.tsx`, `tests/design-components.test.tsx`) |
+
+Not covered by any job:
+
+- NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.

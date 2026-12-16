@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react-native';
 import appJson from '../app.json';
 import { StyleSheet, Text } from 'react-native';
+import appJson from '../app.json';
 import Home from '../app/index';
 import OnboardingNotifications from '../app/onboarding/bildirimler';
 import Welcome from '../app/onboarding/index';

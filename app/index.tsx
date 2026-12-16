@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { AbdestEntry } from '../src/components/AbdestEntry';
 import { Button } from '../src/components/Button';
+import { ConfirmPulse } from '../src/components/ConfirmPulse';
 import { DailyTracker } from '../src/components/DailyTracker';
 import { EmptyState } from '../src/components/EmptyState';
 import {
@@ -25,6 +26,7 @@ import {
   type AppState,
 } from '../src/services/app-context';
 import { useNow } from '../src/services/clock';
+import { prayerFeedback } from '../src/services/feedback';
 import { diagnoseRequested } from '../src/services/diagnose-launch';
 import { tokens } from '../src/theme/tokens';
 
@@ -160,14 +162,18 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       {/* Room around Kıldım and above the tab bar, so the button has the
           focus (owner feedback 2026-11-30); the dial gives up the height. */}
       <View style={compact ? styles.actionCompact : styles.action}>
-        <Button
-          label={button.label}
-          disabled={button.disabled}
-          onPress={() => {
-            if (period.kind === 'prayer')
+        {/* Short pulse and a haptic tap when Kıldım is pressed (NK-086). */}
+        <ConfirmPulse active={button.disabled && period.kind === 'prayer'}>
+          <Button
+            label={button.label}
+            disabled={button.disabled}
+            onPress={() => {
+              if (period.kind !== 'prayer') return;
+              prayerFeedback.confirm();
               records.mark(period.date, period.prayer).catch(ignore);
-          }}
-        />
+            }}
+          />
+        </ConfirmPulse>
       </View>
     </Screen>
   );
