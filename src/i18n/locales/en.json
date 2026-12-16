@@ -315,6 +315,9 @@
     "failed": "The data could not be deleted. Try again."
   },
   "kerahat": {
-    "dial": "Kerahat times: {{list}}"
+    "dial": "Kerahat times: {{list}}",
+    "label": "Kerahat time",
+    "tooltip": "It is now a kerahat time (prayer is disliked). It ends at {{time}}.",
+    "remaining": "{{minutes}} min left"
   }
 }

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -10,10 +11,11 @@ import {
   kildimButtonState,
 } from '../src/components/home-text';
 import { FitBox, useFit } from '../src/components/fit';
+import { KerahatBadge, KerahatTooltip } from '../src/components/KerahatBadge';
 import { DIAL_ASPECT, PrayerDial } from '../src/components/PrayerDial';
 import { Screen } from '../src/components/Screen';
 import { ScreenHeader } from '../src/components/ScreenHeader';
-import { kerahatWindows } from '../src/domain/kerahat';
+import { activeKerahat, kerahatWindows } from '../src/domain/kerahat';
 import { TIME_EVENTS, type TimeEvent } from '../src/domain/prayer-times';
 import { formatDialDate } from '../src/i18n/format';
 import {
@@ -50,6 +52,20 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
   const today = schedule.today(now);
   const day = schedule.day(today);
   const period = schedule.active(now);
+  const kerahat = activeKerahat(now, [day]);
+  const kerahatInfo = kerahat && {
+    key: kerahat.start.toISOString(),
+    endsAt: clockTime(
+      kerahat.end,
+      settings.timeZone,
+      settings.timeFormat,
+      language,
+    ),
+    minutesLeft: Math.ceil((kerahat.end.getTime() - now.getTime()) / 60_000),
+  };
+  const [tooltipOpen, setTooltipOpen] = useState(false);
+  // A new or ended window closes the tooltip.
+  useEffect(() => setTooltipOpen(false), [kerahatInfo?.key]);
   // The dial's accessible text names the kerahat times (NK-078).
   const kerahatText = t('kerahat.dial', {
     list: kerahatWindows(day)
@@ -79,11 +95,27 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
       <ScreenHeader location={city} pin />
       {/* Active prayer above the dial (owner feedback 2026-11-30). */}
       {text ? (
-        <View style={styles.centre}>
-          <Text accessibilityRole="header" style={styles.title}>
-            {text.title}
-          </Text>
-          <Text style={styles.muted}>{text.detail}</Text>
+        <View style={styles.titleRow}>
+          {/* Equal side slots keep the title centred. */}
+          <View style={styles.side} />
+          <View style={[styles.centre, styles.titleText]}>
+            <Text accessibilityRole="header" style={styles.title}>
+              {text.title}
+            </Text>
+            <Text style={styles.muted}>{text.detail}</Text>
+          </View>
+          {/* Red "!" while a kerahat time lasts (NK-079). */}
+          <View style={styles.side}>
+            {kerahatInfo && (
+              <KerahatBadge
+                key={kerahatInfo.key}
+                endsAt={kerahatInfo.endsAt}
+                open={tooltipOpen}
+                onToggle={() => setTooltipOpen((value) => !value)}
+              />
+            )}
+          </View>
+          {kerahatInfo && tooltipOpen && <KerahatTooltip {...kerahatInfo} />}
         </View>
       ) : (
         <EmptyState
@@ -153,6 +185,9 @@ const styles = StyleSheet.create({
     paddingVertical: tokens.spacing.sm,
   },
   centre: { alignItems: 'center', gap: 5 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', zIndex: 10 },
+  titleText: { flex: 1 },
+  side: { width: tokens.touchTarget, alignItems: 'flex-end' },
   title: {
     color: tokens.colors.primary,
     fontSize: 25,

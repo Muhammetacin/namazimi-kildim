@@ -315,6 +315,9 @@
     "failed": "Veriler silinemedi. Tekrar dene."
   },
   "kerahat": {
-    "dial": "Kerahat vakitleri: {{list}}"
+    "dial": "Kerahat vakitleri: {{list}}",
+    "label": "Kerahat vakti",
+    "tooltip": "Şu an kerahat vakti. {{time}} itibarıyla biter.",
+    "remaining": "{{minutes}} dk kaldı"
   }
 }

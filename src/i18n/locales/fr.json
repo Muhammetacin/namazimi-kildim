@@ -315,6 +315,9 @@
     "failed": "Les données n’ont pas pu être effacées. Réessayez."
   },
   "kerahat": {
-    "dial": "Temps de kerahat : {{list}}"
+    "dial": "Temps de kerahat : {{list}}",
+    "label": "Temps de kerahat",
+    "tooltip": "C’est maintenant un temps de kerahat (prière déconseillée). Il se termine à {{time}}.",
+    "remaining": "encore {{minutes}} min"
   }
 }

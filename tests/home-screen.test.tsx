@@ -5,7 +5,7 @@ import {
   waitFor,
   within,
 } from '@testing-library/react-native';
-import { View } from 'react-native';
+import { AccessibilityInfo, View } from 'react-native';
 import Home from '../app/index';
 import Times from '../app/vakitler';
 import { createPrayerRecordRepository } from '../src/application/prayer-record-repository';
@@ -242,5 +242,41 @@ describe('kerahat arcs (NK-078)', () => {
     expect(
       home().getByLabelText(/Kerahat vakitleri: .+–.+, .+–.+, .+–.+$/),
     ).toBeTruthy();
+  });
+});
+
+describe('kerahat warning (NK-079)', () => {
+  // Evergem, 2026-11-28: Akşam (Maghrib) in Brussels.
+  const maghrib = schedule.day(localDate('2026-11-28')).maghrib!;
+  const minutesBefore = (m: number) =>
+    new Date(maghrib.getTime() - m * 60_000).toISOString();
+
+  test('outside a kerahat time there is no "!"', async () => {
+    const { home } = app('2026-11-28T12:00:00Z');
+    await ready();
+    expect(home().queryByTestId('kerahat-badge')).toBeNull();
+  });
+
+  test('inside the 45 minutes before Akşam: "!" with a tooltip on tap', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    const { home } = app(minutesBefore(20));
+    await ready();
+    const badge = home().getByRole('button', { name: /^Kerahat vakti\./ });
+    expect(announce).toHaveBeenCalledTimes(1);
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+    fireEvent.press(badge);
+    expect(home().getByText('Kerahat vakti · 20 dk kaldı')).toBeTruthy();
+    expect(
+      home().getByText(/^Şu an kerahat vakti\. \d\d:\d\d itibarıyla biter\.$/),
+    ).toBeTruthy();
+    fireEvent.press(badge);
+    expect(home().queryByText(/itibarıyla biter/)).toBeNull();
+    announce.mockRestore();
+  });
+
+  test('46 minutes before Akşam there is no kerahat yet', async () => {
+    const { home } = app(minutesBefore(46));
+    await ready();
+    expect(home().queryByTestId('kerahat-badge')).toBeNull();
   });
 });

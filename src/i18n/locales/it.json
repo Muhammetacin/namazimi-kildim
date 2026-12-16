@@ -315,6 +315,9 @@
     "failed": "Impossibile eliminare i dati. Riprova."
   },
   "kerahat": {
-    "dial": "Tempi di kerahat: {{list}}"
+    "dial": "Tempi di kerahat: {{list}}",
+    "label": "Tempo di kerahat",
+    "tooltip": "Ora è un tempo di kerahat (preghiera sconsigliata). Termina alle {{time}}.",
+    "remaining": "mancano {{minutes}} min"
   }
 }
