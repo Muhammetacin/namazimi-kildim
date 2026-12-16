@@ -1,3 +1,4 @@
+import { createI18n } from '../src/i18n';
 import { createPrayerSchedule } from '../src/application/prayer-schedule';
 import {
   activePrayerText,
@@ -7,7 +8,7 @@ import {
 } from '../src/components/home-text';
 import { localDate, type LocalDate } from '../src/domain/local-date';
 import type { DayPrayerTimes } from '../src/domain/prayer-times';
-import { DEFAULT_SETTINGS } from '../src/domain/settings';
+import { DEFAULT_SETTINGS, LANGUAGES } from '../src/domain/settings';
 import {
   formatDialDate,
   formatDuration,
@@ -31,6 +32,7 @@ test('active prayer: name and time until the period ends', () => {
   expect(activePrayerText(t, schedule.active(now), 'tr')).toEqual({
     title: 'Öğle Namazı',
     detail: `Vaktin bitmesine ${left}`,
+    detailParts: { before: 'Vaktin bitmesine ', duration: left, after: '' },
     accessibility: `Öğle Namazı, vaktin bitmesine ${left}`,
   });
 });
@@ -75,7 +77,13 @@ test('durations round up to whole minutes', () => {
   expect(remainingMinutes(1)).toBe(1);
   expect(remainingMinutes(60_000)).toBe(1);
   expect(formatDuration(t, (60 + 41) * 60_000)).toBe('1 sa 41 dk');
-  expect(formatDuration(t, 59_000)).toBe('0 sa 1 dk');
+  expect(formatDuration(t, 59_000)).toBe("1 dk'dan az");
+  expect(formatDuration(t, 0)).toBe("1 dk'dan az");
+  expect(formatDuration(t, 60_000)).toBe('1 dk');
+  expect(formatDuration(t, 59 * 60_000)).toBe('59 dk');
+  expect(formatDuration(t, 60 * 60_000)).toBe('1 sa');
+  expect(formatDuration(t, 61 * 60_000)).toBe('1 sa 1 dk');
+  expect(formatDuration(t, 8 * 60_000 - 30_000)).toBe('8 dk');
 });
 
 test('dates in Turkish, dial date in Turkish upper case', () => {
@@ -137,3 +145,15 @@ describe('nextPrayer (NK-088)', () => {
     expect(nextPrayer(none, today, at(today, '06:00'))).toBeNull();
   });
 });
+
+test.each(LANGUAGES)(
+  'under an hour only minutes, never "0 h", in %s (NK-102)',
+  (language) => {
+    const i18n = createI18n(language, () => undefined);
+    const minutes = formatDuration(i18n.t, 8 * 60_000);
+    expect(minutes).toContain('8');
+    expect(minutes).not.toMatch(/\b0\b/);
+    expect(formatDuration(i18n.t, 61 * 60_000)).toMatch(/1.*1/);
+    expect(formatDuration(i18n.t, 30_000)).not.toMatch(/\{\{/);
+  },
+);

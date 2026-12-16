@@ -25,7 +25,10 @@
     "isha": "Isha"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} u {{minutes}} min"
+    "hoursMinutes": "{{hours}} u {{minutes}} min",
+    "hours": "{{hours}} u",
+    "minutes": "{{minutes}} min",
+    "underMinute": "minder dan 1 min"
   },
   "date": {
     "months": [

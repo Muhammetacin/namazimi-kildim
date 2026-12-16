@@ -25,7 +25,10 @@
     "isha": "العشاء"
   },
   "duration": {
-    "hoursMinutes": "{{hours}} س {{minutes}} د"
+    "hoursMinutes": "{{hours}} س {{minutes}} د",
+    "hours": "{{hours}} س",
+    "minutes": "{{minutes}} د",
+    "underMinute": "أقل من دقيقة"
   },
   "date": {
     "months": [
