@@ -58,7 +58,8 @@ export function activePrayerText(
   };
 }
 
-export type KildimState = { label: string; disabled: boolean };
+/** `done`: shown as a success, not as a greyed-out button (NK-103). */
+export type KildimState = { label: string; disabled: boolean; done?: boolean };
 
 export function kildimButtonState(
   t: TFunction,
@@ -67,7 +68,7 @@ export function kildimButtonState(
 ): KildimState {
   if (period.kind !== 'prayer')
     return { label: t('home.notYet'), disabled: true };
-  if (recorded) return { label: t('home.marked'), disabled: true };
+  if (recorded) return { label: t('home.marked'), disabled: true, done: true };
   return { label: t('home.markPrayed'), disabled: false };
 }
 

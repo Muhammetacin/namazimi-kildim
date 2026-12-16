@@ -6,8 +6,11 @@ type Props = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  /** `danger`: red, destructive; `water`: turquoise (Abdestimi aldım). */
-  tone?: 'primary' | 'danger' | 'water';
+  /**
+   * `danger`: red, destructive; `water`: turquoise (Abdestimi aldım);
+   * `success`: a finished action, light green with emerald text (NK-103).
+   */
+  tone?: 'primary' | 'danger' | 'water' | 'success';
 };
 
 export function Button({
@@ -17,12 +20,18 @@ export function Button({
   tone = 'primary',
 }: Props) {
   const styles = useStyles();
-  const labelStyle = [styles.label, disabled && styles.disabledLabel];
+  const success = tone === 'success';
+  const labelStyle = [
+    styles.label,
+    disabled && !success && styles.disabledLabel,
+    success && styles.successLabel,
+  ];
   const buttonStyle = [
     styles.button,
     tone === 'danger' && styles.danger,
     tone === 'water' && styles.water,
-    disabled && styles.disabled,
+    disabled && !success && styles.disabled,
+    success && styles.success,
   ];
 
   return (
@@ -58,4 +67,10 @@ const useStyles = makeStyles((c) => ({
     fontWeight: '600',
   },
   disabledLabel: { color: c.text },
+  success: {
+    backgroundColor: c.activeRow,
+    borderWidth: 1,
+    borderColor: c.activeRowBorder,
+  },
+  successLabel: { color: c.primary },
 }));

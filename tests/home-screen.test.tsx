@@ -19,6 +19,7 @@ import {
   type MemoryBackend,
 } from '../src/infrastructure/storage/memory-storage';
 import { AppProviders } from '../src/services/app-providers';
+import { palette } from '../src/theme/palette';
 import { testI18n } from './support/i18n';
 
 jest.mock('expo-router', () => ({
@@ -79,6 +80,13 @@ test('Öğle active: indicator, dial text, Kıldım once, boxes and times screen
 
   fireEvent.press(home().getByText('✓ Kıldım'));
   expect(await home().findByText('✓ Elhamdülillah, kıldım')).toBeTruthy();
+  // Done reads as a success, not as a greyed-out button (NK-103).
+  expect(home().getByText('✓ Elhamdülillah, kıldım')).toHaveStyle({
+    color: palette.primary,
+  });
+  expect(
+    home().getByRole('button', { name: '✓ Elhamdülillah, kıldım' }),
+  ).toHaveStyle({ backgroundColor: palette.activeRow });
   expect(home().getByText('1/5')).toBeTruthy();
   // A second tap is not possible and would not duplicate.
   fireEvent.press(home().getByText('✓ Elhamdülillah, kıldım'));

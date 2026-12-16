@@ -249,6 +249,7 @@ Not covered by any job:
 | NK-091 | Dark mode: Ayarlar → Genel → Görünüm (Sistem / Açık / Koyu, default Sistem); dark palette meets AA for text, muted, emerald, button ink and heatmap digits; every screen switches at once and fits; status bar, root view, browser theme colour and splash follow | Jest (`tests/theme.test.tsx`, `tests/palette.test.ts`), Playwright `e2e/fit.spec.ts` (dark 320 × 568 and 390 × 844) |
 | NK-101 | Empty tracking circles get a 1.5 pt ring at 3 : 1 on paper, cards and the active row, in light and dark; same component on Saat, Vakitler, Gün Detayı and Bildirimler | Jest (`tests/palette.test.ts`) |
 | NK-102 | Saat: the remaining time stands out (20 pt emerald) inside its sentence; under an hour only minutes ("8 dk"), whole hours without "0 dk", under a minute "1 dk'dan az", in all 8 languages; the screen reader reads the whole sentence | Jest (`tests/home-text.test.ts`), Playwright `e2e/fit.spec.ts` |
+| NK-103 | After Kıldım the button shows the done state as a success: light green with an emerald border and emerald text (AA, light and dark), not the grey disabled look; NK-086 animation and haptics unchanged | Jest (`tests/home-screen.test.tsx`, `tests/home-text.test.ts`) |
 Not covered by any job:
 
 - NK-086: the feel of the haptic tap (`expo-haptics` success notification) on a real iPhone and Android phone, and `navigator.vibrate` in Android Chrome. iOS Safari and desktop browsers have no vibration API; the web app then gives only the animation. Owner device test.

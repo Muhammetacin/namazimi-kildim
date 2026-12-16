@@ -65,6 +65,7 @@ test('Kıldım button states', () => {
   expect(kildimButtonState(t, dhuhr, true)).toEqual({
     label: '✓ Elhamdülillah, kıldım',
     disabled: true,
+    done: true,
   });
   expect(kildimButtonState(t, at('2026-11-28T08:00:00Z'), false)).toEqual({
     label: 'Henüz namaz vakti değil',

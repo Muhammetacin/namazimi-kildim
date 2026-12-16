@@ -201,6 +201,7 @@ function Clock({ app }: { app: Extract<AppState, { status: 'ready' }> }) {
           <Button
             label={button.label}
             disabled={button.disabled}
+            tone={button.done ? 'success' : 'primary'}
             onPress={() => {
               if (period.kind !== 'prayer') return;
               prayerFeedback.confirm();
