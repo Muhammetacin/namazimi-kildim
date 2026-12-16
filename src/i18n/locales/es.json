@@ -319,5 +319,10 @@
     "label": "Tiempo de kerahat",
     "tooltip": "Ahora es un tiempo de kerahat (oración desaconsejada). Termina a las {{time}}.",
     "remaining": "quedan {{minutes}} min"
+  },
+  "abdest": {
+    "open": "Guía de la ablución",
+    "title": "Hago la ablución",
+    "close": "Cerrar"
   }
 }

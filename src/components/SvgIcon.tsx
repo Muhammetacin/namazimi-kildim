@@ -11,6 +11,12 @@ const shapes = {
     paths: ['M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2'],
     circles: [[12, 12, 4]],
   },
+  close: { paths: ['M6 6l12 12M18 6 6 18'], circles: [] },
+  /** Abdest guide (NK-080): a water drop. */
+  drop: {
+    paths: ['M12 3.5c-3.6 4.3-6 7.7-6 10.7a6 6 0 0 0 12 0c0-3-2.4-6.4-6-10.7Z'],
+    circles: [],
+  },
   moon: { paths: ['M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z'], circles: [] },
   // Prayer icons chosen by the owner on 2026-12-01.
   // Öğle: bright sun at its highest point (twelve rays).

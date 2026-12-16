@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -12,13 +13,15 @@ type Props = {
   pin?: boolean;
   /** Screen title in the bar (Takip). */
   title?: string;
+  /** A small extra icon button before the settings icon (Saat: abdest). */
+  action?: ReactNode;
 };
 
 /**
  * Top bar of the three main screens with the v1.3 settings icon (two
  * sliders). Shared by Saat, Vakitler and Takip.
  */
-export function ScreenHeader({ location, pin = false, title }: Props) {
+export function ScreenHeader({ location, pin = false, title, action }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -37,6 +40,7 @@ export function ScreenHeader({ location, pin = false, title }: Props) {
           </View>
         )}
       </View>
+      {action}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('common.openSettings')}

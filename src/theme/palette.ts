@@ -10,6 +10,8 @@ export const palette = {
   stepBorder: '#B9AB96',
   stepLine: '#CDBEAA',
   white: '#FFFFFF',
+  /** Water accent of the abdest guide (NK-080): 4.3:1 on paper. */
+  water: '#0E7C86',
   /** Destructive action ("Tüm verileri sil", 2026-11-30). */
   danger: '#B3261E',
   /** Kerahat arcs on the dial (NK-078): ≥ 3:1 against paper and card. */
