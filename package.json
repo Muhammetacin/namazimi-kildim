@@ -1,6 +1,6 @@
 {
   "name": "namazimi-kildim",
-  "version": "3.11.1",
+  "version": "3.11.2",
   "private": true,
   "main": "expo-router/entry",
   "packageManager": "pnpm@10.11.0",

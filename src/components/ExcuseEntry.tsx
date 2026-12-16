@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { activeExcuse, endExcuse, startExcuse } from '../domain/excuse';
 import { useApp } from '../services/app-context';
@@ -56,12 +56,15 @@ export function ExcuseEntry({ today }: { today: LocalDate }) {
         animationType="fade"
         onRequestClose={() => setOpen(false)}
       >
-        <Pressable
-          style={styles.backdrop}
-          onPress={() => setOpen(false)}
-          accessibilityLabel={t('tracking.excuse.close')}
-        >
-          <Pressable style={styles.sheet} onPress={() => undefined}>
+        {/* The backdrop is a sibling of the sheet, not its parent: on iOS a
+            pressable parent hides the switch inside from VoiceOver. */}
+        <View style={styles.backdrop}>
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => setOpen(false)}
+            accessibilityLabel={t('tracking.excuse.close')}
+          />
+          <View style={styles.sheet}>
             <Text accessibilityRole="header" style={styles.title}>
               {t('tracking.excuse.title')}
             </Text>
@@ -79,6 +82,7 @@ export function ExcuseEntry({ today }: { today: LocalDate }) {
               <Toggle
                 label={t('tracking.excuse.toggle')}
                 value={active !== null}
+                testID="excuse-toggle"
                 onChange={(on) =>
                   void save(
                     on
@@ -108,10 +112,11 @@ export function ExcuseEntry({ today }: { today: LocalDate }) {
               <Button
                 label={t('tracking.excuse.close')}
                 onPress={() => setOpen(false)}
+                testID="excuse-close"
               />
             </View>
-          </Pressable>
-        </Pressable>
+          </View>
+        </View>
       </Modal>
     </>
   );

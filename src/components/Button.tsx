@@ -11,6 +11,7 @@ type Props = {
    * `success`: a finished action, light green with emerald text (NK-103).
    */
   tone?: 'primary' | 'danger' | 'water' | 'success';
+  testID?: string;
 };
 
 export function Button({
@@ -18,6 +19,7 @@ export function Button({
   onPress,
   disabled = false,
   tone = 'primary',
+  testID,
 }: Props) {
   const styles = useStyles();
   const success = tone === 'success';
@@ -41,6 +43,7 @@ export function Button({
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
+      testID={testID}
       style={({ pressed }) => [...buttonStyle, pressed && styles.pressed]}
     >
       <Text style={labelStyle}>{label}</Text>

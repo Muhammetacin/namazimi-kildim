@@ -24,10 +24,51 @@ describe('excuse periods (NK-111)', () => {
     expect(on).toEqual([{ from: '2026-11-10', to: null }]);
     expect(activeExcuse(on, d('2026-11-20'))).not.toBeNull();
     const off = endExcuse(on, d('2026-11-14'));
-    expect(off).toEqual([{ from: '2026-11-10', to: '2026-11-14' }]);
+    expect(off).toEqual([
+      { from: '2026-11-10', to: '2026-11-14', stopped: true },
+    ]);
     expect(isExcused(off, d('2026-11-14'))).toBe(true);
     expect(isExcused(off, d('2026-11-15'))).toBe(false);
     expect(activeExcuse(off, d('2026-11-15'))).toBeNull();
+  });
+
+  test('turning off shows the mode off today, while today stays excused', () => {
+    // Bug 3.11.1: off kept a period ending today, so the toggle stayed on.
+    for (const days of [null, 1, 7]) {
+      const on = startExcuse([], d('2026-11-10'), days);
+      expect(activeExcuse(on, d('2026-11-10'))).not.toBeNull();
+      const off = endExcuse(on, d('2026-11-10'));
+      expect(activeExcuse(off, d('2026-11-10'))).toBeNull();
+      expect(isExcused(off, d('2026-11-10'))).toBe(true);
+      expect(isExcused(off, d('2026-11-11'))).toBe(false);
+    }
+  });
+
+  test('on, off and on again the same day: one period, on again', () => {
+    const today = d('2026-11-14');
+    const first = endExcuse(startExcuse([], d('2026-11-10'), null), today);
+    const again = startExcuse(first, today, null);
+    expect(again).toEqual([
+      { from: '2026-11-10', to: '2026-11-13' },
+      { from: '2026-11-14', to: null },
+    ]);
+    expect(activeExcuse(again, today)).not.toBeNull();
+    const sameDay = startExcuse(
+      endExcuse(startExcuse([], today, 3), today),
+      today,
+      null,
+    );
+    expect(sameDay).toEqual([{ from: '2026-11-14', to: null }]);
+  });
+
+  test('the off mark survives saving and loading settings', () => {
+    const off = endExcuse(
+      startExcuse([], d('2026-11-10'), null),
+      d('2026-11-12'),
+    );
+    const loaded = decodeExcusePeriods(JSON.parse(JSON.stringify(off)));
+    expect(loaded).toEqual(off);
+    expect(activeExcuse(loaded, d('2026-11-12'))).toBeNull();
   });
 
   test('a number of days includes today and then ends by itself', () => {
