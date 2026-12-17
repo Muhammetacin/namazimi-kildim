@@ -11,6 +11,7 @@ import Tracking from '../app/takip/index';
 import { createPrayerRecordRepository } from '../src/application/prayer-record-repository';
 import { ringDash } from '../src/components/DayRing';
 import { localDate } from '../src/domain/local-date';
+import { DEFAULT_SETTINGS } from '../src/domain/settings';
 import { PRAYERS, type PrayerId } from '../src/domain/prayer';
 import {
   createMemoryBackend,
@@ -202,6 +203,46 @@ describe('Takip screen', () => {
       StyleSheet.flatten((await cell('2026-11-29')).props.style),
     ).toMatchObject({ backgroundColor: 'transparent', borderStyle: 'dashed' });
     expect(screen.getByTestId('legend-excuse')).toBeTruthy();
+  });
+
+  test('excuse mode off: today loses its dashed outline at once, earlier days keep it', async () => {
+    // Bug 3.11.2: after turning off, today stayed outlined.
+    const backend = createMemoryBackend();
+    backend.preferences.set('onboarding', {
+      completed: true,
+      startedOn: '2026-11-01',
+    });
+    backend.preferences.set('settings', {
+      ...DEFAULT_SETTINGS,
+      excuse: [{ from: '2026-11-27', to: null }],
+    });
+    renderApp(<Tracking />, backend);
+    await screen.findByText('Kasım 2026');
+    const dashed = async (date: string) =>
+      StyleSheet.flatten((await cell(date)).props.style).borderStyle ===
+      'dashed';
+    expect(await dashed('2026-11-29')).toBe(true);
+
+    fireEvent.press(await screen.findByLabelText('Mazeret modu açık'));
+    fireEvent.press(screen.getByRole('switch', { name: 'Mazeret modu' }));
+    await waitFor(() =>
+      expect(
+        (backend.preferences.get('settings') as { excuse: unknown }).excuse,
+      ).toEqual([{ from: '2026-11-27', to: '2026-11-28' }]),
+    );
+    fireEvent.press(screen.getByTestId('excuse-close'));
+    await waitFor(async () => expect(await dashed('2026-11-29')).toBe(false));
+    expect(await dashed('2026-11-28')).toBe(true);
+    expect(await dashed('2026-11-27')).toBe(true);
+    expect(screen.getByLabelText('Mazeret modu')).toBeTruthy();
+
+    // On and off again the same day: no outline today, no legend left over
+    // from today alone.
+    fireEvent.press(screen.getByLabelText('Mazeret modu'));
+    fireEvent.press(screen.getByRole('switch', { name: 'Mazeret modu' }));
+    await waitFor(async () => expect(await dashed('2026-11-29')).toBe(true));
+    fireEvent.press(screen.getByRole('switch', { name: 'Mazeret modu' }));
+    await waitFor(async () => expect(await dashed('2026-11-29')).toBe(false));
   });
 
   test('month cells are capped in height so the totals stay on screen', async () => {

@@ -15,19 +15,19 @@ import { PRAYERS, type PrayerId } from '../src/domain/prayer';
 import { DEFAULT_SETTINGS } from '../src/domain/settings';
 import { currentStreak, periodStats } from '../src/domain/statistics';
 
-// QA (PR 148, bug: Mazeret modu could not be turned off).
+// QA (PR 148, bug: Mazeret modu could not be turned off; 3.11.2: today
+// stayed excused after turning off).
 const d = localDate;
 
-describe('turning excuse mode off (stopped periods)', () => {
-  test('a days-limited period with its end in the future is cut to today', () => {
+describe('turning excuse mode off', () => {
+  test('a days-limited period with its end in the future is cut to yesterday', () => {
     const on = startExcuse([], d('2026-12-14'), 7); // to 2026-12-20
     const off = endExcuse(on, d('2026-12-16'));
-    expect(off).toEqual([
-      { from: '2026-12-14', to: '2026-12-16', stopped: true },
-    ]);
+    expect(off).toEqual([{ from: '2026-12-14', to: '2026-12-15' }]);
     expect(activeExcuse(off, d('2026-12-16'))).toBeNull();
     expect(isExcused(off, d('2026-12-14'))).toBe(true);
-    expect(isExcused(off, d('2026-12-16'))).toBe(true);
+    expect(isExcused(off, d('2026-12-15'))).toBe(true);
+    expect(isExcused(off, d('2026-12-16'))).toBe(false);
     expect(isExcused(off, d('2026-12-17'))).toBe(false);
     expect(isExcused(off, d('2026-12-20'))).toBe(false);
   });
@@ -40,22 +40,22 @@ describe('turning excuse mode off (stopped periods)', () => {
     expect(endExcuse(off, d('2026-12-16'))).toEqual(off);
   });
 
-  test('on again on a later day keeps the stopped period as history', () => {
+  test('on again on a later day keeps the earlier period as history', () => {
     const off = endExcuse(
       startExcuse([], d('2026-12-10'), null),
       d('2026-12-12'),
     );
     const again = startExcuse(off, d('2026-12-16'), 3);
     expect(again).toEqual([
-      { from: '2026-12-10', to: '2026-12-12', stopped: true },
+      { from: '2026-12-10', to: '2026-12-11' },
       { from: '2026-12-16', to: '2026-12-18' },
     ]);
     expect(activeExcuse(again, d('2026-12-16'))).toEqual({
       from: '2026-12-16',
       to: '2026-12-18',
     });
-    expect(isExcused(again, d('2026-12-13'))).toBe(false);
-    expect(isExcused(again, d('2026-12-12'))).toBe(true);
+    expect(isExcused(again, d('2026-12-12'))).toBe(false);
+    expect(isExcused(again, d('2026-12-11'))).toBe(true);
   });
 
   test('on again the same day with a number of days', () => {
@@ -77,38 +77,36 @@ describe('turning excuse mode off (stopped periods)', () => {
       expect(activeExcuse(periods, today)).not.toBeNull();
     }
     periods = endExcuse(periods, today);
-    expect(periods).toEqual([
-      { from: '2026-12-10', to: '2026-12-15' },
-      { from: '2026-12-16', to: '2026-12-16', stopped: true },
-    ]);
-    for (const day of ['2026-12-10', '2026-12-15', '2026-12-16']) {
+    expect(periods).toEqual([{ from: '2026-12-10', to: '2026-12-15' }]);
+    for (const day of ['2026-12-10', '2026-12-15']) {
       expect(isExcused(periods, d(day))).toBe(true);
     }
+    expect(isExcused(periods, today)).toBe(false);
   });
 
-  test('the period limit still applies with stopped periods', () => {
+  test('the period limit still applies', () => {
     let periods: ExcusePeriod[] = [];
     let day = d('2026-01-01');
     for (let i = 0; i < MAX_EXCUSE_PERIODS + 5; i++) {
-      periods = endExcuse(startExcuse(periods, day, null), day);
-      day = addDays(day, 2);
+      periods = endExcuse(startExcuse(periods, day, null), addDays(day, 1));
+      day = addDays(day, 3);
     }
     expect(periods).toHaveLength(MAX_EXCUSE_PERIODS);
-    expect(periods.every((p) => p.stopped === true)).toBe(true);
   });
 });
 
-describe('decoding the stopped mark', () => {
-  test('only a literal true on a closed period is kept', () => {
+describe('decoding settings from earlier versions', () => {
+  test('3.11.2 "stopped" periods lose the day they were turned off', () => {
     expect(
       decodeExcusePeriods([
         { from: '2026-12-01', to: '2026-12-02', stopped: true },
         { from: '2026-12-03', to: '2026-12-04', stopped: 'true' },
         { from: '2026-12-05', to: '2026-12-06', stopped: false },
         { from: '2026-12-07', to: null, stopped: true },
+        { from: '2026-12-09', to: '2026-12-09', stopped: true },
       ]),
     ).toEqual([
-      { from: '2026-12-01', to: '2026-12-02', stopped: true },
+      { from: '2026-12-01', to: '2026-12-01' },
       { from: '2026-12-03', to: '2026-12-04' },
       { from: '2026-12-05', to: '2026-12-06' },
       { from: '2026-12-07', to: null },
@@ -125,11 +123,11 @@ describe('decoding the stopped mark', () => {
     expect(activeExcuse(legacy, d('2026-12-16'))).not.toBeNull();
     const off = endExcuse(legacy, d('2026-12-16'));
     expect(activeExcuse(off, d('2026-12-16'))).toBeNull();
-    expect(isExcused(off, d('2026-12-16'))).toBe(true);
+    expect(isExcused(off, d('2026-12-16'))).toBe(false);
     expect(activeExcuse(legacy, d('2026-12-17'))).toBeNull();
   });
 
-  test('a stopped period survives data export and import', () => {
+  test('a turned-off period survives data export and import', () => {
     const excuse = endExcuse(
       startExcuse([], d('2026-12-10'), null),
       d('2026-12-16'),
@@ -154,7 +152,7 @@ describe('consumers after turning off', () => {
   const off = endExcuse(startExcuse([], d('2026-12-14'), null), today);
   const excused = (date: string) => isExcused(off, d(date));
 
-  test('reminders: none for the rest of today, back from tomorrow', () => {
+  test('reminders: back for the rest of today', () => {
     const schedule = createPrayerSchedule(DEFAULT_SETTINGS);
     const items = planNotifications({
       now: new Date('2026-12-16T03:00:00Z'),
@@ -164,11 +162,11 @@ describe('consumers after turning off', () => {
       recorded: () => new Set<PrayerId>(),
       excused: (date) => isExcused(off, date),
     });
-    expect(items.some((i) => i.date === '2026-12-16')).toBe(false);
+    expect(items.some((i) => i.date === '2026-12-16')).toBe(true);
     expect(items.some((i) => i.date === '2026-12-17')).toBe(true);
   });
 
-  test('statistics and streak treat the stopped days as excused', () => {
+  test('statistics and streak: earlier days excused, today counts again', () => {
     const counts = new Map([
       [d('2026-12-12'), PRAYERS.length],
       [d('2026-12-13'), PRAYERS.length],
@@ -176,6 +174,6 @@ describe('consumers after turning off', () => {
     expect(currentStreak(counts, today, 400, excused)).toBe(2);
     expect(
       periodStats(counts, d('2026-12-01'), d('2026-12-31'), today, excused),
-    ).toEqual({ prayed: 10, completeDays: 2, elapsedDays: 13 });
+    ).toEqual({ prayed: 10, completeDays: 2, elapsedDays: 14 });
   });
 });

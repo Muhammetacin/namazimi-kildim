@@ -25,6 +25,13 @@ async function finishOnboarding(page: Page) {
 
 const toggle = (page: Page) =>
   page.getByRole('switch', { name: 'Mazeret modu' }).locator('visible=true');
+// Today's heatmap cell and whether it has the dashed "excused" outline.
+const todayDashed = (page: Page) =>
+  page
+    .locator('[aria-current="date"]')
+    .locator('visible=true')
+    .first()
+    .evaluate((el) => getComputedStyle(el).borderTopStyle === 'dashed');
 const openButton = (page: Page) =>
   page.getByTestId('excuse-open').locator('visible=true');
 
@@ -35,11 +42,15 @@ test('excuse mode can be turned on, off and on again; off survives reload', asyn
   await page.goto('takip');
   await expect(visible(page, 'Namaz Takibi')).toBeVisible();
 
+  expect(await todayDashed(page)).toBe(false);
   await openButton(page).click();
   await expect(toggle(page)).toHaveAttribute('aria-checked', 'false');
   await toggle(page).click();
   await expect(toggle(page)).toHaveAttribute('aria-checked', 'true');
   await expect(visible(page, 'Ne kadar?')).toBeHidden();
+  await page.getByTestId('excuse-close').locator('visible=true').click();
+  await expect.poll(() => todayDashed(page)).toBe(true);
+  await openButton(page).click();
 
   // Bug 3.11.1: stayed on.
   await toggle(page).click();
@@ -47,6 +58,8 @@ test('excuse mode can be turned on, off and on again; off survives reload', asyn
   await expect(visible(page, 'Ne kadar?')).toBeVisible();
   await page.getByTestId('excuse-close').locator('visible=true').click();
   await expect(openButton(page)).toHaveAttribute('aria-label', 'Mazeret modu');
+  // Bug 3.11.2: today kept its dashed outline after turning off.
+  await expect.poll(() => todayDashed(page)).toBe(false);
 
   await page.reload();
   await openButton(page).click();

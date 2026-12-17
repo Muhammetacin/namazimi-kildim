@@ -72,10 +72,8 @@ describe('Mazeret modu toggle (NK-111)', () => {
     await waitFor(() => expect(checked()).toBe(false));
     expect(screen.getByText('Ne kadar?')).toBeTruthy();
     expect(screen.queryByLabelText('Mazeret modu açık')).toBeNull();
-    // Today stays excused after turning off.
-    expect(saved()).toEqual([
-      { from: '2026-11-29', to: '2026-11-29', stopped: true },
-    ]);
+    // Bug 3.11.2: today stayed excused. Off on the first day: nothing left.
+    expect(saved()).toEqual([]);
 
     // And on again.
     await act(async () => fireEvent.press(toggle()));

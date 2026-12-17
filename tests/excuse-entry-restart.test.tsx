@@ -85,9 +85,7 @@ describe('Mazeret modu: QA round trips', () => {
     expect(checked()).toBe(false);
     expect(screen.getByText('Ne kadar?')).toBeTruthy();
     expect(screen.queryByLabelText('Mazeret modu açık')).toBeNull();
-    expect(saved()).toEqual([
-      { from: '2026-12-16', to: '2026-12-16', stopped: true },
-    ]);
+    expect(saved()).toEqual([]);
     await act(async () => fireEvent.press(toggle()));
     await waitFor(() => expect(checked()).toBe(true));
     second.unmount();
@@ -110,9 +108,7 @@ describe('Mazeret modu: QA round trips', () => {
 
     await act(async () => fireEvent.press(toggle()));
     await waitFor(() => expect(checked()).toBe(false));
-    expect(saved()).toEqual([
-      { from: '2026-12-16', to: '2026-12-16', stopped: true },
-    ]);
+    expect(saved()).toEqual([]);
   });
 
   test('a period started earlier and still running can be turned off', async () => {
@@ -121,9 +117,7 @@ describe('Mazeret modu: QA round trips', () => {
     expect(checked()).toBe(true);
     await act(async () => fireEvent.press(toggle()));
     await waitFor(() => expect(checked()).toBe(false));
-    expect(saved()).toEqual([
-      { from: '2026-12-10', to: '2026-12-16', stopped: true },
-    ]);
+    expect(saved()).toEqual([{ from: '2026-12-10', to: '2026-12-15' }]);
   });
 
   test('settings left by 3.11.1 (off without mark) can be turned off', async () => {
@@ -134,9 +128,7 @@ describe('Mazeret modu: QA round trips', () => {
     expect(checked()).toBe(true);
     await act(async () => fireEvent.press(toggle()));
     await waitFor(() => expect(checked()).toBe(false));
-    expect(saved()).toEqual([
-      { from: '2026-12-10', to: '2026-12-16', stopped: true },
-    ]);
+    expect(saved()).toEqual([{ from: '2026-12-10', to: '2026-12-15' }]);
   });
 
   test('the switch and close button are not inside a pressable (iOS)', async () => {
