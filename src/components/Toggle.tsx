@@ -7,10 +7,17 @@ type Props = {
   onChange: (value: boolean) => void;
   label: string;
   disabled?: boolean;
+  testID?: string;
 };
 
 /** v1.3 toggle (41×24, emerald when on) with a 48 pt touch target. */
-export function Toggle({ value, onChange, label, disabled = false }: Props) {
+export function Toggle({
+  value,
+  onChange,
+  label,
+  disabled = false,
+  testID,
+}: Props) {
   const styles = useStyles();
   return (
     <Pressable
@@ -22,6 +29,7 @@ export function Toggle({ value, onChange, label, disabled = false }: Props) {
       disabled={disabled}
       onPress={() => onChange(!value)}
       style={styles.target}
+      testID={testID}
     >
       <View
         style={[styles.track, value && styles.on, disabled && styles.disabled]}

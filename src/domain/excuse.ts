@@ -12,11 +12,13 @@ import {
  * and get no reminders.
  *
  * `to` is the last excused day (inclusive); null while the mode stays on
- * until the user turns it off.
+ * until the user turns it off. `stopped` marks a period the user turned off:
+ * its last day (today) stays excused, but the mode itself is off.
  */
 export type ExcusePeriod = {
   readonly from: LocalDate;
   readonly to: LocalDate | null;
+  readonly stopped?: true;
 };
 
 /** Older periods beyond this are dropped, so settings stay small. */
@@ -33,7 +35,11 @@ export function isExcused(
   );
 }
 
-/** The period covering today, if the mode is on today. */
+/**
+ * The period covering today, if the mode is on today. A period the user
+ * turned off today still excuses today but no longer counts as on, so the
+ * toggle shows off.
+ */
 export function activeExcuse(
   periods: readonly ExcusePeriod[],
   today: LocalDate,
@@ -41,6 +47,7 @@ export function activeExcuse(
   return (
     periods.find(
       (p) =>
+        !p.stopped &&
         compareLocalDates(p.from, today) <= 0 &&
         (p.to === null || compareLocalDates(today, p.to) <= 0),
     ) ?? null
@@ -56,7 +63,15 @@ export function startExcuse(
   today: LocalDate,
   days: number | null,
 ): ExcusePeriod[] {
-  const rest = endExcuse(periods, today, false);
+  // A period turned off earlier today is reopened by the new one: cut it
+  // back to yesterday so periods do not pile up on repeated on/off.
+  const yesterday = addDays(today, -1);
+  const rest = endExcuse(periods, today, false).flatMap((p) => {
+    if (!p.stopped || p.to !== today) return [p];
+    return compareLocalDates(yesterday, p.from) < 0
+      ? []
+      : [{ from: p.from, to: yesterday }];
+  });
   const to = days === null ? null : addDays(today, Math.max(1, days) - 1);
   return [...rest, { from: today, to }].slice(-MAX_EXCUSE_PERIODS);
 }
@@ -75,7 +90,10 @@ export function endExcuse(
   return periods.flatMap((p) => {
     if (activeExcuse([p], today) === null) return [p];
     const to = keepToday ? today : yesterday;
-    return compareLocalDates(to, p.from) < 0 ? [] : [{ from: p.from, to }];
+    if (compareLocalDates(to, p.from) < 0) return [];
+    return [
+      keepToday ? { from: p.from, to, stopped: true } : { from: p.from, to },
+    ];
   });
 }
 
@@ -90,7 +108,9 @@ export function decodeExcusePeriods(value: unknown): ExcusePeriod[] {
       const to = raw.to === null ? null : parseLocalDate(raw.to);
       if (!from || (raw.to !== null && !to)) return [];
       if (to && compareLocalDates(to, from) < 0) return [];
-      return [{ from, to }];
+      return [
+        raw.stopped === true && to ? { from, to, stopped: true } : { from, to },
+      ];
     })
     .slice(-MAX_EXCUSE_PERIODS);
 }

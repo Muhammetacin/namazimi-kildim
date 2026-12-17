@@ -1,0 +1,28 @@
+# Mazeret modu (NK-111): turn it on and off again on Takip. Bug 3.11.1: once
+# on it could not be turned off. The switch state is not read here (Maestro
+# cannot read it on iOS); "Ne kadar?" shows only while the mode is off.
+appId: com.namazimikildim.app
+name: Excuse mode on and off
+---
+- launchApp
+- tapOn: 'Takip.*'
+- assertVisible: 'Namaz Takibi'
+- tapOn:
+    id: 'excuse-open'
+- assertVisible: 'Ne kadar?'
+- tapOn:
+    id: 'excuse-toggle'
+- assertNotVisible: 'Ne kadar?'
+- takeScreenshot: maestro-excuse-on
+- tapOn:
+    id: 'excuse-toggle'
+- assertVisible: 'Ne kadar?'
+- takeScreenshot: maestro-excuse-off
+# Still off after closing and opening the sheet again.
+- tapOn:
+    id: 'excuse-close'
+- tapOn:
+    id: 'excuse-open'
+- assertVisible: 'Ne kadar?'
+- tapOn:
+    id: 'excuse-close'
