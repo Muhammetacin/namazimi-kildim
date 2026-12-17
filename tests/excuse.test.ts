@@ -19,28 +19,28 @@ import {
 const d = localDate;
 
 describe('excuse periods (NK-111)', () => {
-  test('on until turned off; off keeps today excused', () => {
+  test('on until turned off; off ends the excuse before today', () => {
     const on = startExcuse([], d('2026-11-10'), null);
     expect(on).toEqual([{ from: '2026-11-10', to: null }]);
     expect(activeExcuse(on, d('2026-11-20'))).not.toBeNull();
     const off = endExcuse(on, d('2026-11-14'));
-    expect(off).toEqual([
-      { from: '2026-11-10', to: '2026-11-14', stopped: true },
-    ]);
-    expect(isExcused(off, d('2026-11-14'))).toBe(true);
+    expect(off).toEqual([{ from: '2026-11-10', to: '2026-11-13' }]);
+    expect(isExcused(off, d('2026-11-13'))).toBe(true);
+    expect(isExcused(off, d('2026-11-14'))).toBe(false);
     expect(isExcused(off, d('2026-11-15'))).toBe(false);
     expect(activeExcuse(off, d('2026-11-15'))).toBeNull();
   });
 
-  test('turning off shows the mode off today, while today stays excused', () => {
+  test('turning off on the first day removes the excuse completely', () => {
     // Bug 3.11.1: off kept a period ending today, so the toggle stayed on.
+    // Bug 3.11.2: today then stayed excused (dashed outline).
     for (const days of [null, 1, 7]) {
       const on = startExcuse([], d('2026-11-10'), days);
       expect(activeExcuse(on, d('2026-11-10'))).not.toBeNull();
       const off = endExcuse(on, d('2026-11-10'));
       expect(activeExcuse(off, d('2026-11-10'))).toBeNull();
-      expect(isExcused(off, d('2026-11-10'))).toBe(true);
-      expect(isExcused(off, d('2026-11-11'))).toBe(false);
+      expect(off).toEqual([]);
+      expect(isExcused(off, d('2026-11-10'))).toBe(false);
     }
   });
 
@@ -61,7 +61,7 @@ describe('excuse periods (NK-111)', () => {
     expect(sameDay).toEqual([{ from: '2026-11-14', to: null }]);
   });
 
-  test('the off mark survives saving and loading settings', () => {
+  test('turned off survives saving and loading settings', () => {
     const off = endExcuse(
       startExcuse([], d('2026-11-10'), null),
       d('2026-11-12'),
